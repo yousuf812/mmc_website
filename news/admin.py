@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from .models import NewsArticle
 
@@ -13,6 +14,7 @@ class NewsArticleAdmin(admin.ModelAdmin):
         "is_featured",
         "is_published",
         "ordering",
+        "related_projects",
     ]
 
     list_filter = [
@@ -27,18 +29,25 @@ class NewsArticleAdmin(admin.ModelAdmin):
         "excerpt",
         "content",
         "author_name",
+        "projects__title",
     ]
 
     prepopulated_fields = {
         "slug": ("title",)
     }
 
+    filter_horizontal = ("projects",)
+
     ordering = [
         "-published_at",
         "-created_at",
     ]
 
-    
+    @admin.display(description="Related Projects")
+    def related_projects(self, obj):
+        return ", ".join(
+            obj.projects.values_list("title", flat=True)
+        )
 
     fieldsets = (
         (
@@ -50,6 +59,14 @@ class NewsArticleAdmin(admin.ModelAdmin):
                     "category",
                     "excerpt",
                     "content",
+                )
+            },
+        ),
+        (
+            "Related Projects",
+            {
+                "fields": (
+                    "projects",
                 )
             },
         ),

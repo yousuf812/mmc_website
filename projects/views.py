@@ -1,28 +1,112 @@
 
 from django.shortcuts import get_object_or_404, render
-
-from pages.models import StrategicPriority
-from pages.models import ImpactStatistic
 from django.db.models import Q
+
+from pages.models import StrategicPriority, ImpactStatistic
 
 from .models import (
     WhatWeDoPage,
     DeliveryEngine,
     CrossCuttingCommitment,
     Project,
+    ProjectPriority,
     ProjectSector,
     SDG,
     ImpactMetric,
 )
 
 
+# ============================================================
+# SHARED PROJECT QUERYSET
+# ============================================================
+
+def published_projects_queryset():
+    """
+    Common published-project queryset.
+
+    Includes both the new ordered selection relationships
+    and the legacy relationships for backward compatibility.
+    """
+
+    return (
+        Project.objects
+        .filter(is_published=True)
+        .select_related("priority")
+        .prefetch_related(
+            "sectors",
+            "sdgs",
+            "delivery_engines",
+            "priority_selections__priority",
+            "sector_selections__sector",
+            "delivery_engine_selections__delivery_engine",
+            "sdg_selections__sdg",
+            "at_a_glance_items",
+            "activity_photos",
+            "testimonials",
+            "gallery_images",
+            "additional_links",
+        )
+    )
+
+
+# ============================================================
+# ORDERED PROJECT CLASSIFICATION FILTERS
+# ============================================================
+
+def filter_projects_by_priority(queryset, priority_id):
+    if priority_id.isdigit():
+        queryset = queryset.filter(
+            Q(priority_selections__priority_id=priority_id)
+            | Q(priority_id=priority_id)
+        )
+
+    return queryset
+
+
+def filter_projects_by_sector(queryset, sector_id):
+    if sector_id.isdigit():
+        queryset = queryset.filter(
+            Q(sector_selections__sector_id=sector_id)
+            | Q(sectors__id=sector_id)
+        )
+
+    return queryset
+
+
+def filter_projects_by_sdg(queryset, sdg_id):
+    if sdg_id.isdigit():
+        queryset = queryset.filter(
+            Q(sdg_selections__sdg_id=sdg_id)
+            | Q(sdgs__id=sdg_id)
+        )
+
+    return queryset
+
+
+def filter_projects_by_delivery(queryset, delivery_id):
+    if delivery_id.isdigit():
+        queryset = queryset.filter(
+            Q(delivery_engine_selections__delivery_engine_id=delivery_id)
+            | Q(delivery_engines__id=delivery_id)
+        )
+
+    return queryset
+
+
+# ============================================================
+# 1. WHAT WE DO
+# ============================================================
+
 def what_we_do(request):
+
     page = (
         WhatWeDoPage.objects
         .filter(is_published=True)
         .first()
     )
 
+    # StrategicPriority belongs to the pages app.
+    # It remains separate from ProjectPriority.
     priorities = (
         StrategicPriority.objects
         .filter(is_active=True)
@@ -56,19 +140,14 @@ def what_we_do(request):
     )
 
 
+# ============================================================
+# 2. OUR PROJECTS / PROJECT LIST
+# ============================================================
+
 def project_list(request):
+
     projects = (
-        Project.objects
-        .filter(
-            is_published=True,
-            project_status__in=["planned", "active", "completed"],
-        )
-        .select_related("priority")
-        .prefetch_related(
-            "sectors",
-            "sdgs",
-            "delivery_engines",
-        )
+        published_projects_queryset()
         .order_by(
             "-is_featured",
             "ordering",
@@ -77,65 +156,100 @@ def project_list(request):
         )
     )
 
-    # Search
+    # --------------------------------------------------------
+    # SEARCH
+    # --------------------------------------------------------
+
     search_query = request.GET.get("q", "").strip()
 
     if search_query:
-        projects = (
-            projects.filter(title__icontains=search_query)
-            | projects.filter(
-                short_description__icontains=search_query
-            )
-            | projects.filter(location__icontains=search_query)
-            | projects.filter(client_donor__icontains=search_query)
+        projects = projects.filter(
+            Q(title__icontains=search_query)
+            | Q(subtitle__icontains=search_query)
+            | Q(project_code__icontains=search_query)
+            | Q(short_description__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(location__icontains=search_query)
+            | Q(country__icontains=search_query)
+            | Q(client__icontains=search_query)
+            | Q(donor__icontains=search_query)
+            | Q(parent_programme__icontains=search_query)
+            | Q(implementing_organisation__icontains=search_query)
+            | Q(client_donor__icontains=search_query)
         )
 
-    # Strategic Priority
+    # --------------------------------------------------------
+    # PRIORITY FILTER
+    # --------------------------------------------------------
+
     priority_id = request.GET.get("priority", "").strip()
 
-    if priority_id.isdigit():
-        projects = projects.filter(priority_id=priority_id)
+    projects = filter_projects_by_priority(
+        projects,
+        priority_id,
+    )
 
-    # Sector
+    # --------------------------------------------------------
+    # SECTOR FILTER
+    # --------------------------------------------------------
+
     sector_id = request.GET.get("sector", "").strip()
 
-    if sector_id.isdigit():
-        projects = projects.filter(sectors__id=sector_id)
+    projects = filter_projects_by_sector(
+        projects,
+        sector_id,
+    )
 
-    # SDG
+    # --------------------------------------------------------
+    # SDG FILTER
+    # --------------------------------------------------------
+
     sdg_id = request.GET.get("sdg", "").strip()
 
-    if sdg_id.isdigit():
-        projects = projects.filter(sdgs__id=sdg_id)
+    projects = filter_projects_by_sdg(
+        projects,
+        sdg_id,
+    )
 
-    # Delivery Engine
+    # --------------------------------------------------------
+    # DELIVERY APPROACH FILTER
+    # --------------------------------------------------------
+
     delivery_engine_id = request.GET.get(
         "delivery_engine",
         "",
     ).strip()
 
-    if delivery_engine_id.isdigit():
-        projects = projects.filter(
-            delivery_engines__id=delivery_engine_id
-        )
+    projects = filter_projects_by_delivery(
+        projects,
+        delivery_engine_id,
+    )
 
-    # Project Status
+    # --------------------------------------------------------
+    # PROJECT STATUS FILTER
+    # --------------------------------------------------------
+
     status = request.GET.get("status", "").strip()
 
     allowed_statuses = {
         "planned",
         "active",
         "completed",
+        "archived",
     }
 
     if status in allowed_statuses:
         projects = projects.filter(project_status=status)
 
-    # Filter options
+    # --------------------------------------------------------
+    # FILTER OPTIONS
+    # --------------------------------------------------------
+
+    # New ProjectPriority model is used for project filtering.
     priorities = (
-        StrategicPriority.objects
+        ProjectPriority.objects
         .filter(is_active=True)
-        .order_by("ordering", "number")
+        .order_by("ordering", "name")
     )
 
     sectors = (
@@ -156,24 +270,31 @@ def project_list(request):
         .order_by("ordering", "name")
     )
 
-    
-    statistics = ImpactStatistic.objects.filter(
-        is_active=True
-    ).order_by("ordering")
+    # Existing organisation-wide homepage statistics retained.
+    statistics = (
+        ImpactStatistic.objects
+        .filter(is_active=True)
+        .order_by("ordering")
+    )
 
     context = {
         "projects": projects.distinct(),
+
         "priorities": priorities,
         "sectors": sectors,
         "sdgs": sdgs,
         "delivery_engines": delivery_engines,
+
         "statistics": statistics,
+
         "search_query": search_query,
+
         "selected_priority": priority_id,
         "selected_sector": sector_id,
         "selected_sdg": sdg_id,
         "selected_delivery_engine": delivery_engine_id,
         "selected_status": status,
+
         "active_work_section": "projects",
     }
 
@@ -184,22 +305,364 @@ def project_list(request):
     )
 
 
+# ============================================================
+# 3. RELATED PROJECTS
+# ============================================================
+
+def get_related_projects(project, limit=3):
+    """
+    Buyer requirement:
+
+    1. Manual related projects take priority.
+    2. If no manual selection exists:
+       - Same primary sector first.
+       - Same primary priority second.
+       - Most recent published projects next.
+    3. Never include the current project.
+    4. Return a maximum of three projects.
+    """
+
+    # --------------------------------------------------------
+    # MANUAL OVERRIDE
+    # --------------------------------------------------------
+
+    manual_projects = list(
+        project.related_projects
+        .filter(is_published=True)
+        .order_by("ordering", "title")[:limit]
+    )
+
+    if manual_projects:
+        return manual_projects
+
+    # --------------------------------------------------------
+    # AUTOMATIC RECOMMENDATIONS
+    # --------------------------------------------------------
+
+    candidates = (
+        published_projects_queryset()
+        .exclude(pk=project.pk)
+    )
+
+    selected = []
+    selected_ids = set()
+
+    def add_candidates(queryset):
+        for item in queryset:
+            if item.pk not in selected_ids:
+                selected.append(item)
+                selected_ids.add(item.pk)
+
+            if len(selected) >= limit:
+                return
+
+    recommendation_order = (
+        "-start_date",
+        "-created_at",
+        "title",
+    )
+
+    # Same primary sector first.
+    primary_sector = project.primary_sector
+
+    if primary_sector:
+        sector_matches = (
+            candidates
+            .filter(
+                Q(
+                    sector_selections__sector_id=primary_sector.pk
+                )
+                | Q(sectors__id=primary_sector.pk)
+            )
+            .distinct()
+            .order_by(*recommendation_order)
+        )
+
+        add_candidates(sector_matches)
+
+    # Same primary priority second.
+    if len(selected) < limit:
+
+        primary_priority = project.primary_priority
+
+        if primary_priority:
+            priority_matches = (
+                candidates
+                .filter(
+                    Q(
+                        priority_selections__priority_id=primary_priority.pk
+                    )
+                    | Q(priority_id=primary_priority.pk)
+                )
+                .distinct()
+                .order_by(*recommendation_order)
+            )
+
+            add_candidates(priority_matches)
+
+    # Most recent published projects fill the remaining slots.
+    if len(selected) < limit:
+
+        latest_projects = (
+            candidates
+            .order_by(*recommendation_order)
+        )
+
+        add_candidates(latest_projects)
+
+    return selected[:limit]
+
+
+# ============================================================
+# 4. PREVIOUS AND NEXT PROJECT NAVIGATION
+# ============================================================
+
+def get_project_navigation(project):
+    """
+    Previous and next projects are determined by:
+    ordering ASC, then title ASC.
+    """
+
+    previous_project = (
+        published_projects_queryset()
+        .filter(
+            Q(ordering__lt=project.ordering)
+            | Q(
+                ordering=project.ordering,
+                title__lt=project.title,
+            )
+        )
+        .order_by("-ordering", "-title")
+        .first()
+    )
+
+    next_project = (
+        published_projects_queryset()
+        .filter(
+            Q(ordering__gt=project.ordering)
+            | Q(
+                ordering=project.ordering,
+                title__gt=project.title,
+            )
+        )
+        .order_by("ordering", "title")
+        .first()
+    )
+
+    return previous_project, next_project
+
+
+# ============================================================
+# 5. PROJECT DETAILS
+# ============================================================
 
 def project_detail(request, slug):
+
     project = get_object_or_404(
-        Project.objects
-        .select_related("priority")
-        .prefetch_related(
-            "sectors",
-            "sdgs",
-            "delivery_engines",
-        ),
+        published_projects_queryset(),
         slug=slug,
-        is_published=True,
     )
+
+    # --------------------------------------------------------
+    # AT A GLANCE
+    # Show the block only if at least three figures exist.
+    # --------------------------------------------------------
+
+    at_a_glance_items = list(
+        project.at_a_glance_items.all()
+    )
+
+    show_at_a_glance = len(at_a_glance_items) >= 3
+
+    if not show_at_a_glance:
+        at_a_glance_items = []
+
+    # --------------------------------------------------------
+    # ACTIVITY PHOTOS
+    # Only consent-confirmed photos are public.
+    # --------------------------------------------------------
+
+    activity_photos = (
+        project.activity_photos
+        .filter(consent_confirmed=True)
+        .order_by("ordering", "id")
+    )
+
+    # --------------------------------------------------------
+    # TESTIMONIALS
+    # Only consent-confirmed testimonials are public.
+    # --------------------------------------------------------
+
+    testimonials = (
+        project.testimonials
+        .filter(consent_confirmed=True)
+        .order_by("ordering", "id")
+    )
+
+    # --------------------------------------------------------
+    # PHOTO GALLERY
+    # Only consent-confirmed images are public.
+    # --------------------------------------------------------
+
+    gallery_images = (
+        project.gallery_images
+        .filter(consent_confirmed=True)
+        .order_by("ordering", "id")
+    )
+
+    # --------------------------------------------------------
+    # ADDITIONAL LINKS
+    # --------------------------------------------------------
+
+    additional_links = (
+        project.additional_links
+        .all()
+        .order_by("ordering", "id")
+    )
+
+        # --------------------------------------------------------
+    # EVIDENCE AND RESOURCES
+    # --------------------------------------------------------
+
+    # Published publications linked to this project.
+    publications = (
+        Publication.objects
+        .filter(
+            projects=project,
+            is_published=True,
+        )
+        .order_by("-published_at", "ordering", "-created_at")
+        .distinct()
+    )
+
+    # Published news and updates linked to this project.
+    related_news = (
+        NewsArticle.objects
+        .filter(
+            projects=project,
+            is_published=True,
+        )
+        .exclude(category="field_story")
+        .order_by("-published_at", "ordering", "-created_at")
+        .distinct()
+    )
+
+    # Field stories are displayed as Impact Stories.
+    impact_stories = (
+        NewsArticle.objects
+        .filter(
+            projects=project,
+            is_published=True,
+            category="field_story",
+        )
+        .order_by("-published_at", "ordering", "-created_at")
+        .distinct()
+    )
+
+    # --------------------------------------------------------
+    # CLASSIFICATIONS
+    # The first selected item is the primary classification.
+    # --------------------------------------------------------
+
+    priorities = project.ordered_priorities
+    sectors = project.ordered_sectors
+    delivery_approaches = project.ordered_delivery_engines
+    sdgs = project.ordered_sdgs
+
+    primary_priority = priorities[0] if priorities else None
+    primary_sector = sectors[0] if sectors else None
+    primary_delivery_approach = (
+        delivery_approaches[0]
+        if delivery_approaches
+        else None
+    )
+
+    # --------------------------------------------------------
+    # RELATED PROJECTS
+    # --------------------------------------------------------
+
+    related_projects = get_related_projects(
+        project,
+        limit=3,
+    )
+
+    # --------------------------------------------------------
+    # PREVIOUS / NEXT PROJECT
+    # --------------------------------------------------------
+
+    previous_project, next_project = get_project_navigation(
+        project
+    )
+
+    # --------------------------------------------------------
+    # BENEFICIARIES
+    # --------------------------------------------------------
+
+    beneficiaries = {
+        "direct_number": project.direct_beneficiaries_number,
+        "direct_description": project.direct_beneficiaries_description,
+        "indirect_number": project.indirect_beneficiaries_number,
+        "indirect_description": project.indirect_beneficiaries_description,
+        "target_number": project.target_group_number,
+        "target_description": project.target_group_description,
+    }
+
+    # --------------------------------------------------------
+    # PROJECT INFORMATION
+    # --------------------------------------------------------
+
+    project_information = {
+        "project_code": project.project_code,
+        "title": project.title,
+        "client": project.client,
+        "donor": project.donor,
+        "parent_programme": project.parent_programme,
+        "implementing_organisation": project.implementing_organisation,
+        "delivery_approaches": delivery_approaches,
+        "sectors": sectors,
+        "country": project.country,
+        "location": project.location,
+        "start_date": project.start_date,
+        "end_date": project.end_date,
+        "status": project.public_status_display,
+        "target_group": project.target_group_description,
+    }
 
     context = {
         "project": project,
+
+        # Hero classifications
+        "primary_priority": primary_priority,
+        "primary_sector": primary_sector,
+        "primary_delivery_approach": primary_delivery_approach,
+
+        # Main project sections
+        "at_a_glance_items": at_a_glance_items,
+        "show_at_a_glance": show_at_a_glance,
+
+        "activity_photos": activity_photos,
+
+        "beneficiaries": beneficiaries,
+
+        "testimonials": testimonials,
+
+        "sdgs": sdgs,
+
+        "project_information": project_information,
+
+        "gallery_images": gallery_images,
+        "additional_links": additional_links,
+
+        # Evidence and Resources
+        "publications": publications,
+        "related_news": related_news,
+        "impact_stories": impact_stories,
+
+        # Related projects and navigation
+        "related_projects": related_projects,
+        "previous_project": previous_project,
+        "next_project": next_project,
+
         "active_work_section": "projects",
     }
 
@@ -210,38 +673,44 @@ def project_detail(request, slug):
     )
 
 
-
+# ============================================================
+# 6. OUR IMPACT
+# Existing page retained with new classification support.
+# ============================================================
 
 def our_impact(request):
+
     completed_projects = (
-        Project.objects
-        .filter(
-            is_published=True,
-            project_status="completed",
-        )
-        .select_related("priority")
-        .prefetch_related(
-            "sectors",
-            "sdgs",
-            "delivery_engines",
-        )
+        published_projects_queryset()
+        .filter(project_status="completed")
     )
 
-    # Keyword Search
+    # --------------------------------------------------------
+    # KEYWORD SEARCH
+    # --------------------------------------------------------
+
     search_query = request.GET.get("q", "").strip()
 
     if search_query:
         completed_projects = completed_projects.filter(
             Q(title__icontains=search_query)
+            | Q(subtitle__icontains=search_query)
             | Q(short_description__icontains=search_query)
             | Q(description__icontains=search_query)
             | Q(location__icontains=search_query)
+            | Q(country__icontains=search_query)
+            | Q(client__icontains=search_query)
+            | Q(donor__icontains=search_query)
             | Q(client_donor__icontains=search_query)
             | Q(impact_summary__icontains=search_query)
             | Q(success_story__icontains=search_query)
+            | Q(achievements_and_results__icontains=search_query)
         )
 
-    # Location Filter
+    # --------------------------------------------------------
+    # LOCATION FILTER
+    # --------------------------------------------------------
+
     location = request.GET.get("location", "").strip()
 
     if location:
@@ -249,44 +718,56 @@ def our_impact(request):
             location__icontains=location
         )
 
-    # Sector Filter
+    # --------------------------------------------------------
+    # SECTOR FILTER
+    # --------------------------------------------------------
+
     sector_id = request.GET.get("sector", "").strip()
 
-    if sector_id.isdigit():
-        completed_projects = completed_projects.filter(
-            sectors__id=sector_id
+    completed_projects = filter_projects_by_sector(
+        completed_projects,
+        sector_id,
+    )
+
+    completed_projects = (
+        completed_projects
+        .order_by(
+            "-is_featured",
+            "ordering",
+            "-start_date",
+            "title",
         )
+        .distinct()
+    )
 
-    completed_projects = completed_projects.order_by(
-        "-is_featured",
-        "ordering",
-        "-start_date",
-        "title",
-    ).distinct()
+    # --------------------------------------------------------
+    # FILTER OPTIONS
+    # --------------------------------------------------------
 
-    # Active Sector Options
     sectors = (
         ProjectSector.objects
         .filter(is_active=True)
         .order_by("ordering", "name")
     )
 
-    # Published Impact Metrics
+    # --------------------------------------------------------
+    # PUBLISHED IMPACT METRICS
+    # --------------------------------------------------------
+
     impact_metrics = (
         ImpactMetric.objects
         .filter(is_published=True)
         .order_by("ordering", "title")
     )
 
-    # Published Success Stories
+    # --------------------------------------------------------
+    # LEGACY SUCCESS STORIES
+    # --------------------------------------------------------
+
     success_stories = (
-        Project.objects
-        .filter(
-            is_published=True,
-            project_status="completed",
-        )
+        published_projects_queryset()
+        .filter(project_status="completed")
         .exclude(success_story="")
-        .select_related("priority")
         .order_by(
             "-is_featured",
             "ordering",
@@ -295,14 +776,13 @@ def our_impact(request):
         )
     )
 
-    # Published Testimonials
-    testimonials = (
-        Project.objects
-        .filter(
-            is_published=True,
-            testimonial__gt="",
-        )
-        .select_related("priority")
+    # --------------------------------------------------------
+    # LEGACY TESTIMONIAL PROJECTS
+    # --------------------------------------------------------
+
+    legacy_testimonials = (
+        published_projects_queryset()
+        .filter(testimonial__gt="")
         .order_by(
             "-is_featured",
             "ordering",
@@ -313,11 +793,16 @@ def our_impact(request):
 
     context = {
         "active_work_section": "impact",
+
         "completed_projects": completed_projects,
         "completed_projects_count": completed_projects.count(),
+
         "impact_metrics": impact_metrics,
         "success_stories": success_stories,
-        "testimonials": testimonials,
+
+        # Keep the previous context key for existing templates.
+        "testimonials": legacy_testimonials,
+
         "sectors": sectors,
         "search_query": search_query,
         "selected_sector": sector_id,

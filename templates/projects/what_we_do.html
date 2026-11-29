@@ -15,36 +15,85 @@
      HERO
 ===================================================== -->
 
-<section class="relative overflow-hidden bg-slate-950 text-white">
+<section class="relative overflow-hidden bg-[#F7F1E8] text-[#123532]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            
+            <!-- Left Content Column -->
+            <div class="lg:col-span-6">
+                <!-- Breadcrumb -->
+                <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-[#123532]/70 sm:text-sm">
+                    <a href="/" class="hover:text-[#123532] transition-colors">Home</a>
+                    <span class="mx-1.5">/</span>
+                    <span>
+                        {% if page and page.title %}
+                            {{ page.title }}
+                        {% else %}
+                            What We Do
+                        {% endif %}
+                    </span>
+                </nav>
 
-    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-orange-950/50"></div>
+                <!-- Heading -->
+                <h1 class="text-4xl font-extrabold tracking-tight leading-[1.1] sm:text-5xl lg:text-6xl">
+                    <span class="block text-[#123532]">
+                        {% if page and page.title %}
+                            {{ page.title }}
+                        {% else %}
+                            Saving Lives.
+                        {% endif %}
+                    </span>
+                    <span class="mt-1 block text-[#BA4B2F]">
+                        {% if page and page.highlight_title %}
+                            {{ page.highlight_title }}
+                        {% else %}
+                            Transforming Lives.
+                        {% endif %}
+                    </span>
+                </h1>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-
-        <div class="max-w-4xl">
-
-            <span class="inline-flex rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-sm font-semibold text-orange-300">
-                Our Approach
-            </span>
-
-            <h1 class="mt-6 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-                {% if page %}
-                    {{ page.title }}
-                {% else %}
-                    What We Do
-                {% endif %}
-            </h1>
-
-            {% if page %}
-                <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
-                    {{ page.subtitle }}
+                <!-- Description / Subtitle -->
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-[#2C4A47] sm:text-lg">
+                    {% if page and page.subtitle %}
+                        {{ page.subtitle }}
+                    {% else %}
+                        MMC works with crisis-affected and underserved communities across Somalia to save lives, strengthen resilience and self-reliance, and build the inclusive systems needed for lasting change.
+                    {% endif %}
                 </p>
-            {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="#impact-priorities" 
+                       class="inline-flex items-center justify-center rounded-full bg-[#123532] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0D2624] focus:outline-none focus:ring-2 focus:ring-[#123532] focus:ring-offset-2 focus:ring-offset-[#F7F1E8]">
+                        Our Impact Priorities
+                    </a>
+                    <a href="#focus-areas" 
+                       class="inline-flex items-center justify-center rounded-full border border-[#123532] bg-transparent px-6 py-3 text-sm font-semibold text-[#123532] transition hover:bg-[#123532]/5 focus:outline-none focus:ring-2 focus:ring-[#123532] focus:ring-offset-2 focus:ring-offset-[#F7F1E8]">
+                        Our Focus Areas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Image Column -->
+            <div class="lg:col-span-6">
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl rounded-br-[80px] sm:rounded-br-[120px] bg-gradient-to-br from-[#133E3B] via-[#1C4D49] to-[#56736F] shadow-md">
+                    
+                    {% if page and page.hero_image %}
+                        <img src="{{ page.hero_image.url }}" 
+                             alt="{{ page.title|default:'Community in action' }}" 
+                             class="h-full w-full object-cover">
+                    {% else %}
+                        <!-- Fallback placeholder matching your screenshot -->
+                        <img src="https://placehold.co/1600x1000/16423F/16423F" 
+                             alt="Hero photo: community in action" 
+                             class="h-full w-full object-cover opacity-0">
+                    {% endif %}
+
+                </div>
+            </div>
 
         </div>
-
     </div>
-
 </section>
 
 
@@ -137,6 +186,511 @@
 
     </div>
 </section>
+
+
+<!-- new impact priorities -->
+ <section class="bg-[#F7F1E5] px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        
+        <!-- Section Header -->
+        <div class="mb-12 max-w-3xl">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#BC4B2A]">
+                What We Do
+            </h3>
+            <h2 class="mt-2 text-3xl font-extrabold text-[#113537] sm:text-4xl">
+                Our Impact Priorities
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[#2C3E3D]">
+                Our work is organised around three interconnected priorities. Together, they meet immediate needs, strengthen resilience and self-reliance, and advance inclusive, accountable and peaceful societies.
+            </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            
+            <!-- Card 1 -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <!-- Image Section -->
+                <div class="relative h-56 w-full bg-gradient-to-br from-[#BC4B2A] to-[#E38A70]">
+                    <!-- Replace the src with your actual image variable, e.g., {{ card1.image.url }} -->
+                    <img src="/api/placeholder/400/250" alt="Respond to Crises" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-50" />
+                    <div class="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                        Photo: Respond to Crises
+                    </div>
+                </div>
+                <!-- Content Section -->
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-xl font-bold text-[#113537]">Respond to Crises</h3>
+                    <p class="mt-3 flex-1 text-sm text-[#2C3E3D]">
+                        We protect lives and dignity, meet urgent needs when crisis strikes and help people recover.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2.5">
+                        <button type="button" class="learn-more-toggle inline-flex items-center justify-center gap-1 rounded-full bg-[#113537] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B2426]">
+                            Learn More 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-2 text-xs font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">
+                            Explore Our Work
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#BC4B2A] px-4 py-2 text-xs font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">
+                            Partner with Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-56 w-full bg-gradient-to-br from-[#C69C4E] to-[#E3C488]">
+                    <img src="/api/placeholder/400/250" alt="Build Self-Reliance" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-50" />
+                    <div class="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                        Photo: Build Self-Reliance and Resilience
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-xl font-bold text-[#113537]">Build Self-Reliance and Resilience</h3>
+                    <p class="mt-3 flex-1 text-sm text-[#2C3E3D]">
+                        We help vulnerable people rebuild livelihoods, grow their skills and income, and withstand future shocks.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2.5">
+                        <button type="button" class="learn-more-toggle inline-flex items-center justify-center gap-1 rounded-full bg-[#113537] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B2426]">
+                            Learn More 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-2 text-xs font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">
+                            Explore Our Work
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#BC4B2A] px-4 py-2 text-xs font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">
+                            Partner with Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-56 w-full bg-gradient-to-br from-[#688D71] to-[#99B6A0]">
+                    <img src="/api/placeholder/400/250" alt="Create Systems" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-50" />
+                    <div class="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                        Photo: Create Systems and Enabling Conditions
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-xl font-bold text-[#113537]">Create Systems and Enabling Conditions</h3>
+                    <p class="mt-3 flex-1 text-sm text-[#2C3E3D]">
+                        We strengthen local institutions, policies and inclusive conditions so that progress lasts beyond any single project.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2.5">
+                        <button type="button" class="learn-more-toggle inline-flex items-center justify-center gap-1 rounded-full bg-[#113537] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B2426]">
+                            Learn More 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-2 text-xs font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">
+                            Explore Our Work
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#BC4B2A] px-4 py-2 text-xs font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">
+                            Partner with Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Hidden Details Panel (Toggled via JS) -->
+        <div id="impact-details-panel" class="hidden mt-10 overflow-hidden rounded-r-xl border-l-[6px] border-[#BC4B2A] bg-[#F9ECE8]">
+            <div class="grid grid-cols-1 gap-8 p-6 md:p-10 lg:grid-cols-12 lg:gap-12">
+                
+                <!-- Left Details Area -->
+                <div class="lg:col-span-7">
+                    <h3 class="text-2xl font-bold text-[#113537]">Respond to Crises</h3>
+                    <p class="mt-3 text-[#2C3E3D]">
+                        Anticipate, prepare for and respond to crises by protecting lives and dignity, meeting immediate needs and supporting early recovery.
+                    </p>
+
+                    <h4 class="mt-8 text-xs font-bold uppercase tracking-widest text-[#113537]">How We Do It</h4>
+                    <ul class="mt-3 space-y-2 text-sm text-[#2C3E3D]">
+                        <li class="flex items-start">
+                            <span class="mr-2 mt-1 block h-1.5 w-1.5 shrink-0 rounded-full bg-[#113537]"></span>
+                            Deliver emergency water, food and health support when crisis strikes
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 mt-1 block h-1.5 w-1.5 shrink-0 rounded-full bg-[#113537]"></span>
+                            Protect people at risk and uphold their safety and dignity
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 mt-1 block h-1.5 w-1.5 shrink-0 rounded-full bg-[#113537]"></span>
+                            Prepare communities for droughts and floods
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 mt-1 block h-1.5 w-1.5 shrink-0 rounded-full bg-[#113537]"></span>
+                            Support early recovery of livelihoods and services
+                        </li>
+                    </ul>
+
+                    <h4 class="mt-8 text-xs font-bold uppercase tracking-widest text-[#113537]">Who We Serve</h4>
+                    <p class="mt-2 text-sm text-[#2C3E3D]">
+                        People affected by drought, floods, conflict and displacement.
+                    </p>
+                </div>
+
+                <!-- Right Tags & Buttons Area -->
+                <div class="lg:col-span-5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#113537]">Related Focus Areas</h4>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#113537] shadow-sm">
+                            Emergency Response and Protection
+                        </span>
+                        <span class="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#113537] shadow-sm">
+                            Climate and Disaster Resilience
+                        </span>
+                    </div>
+
+                    <div class="mt-10 flex flex-wrap gap-3">
+                        <a href="#" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B2426]">
+                            Explore Our Work
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-full border border-[#BC4B2A] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#BC4B2A] transition-colors hover:bg-white">
+                            Partner with Us
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Script to handle the toggle -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleButtons = document.querySelectorAll('.learn-more-toggle');
+        const detailsPanel = document.getElementById('impact-details-panel');
+
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Toggle the 'hidden' class to show/hide the panel
+                if (detailsPanel.classList.contains('hidden')) {
+                    detailsPanel.classList.remove('hidden');
+                    // Smooth scroll to the details panel on mobile
+                    detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    detailsPanel.classList.add('hidden');
+                }
+            });
+        });
+    });
+</script>
+
+
+<!-- pathway impact -->
+
+<section class="bg-[#113537] px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        
+        <!-- Section Header -->
+        <div class="mb-12 max-w-3xl">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#C69C4E]">
+                How We Work
+            </h3>
+            <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+                Our Pathways to Impact
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[#A5BDBA] sm:text-lg">
+                We deliver programmes, apply technical expertise and influence change through three mutually reinforcing pathways.
+            </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            
+            <!-- Card 1: Direct Implementation -->
+            <div class="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-sm transition-colors hover:bg-white/10">
+                <!-- Implementation Icon (Cog/Settings) -->
+                <div class="mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10 text-[#C69C4E]">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                </div>
+                
+                <h3 class="text-xl font-bold text-white">Direct Implementation</h3>
+                <p class="mt-2 text-sm font-semibold leading-relaxed text-[#C69C4E]">
+                    Addressing needs and service delivery gaps
+                </p>
+                <p class="mt-4 flex-1 text-sm leading-relaxed text-[#A5BDBA]">
+                    We deliver lifesaving and life-changing programmes directly with and for communities.
+                </p>
+                
+                <div class="mt-8 flex flex-col gap-3">
+                    <a href="#" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#113537] transition-all hover:bg-gray-100">
+                        Explore Our Programmes
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-white/10">
+                        Support Our Work
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Advisory Expertise -->
+            <div class="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-sm transition-colors hover:bg-white/10">
+                <!-- Lightbulb Icon -->
+                <div class="mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10 text-[#C69C4E]">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.82 1.508-2.316a7.5 7.5 0 1 0-7.516 0c.85.496 1.508 1.333 1.508 2.316V18" />
+                    </svg>
+                </div>
+                
+                <h3 class="text-xl font-bold text-white">Advisory Expertise</h3>
+                <p class="mt-2 text-sm font-semibold leading-relaxed text-[#C69C4E]">
+                    Addressing capacity, evidence and systems gaps
+                </p>
+                <p class="mt-4 flex-1 text-sm leading-relaxed text-[#A5BDBA]">
+                    We share technical expertise, evidence and practical tools with partners, institutions and communities.
+                </p>
+                
+                <div class="mt-8 flex flex-col gap-3">
+                    <a href="#" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#113537] transition-all hover:bg-gray-100">
+                        Request Technical Support
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-white/10">
+                        Explore Our Advisory Work
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: Advocacy -->
+            <div class="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-sm transition-colors hover:bg-white/10">
+                <!-- Megaphone Icon -->
+                <div class="mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-10 w-10 text-[#C69C4E]">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                    </svg>
+                </div>
+                
+                <h3 class="text-xl font-bold text-white">Advocacy</h3>
+                <p class="mt-2 text-sm font-semibold leading-relaxed text-[#C69C4E]">
+                    Addressing policy, governance and systemic barriers
+                </p>
+                <p class="mt-4 flex-1 text-sm leading-relaxed text-[#A5BDBA]">
+                    We amplify community voices and influence policies and practices for inclusive, lasting change.
+                </p>
+                
+                <div class="mt-8 flex flex-col gap-3">
+                    <a href="#" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#113537] transition-all hover:bg-gray-100">
+                        Join Our Advocacy
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-white/10">
+                        Explore Our Advocacy Work
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--  focus area section -->
+  <section class="bg-[#F7F1E5] px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        
+        <!-- Section Header -->
+        <div class="mb-10 max-w-3xl">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#BC4B2A]">
+                Where We Work
+            </h3>
+            <h2 class="mt-2 text-3xl font-extrabold text-[#113537] sm:text-4xl">
+                Our Focus Areas
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-[#2C3E3D] sm:text-base">
+                We translate our three impact priorities into eight interconnected programme areas.
+            </p>
+        </div>
+
+        <!-- 8-Card Grid -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-8">
+            
+            <!-- Card 1: Emergency Response -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#D96C4A] to-[#E58C73]">
+                    <img src="/api/placeholder/400/200" alt="Emergency Response" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Emergency Response and Protection
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Emergency Response and Protection</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We offer vital support and resources to our communities when they need us most.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: WASH -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#2A7588] to-[#4B98AB]">
+                    <img src="/api/placeholder/400/200" alt="WASH" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Water, Sanitation and Hygiene (WASH)
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Water, Sanitation and Hygiene (WASH)</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We work with communities to provide access to clean water, safe sanitation and better hygiene.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Food Security -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#C69C4E] to-[#E3C488]">
+                    <img src="/api/placeholder/400/200" alt="Food Security" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Food Security and Livelihoods
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Food Security and Livelihoods</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We help create food security and more sustainable livelihoods for our communities.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Health and Nutrition -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#A84A5C] to-[#CA6E81]">
+                    <img src="/api/placeholder/400/200" alt="Health and Nutrition" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Health and Nutrition
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Health and Nutrition</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We provide health and nutritional support for healthier, stronger communities.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Education and Skills -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#625997] to-[#8A81B8]">
+                    <img src="/api/placeholder/400/200" alt="Education" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Education and Skills Development
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Education and Skills Development</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We build better futures by enabling a strong and stable educational environment and giving young people the skills to earn a living.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Economic Empowerment -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#5D8667] to-[#80A68A]">
+                    <img src="/api/placeholder/400/200" alt="Economic Empowerment" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Economic Empowerment and Inclusive Growth
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Economic Empowerment and Inclusive Growth</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We equip our communities with the business skills and access to finance, markets and decent work they need to thrive.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Good Governance -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#1C4E4F] to-[#367173]">
+                    <img src="/api/placeholder/400/200" alt="Good Governance" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Good Governance
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Good Governance</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We help communities find their voice, and public institutions answer to the people they serve.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Climate Resilience -->
+            <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                <div class="relative h-36 w-full bg-gradient-to-br from-[#857643] to-[#AFA170]">
+                    <img src="/api/placeholder/400/200" alt="Climate Resilience" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
+                    <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
+                        Photo: Climate and Disaster Resilience
+                    </div>
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                    <h3 class="text-base font-bold leading-tight text-[#113537]">Climate and Disaster Resilience</h3>
+                    <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
+                        We help communities prepare for droughts and floods and adapt to a changing climate.
+                    </p>
+                    <div class="mt-6 flex flex-col items-start gap-2.5">
+                        <a href="#" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
+                        <a href="#" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 
 
 <!-- =====================================================
@@ -477,6 +1031,125 @@
 
     </div>
 
+</section>
+
+<!-- our commitment  -->
+ <!-- Our Principles / Commitments Section -->
+<section class="bg-white px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        
+        <!-- Header -->
+        <div class="mb-14 max-w-3xl">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#BC4B2A]">
+                Our Principles
+            </h3>
+            <h2 class="mt-2 text-3xl font-extrabold text-[#113537] sm:text-4xl">
+                Our Commitments
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[#2C3E3D]">
+                Across all our programmes and partnerships, we are committed to the principles that guide how we work.
+            </p>
+        </div>
+
+        <!-- 6-Column Grid -->
+        <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            
+            <!-- Item 01 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">01</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Protection and Accountability</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We put people's safety, dignity and voice at the centre of every programme.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 02 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">02</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Gender Equality and Social Inclusion</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We ensure women, girls, youth and marginalised groups participate and benefit.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 03 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">03</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Locally Led Action and Partnership</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We work with and through local actors, communities and institutions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 04 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">04</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Conflict Sensitivity and Do No Harm</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We understand context and ensure our work strengthens peace, not tension.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 05 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">05</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Climate and Environmental Sustainability</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We design programmes that protect natural resources and build climate resilience.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 06 -->
+            <div class="flex items-start gap-4 border-t-2 border-[#113537] pt-6">
+                <span class="text-2xl font-bold text-[#BC4B2A]">06</span>
+                <div>
+                    <h4 class="text-lg font-bold text-[#113537]">Integrity and Good Governance</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-[#2C3E3D]">
+                        We are transparent, accountable and responsible stewards of the resources entrusted to us.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="bg-[#113537] px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-4xl text-center">
+        <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+            Be Part of Meaningful Change
+        </h2>
+        <p class="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[#A5BDBA] sm:text-lg">
+            Lasting change requires collective effort. Join us in responding to crises, building self-reliance and resilience, and creating the conditions for lasting change in Somalia.
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="#" class="inline-flex rounded-full bg-[#BC4B2A] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#A84A5C]">
+                Support Our Work
+            </a>
+            <a href="#" class="inline-flex rounded-full border border-white/70 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10">
+                Request Technical Support
+            </a>
+            <a href="#" class="inline-flex rounded-full border border-white/70 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10">
+                Join Our Advocacy
+            </a>
+            <a href="#" class="inline-flex rounded-full border border-white/70 bg-transparent px-6 py-2.5 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10">
+                Explore Our Work
+            </a>
+        </div>
+    </div>
 </section>
 
 

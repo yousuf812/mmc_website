@@ -20,6 +20,7 @@ urlpatterns = [
 
     # Main Buyer URL
     path("supply-for-us/", include("tenders.urls")),
+    path("sectors/", include("sectors.urls")),
 
     # Old URL Redirect
     path(

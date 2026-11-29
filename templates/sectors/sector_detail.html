@@ -1,0 +1,1241 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ sector.get_sector_name_display }} | MMC{% endblock %}
+
+{% block content %}
+
+
+<!-- =====================================================
+     1. SECTOR HERO
+===================================================== -->
+
+<section class="relative isolate overflow-hidden bg-[#084843]">
+
+    <!-- Background Image -->
+    {% if sector.hero_image %}
+        <div class="absolute inset-0 -z-20">
+            <img
+                src="{{ sector.hero_image.url }}"
+                alt="{{ sector.hero_image_alt|default:sector.get_sector_name_display }}"
+                class="h-full w-full object-cover opacity-30"
+            >
+        </div>
+    {% endif %}
+
+    <!-- Background Overlay -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#084843] via-[#084843]/95 to-[#084843]/75"></div>
+
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-8 text-sm text-white/70">
+
+            <a href="{% url 'pages:home' %}" class="transition hover:text-white">
+                Home
+            </a>
+
+            <span class="mx-2">/</span>
+
+            <a href="{% url 'sectors:sector_list' %}" class="transition hover:text-white">
+                Focus Areas
+            </a>
+
+            <span class="mx-2">/</span>
+
+            <span class="font-medium text-white">
+                {{ sector.get_sector_name_display }}
+            </span>
+
+        </nav>
+
+
+        <div class="max-w-5xl">
+
+            <!-- Status, Priority, Sector and Delivery Tags -->
+            <div class="flex flex-wrap items-center gap-2">
+
+                <!-- Status -->
+                <span class="inline-flex items-center rounded-full border border-[#e97c61]/60 bg-[#e97c61]/20 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white">
+                    {{ sector.get_status_display }}
+                </span>
+
+                <!-- Priority -->
+                {% for item in sector.priority_selections.all %}
+                    {% if forloop.first %}
+                        <span class="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white">
+                            {{ item.priority.get_name_display }}
+                        </span>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Sector -->
+                <span class="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white">
+                    {{ sector.get_sector_name_display }}
+                </span>
+
+                <!-- Delivery Approaches -->
+                {% for item in sector.delivery_approach_selections.all %}
+                    <span class="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white">
+                        {{ item.delivery_approach.get_name_display }}
+                    </span>
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Sector Title -->
+            <h1 class="mt-7 max-w-4xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                {{ sector.get_sector_name_display }}
+            </h1>
+
+
+            <!-- Subtitle -->
+            {% if sector.subtitle %}
+                <p class="mt-4 max-w-3xl text-xl font-semibold leading-8 text-[#f5b19e] sm:text-2xl">
+                    {{ sector.subtitle }}
+                </p>
+            {% endif %}
+
+
+            <!-- Short Description -->
+            <p class="mt-5 max-w-3xl text-base leading-8 text-white/85 sm:text-lg">
+                {{ sector.short_statement }}
+            </p>
+
+
+            <!-- Project / Sector Information -->
+            {% if sector.location_selections.exists or sector.duration or sector.client or sector.donor %}
+
+                <div class="mt-10 grid gap-5 border-t border-white/20 pt-7 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <!-- Location -->
+                    {% if sector.location_selections.exists %}
+                        <div>
+
+                            <p class="text-xs font-bold uppercase tracking-wider text-white/50">
+                                Location
+                            </p>
+
+                            <div class="mt-3 flex flex-wrap gap-2">
+
+                                {% for item in sector.location_selections.all %}
+                                    <span class="text-sm font-semibold text-white">
+                                        {{ item.location.name }}{% if not forloop.last %},{% endif %}
+                                    </span>
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Duration -->
+                    {% if sector.duration %}
+                        <div>
+
+                            <p class="text-xs font-bold uppercase tracking-wider text-white/50">
+                                Duration
+                            </p>
+
+                            <p class="mt-3 text-sm font-semibold leading-6 text-white">
+                                {{ sector.duration }}
+                            </p>
+
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Client -->
+                    {% if sector.client %}
+                        <div>
+
+                            <p class="text-xs font-bold uppercase tracking-wider text-white/50">
+                                Client
+                            </p>
+
+                            <p class="mt-3 text-sm font-semibold leading-6 text-white">
+                                {{ sector.client }}
+                            </p>
+
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Donor -->
+                    {% if sector.donor %}
+                        <div>
+
+                            <p class="text-xs font-bold uppercase tracking-wider text-white/50">
+                                Donor
+                            </p>
+
+                            <p class="mt-3 text-sm font-semibold leading-6 text-white">
+                                {{ sector.donor }}
+                            </p>
+
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Hero Image Caption and Credit -->
+            {% if sector.hero_image_caption or sector.hero_image_credit %}
+
+                <div class="mt-7 border-t border-white/10 pt-5 text-xs leading-6 text-white/60">
+
+                    {% if sector.hero_image_caption %}
+                        <span>{{ sector.hero_image_caption }}</span>
+                    {% endif %}
+
+                    {% if sector.hero_image_credit %}
+                        <span class="ml-2">
+                            Photo credit: {{ sector.hero_image_credit }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     DYNAMIC IN-PAGE NAVIGATION
+=========================================== -->
+
+<nav class="sticky top-20 z-30 border-y border-gray-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto max-w-7xl overflow-x-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex min-w-max items-center gap-6 py-4 text-sm font-semibold">
+
+            {% if sector.why_it_matters or sector.headline_statistics.exists %}
+                <a href="#why-it-matters" class="text-gray-600 transition hover:text-[#084843]">
+                    Why It Matters
+                </a>
+            {% endif %}
+
+            {% if sector.aims.exists or sector.sdg_selections.exists %}
+                <a href="#our-aims" class="text-gray-600 transition hover:text-[#084843]">
+                    Our Aims
+                </a>
+            {% endif %}
+
+            {% if sector.interventions.exists %}
+                <a href="#what-we-do" class="text-gray-600 transition hover:text-[#084843]">
+                    What We Do
+                </a>
+            {% endif %}
+
+            {% if sector.direct_implementation or sector.advisory_expertise or sector.advocacy %}
+                <a href="#how-we-deliver" class="text-gray-600 transition hover:text-[#084843]">
+                    How We Deliver
+                </a>
+            {% endif %}
+
+            {% if sector.beneficiary_groups.exists or sector.location_selections.exists %}
+                <a href="#who-we-serve" class="text-gray-600 transition hover:text-[#084843]">
+                    Who We Serve
+                </a>
+            {% endif %}
+
+            {% if sector.impact_statistics.exists or featured_projects or sector.partners.exists %}
+                <a href="#our-impact" class="text-gray-600 transition hover:text-[#084843]">
+                    Our Work in Action
+                </a>
+            {% endif %}
+
+            {% if publications or related_news or impact_stories or sector.additional_links.exists %}
+                <a href="#evidence" class="text-gray-600 transition hover:text-[#084843]">
+                    Evidence & Resources
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+<!-- =====================================================
+     2. WHY IT MATTERS
+===================================================== -->
+
+{% if sector.why_it_matters or sector.headline_statistics.exists %}
+
+<section id="why-it-matters" class="scroll-mt-20 bg-white py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+
+            <div>
+
+                <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                    Understanding the Challenge
+                </span>
+
+                <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                    Why It Matters
+                </h2>
+
+                <div class="mt-6 whitespace-pre-line text-base leading-8 text-gray-600">
+                    {{ sector.why_it_matters }}
+                </div>
+
+            </div>
+
+            {% if sector.headline_statistics.exists %}
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                    {% for statistic in sector.headline_statistics.all %}
+
+                        <div class="rounded-2xl border border-gray-200 bg-[#f5f8f7] p-6">
+
+                            <p class="text-3xl font-bold text-[#084843]">
+                                {{ statistic.number }}
+                            </p>
+
+                            <p class="mt-3 text-sm font-semibold leading-6 text-gray-700">
+                                {{ statistic.label }}
+                            </p>
+
+                            <p class="mt-4 text-xs leading-5 text-gray-500">
+                                Source: {{ statistic.source }}
+                                {% if statistic.year %}({{ statistic.year }}){% endif %}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     3. OUR AIMS
+===================================================== -->
+
+{% if sector.aims.exists or sector.sdg_selections.exists %}
+
+<section id="our-aims" class="scroll-mt-20 bg-[#f5f8f7] py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Our Direction
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                Our Aims
+            </h2>
+
+        </div>
+
+        {% if sector.aims.exists %}
+
+            <div class="mt-10 grid gap-5 md:grid-cols-3">
+
+                {% for aim in sector.aims.all %}
+
+                    <div class="rounded-2xl border border-gray-200 bg-white p-7">
+
+                        <span class="text-sm font-bold text-[#e97c61]">
+                            AIM {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <h3 class="mt-4 text-xl font-bold text-[#084843]">
+                            {{ aim.title }}
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-7 text-gray-600">
+                            {{ aim.text }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if sector.sdg_selections.exists %}
+
+            <div class="mt-12 border-t border-gray-200 pt-10">
+
+                <h3 class="text-xl font-bold text-[#084843]">
+                    Sustainable Development Goals
+                </h3>
+
+                <div class="mt-6 flex flex-wrap gap-4">
+
+                    {% for item in sector.sdg_selections.all %}
+
+                        <div class="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3">
+
+                            {% if item.sdg.icon_image %}
+                                <img src="{{ item.sdg.icon_image.url }}"
+                                     alt="SDG {{ item.sdg.number }}"
+                                     class="h-12 w-12 rounded-lg object-cover">
+                            {% else %}
+                                <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-[#084843] text-lg font-bold text-white">
+                                    {{ item.sdg.number }}
+                                </span>
+                            {% endif %}
+
+                            <span class="max-w-[180px] text-sm font-semibold text-gray-700">
+                                {{ item.sdg.title }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     4. WHAT WE DO
+===================================================== -->
+
+{% if sector.interventions.exists %}
+
+<section id="what-we-do" class="scroll-mt-20 bg-white py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Our Interventions
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                What We Do
+            </h2>
+
+            <p class="mt-4 text-base leading-8 text-gray-600">
+                We translate our sector commitments into practical,
+                locally led interventions that respond to community needs.
+            </p>
+
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            {% for intervention in sector.interventions.all %}
+
+                <div class="rounded-2xl border border-gray-200 p-7 transition hover:-translate-y-1 hover:shadow-lg">
+
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf2ef] text-sm font-bold text-[#084843]">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                    <h3 class="mt-5 text-lg font-bold text-[#084843]">
+                        {{ intervention.title }}
+                    </h3>
+
+                    <p class="mt-3 text-sm leading-7 text-gray-600">
+                        {{ intervention.line }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     5. HOW WE DELIVER
+===================================================== -->
+
+{% if sector.direct_implementation or sector.advisory_expertise or sector.advocacy %}
+
+<section id="how-we-deliver" class="scroll-mt-20 bg-[#084843] py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Our Delivery Approach
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-white sm:text-4xl">
+                How We Deliver
+            </h2>
+
+            <p class="mt-4 text-base leading-8 text-white/75">
+                We combine practical implementation, technical expertise
+                and collaboration to deliver sustainable outcomes.
+            </p>
+
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+
+            {% if sector.direct_implementation %}
+                <div class="rounded-2xl border border-white/15 bg-white/10 p-7">
+                    <h3 class="text-xl font-bold text-white">
+                        Direct Implementation
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-white/75">
+                        {{ sector.direct_implementation }}
+                    </p>
+                </div>
+            {% endif %}
+
+            {% if sector.advisory_expertise %}
+                <div class="rounded-2xl border border-white/15 bg-white/10 p-7">
+                    <h3 class="text-xl font-bold text-white">
+                        Advisory Expertise
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-white/75">
+                        {{ sector.advisory_expertise }}
+                    </p>
+                </div>
+            {% endif %}
+
+            {% if sector.advocacy %}
+                <div class="rounded-2xl border border-white/15 bg-white/10 p-7">
+                    <h3 class="text-xl font-bold text-white">
+                        Advocacy
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-white/75">
+                        {{ sector.advocacy }}
+                    </p>
+                </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     6. WHO WE SERVE AND WHERE
+===================================================== -->
+
+{% if sector.beneficiary_groups.exists or sector.location_selections.exists %}
+
+<section id="who-we-serve" class="scroll-mt-20 bg-white py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Our Communities
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                Who We Serve and Where
+            </h2>
+
+        </div>
+
+        <div class="mt-10 grid gap-10 md:grid-cols-2">
+
+            {% if sector.beneficiary_groups.exists %}
+
+                <div>
+
+                    <h3 class="text-xl font-bold text-[#084843]">
+                        Who We Serve
+                    </h3>
+
+                    <div class="mt-5 space-y-3">
+
+                        {% for group in sector.beneficiary_groups.all %}
+
+                            <div class="flex items-start gap-3 rounded-xl bg-[#f5f8f7] p-4">
+
+                                <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#084843] text-xs font-bold text-white">
+                                    ✓
+                                </span>
+
+                                <p class="text-sm leading-6 text-gray-700">
+                                    {{ group.title }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            {% if sector.location_selections.exists %}
+
+                <div>
+
+                    <h3 class="text-xl font-bold text-[#084843]">
+                        Where We Work
+                    </h3>
+
+                    <div class="mt-5 flex flex-wrap gap-3">
+
+                        {% for item in sector.location_selections.all %}
+
+                            <span class="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-[#084843]">
+                                {{ item.location.name }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     7. OUR WORK IN ACTION
+===================================================== -->
+
+{% if sector.impact_statistics.exists or featured_projects or sector.partners.exists %}
+
+<section id="our-impact" class="scroll-mt-20 bg-[#f5f8f7] py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Results and Partnerships
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                Our Work in Action
+            </h2>
+
+        </div>
+
+
+        {% if sector.impact_statistics.exists %}
+
+            <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+
+                {% for statistic in sector.impact_statistics.all %}
+
+                    <div class="rounded-2xl bg-[#084843] p-6">
+
+                        <p class="text-3xl font-bold text-white">
+                            {{ statistic.number }}
+                        </p>
+
+                        <p class="mt-3 text-sm font-semibold leading-6 text-white/85">
+                            {{ statistic.label }}
+                        </p>
+
+                        <p class="mt-3 text-xs text-white/60">
+                            {{ statistic.period }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        
+{% if featured_projects %}
+
+    <div class="mt-14">
+
+        <div class="flex flex-wrap items-end justify-between gap-4">
+
+            <h3 class="text-2xl font-bold text-[#084843]">
+                Projects in This Sector
+            </h3>
+
+            <a href="{% url 'projects:project_list' %}"
+               class="text-sm font-bold text-[#084843] hover:text-[#e97c61]">
+                View All Projects →
+            </a>
+
+        </div>
+
+        <div class="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for item in featured_projects %}
+
+                <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+
+                    {% if item.project.featured_image %}
+
+                        <img
+                            src="{{ item.project.featured_image.url }}"
+                            alt="{{ item.project.image_alt_text }}"
+                            class="h-48 w-full object-cover"
+                            loading="lazy"
+                        >
+
+                    {% endif %}
+
+                    <div class="p-6">
+
+                        <h4 class="text-lg font-bold text-[#084843]">
+                            {{ item.project.title }}
+                        </h4>
+
+                        <p class="mt-3 text-sm leading-7 text-gray-600">
+                            {{ item.project.short_description }}
+                        </p>
+
+                        <a href="{% url 'projects:project_detail' item.project.slug %}"
+                           class="mt-5 inline-flex text-sm font-bold text-[#084843] hover:text-[#e97c61]">
+                            Explore Project →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+
+        {% if sector.partners.exists %}
+
+            <div class="mt-14 border-t border-gray-200 pt-10">
+
+                <h3 class="text-xl font-bold text-[#084843]">
+                    Our Partners and Donors
+                </h3>
+
+                <div class="mt-7 flex flex-wrap items-center gap-8">
+
+                    {% for partner in sector.partners.all %}
+
+                        <div class="flex flex-col items-center gap-2">
+
+                            <img src="{{ partner.logo.url }}"
+                                 alt="{{ partner.name }}"
+                                 class="h-16 max-w-[150px] object-contain"
+                                 loading="lazy">
+
+                            <span class="text-xs font-semibold text-gray-600">
+                                {{ partner.name }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     8. EVIDENCE AND RESOURCES
+===================================================== -->
+
+{% if publications or related_news or impact_stories or sector.additional_links.exists %}
+
+<section id="evidence" class="scroll-mt-20 bg-white py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+            <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                Knowledge and Evidence
+            </span>
+
+            <h2 class="mt-4 text-3xl font-bold text-[#084843] sm:text-4xl">
+                Evidence and Resources
+            </h2>
+        </div>
+
+        <!-- Publications -->
+        {% if publications %}
+
+            <div class="mt-10">
+
+                <h3 class="text-2xl font-bold text-[#084843]">
+                    Publications
+                </h3>
+
+                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {% for item in publications %}
+
+                        <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+
+                            {% if item.cover_image %}
+                                <img
+                                    src="{{ item.cover_image.url }}"
+                                    alt="{{ item.image_alt_text|default:item.title }}"
+                                    class="h-48 w-full object-cover"
+                                    loading="lazy"
+                                >
+                            {% endif %}
+
+                            <div class="p-6">
+
+                                <h4 class="text-lg font-bold text-[#084843]">
+                                    {{ item.title }}
+                                </h4>
+
+                                <p class="mt-3 text-sm leading-7 text-gray-600">
+                                    {{ item.description|truncatewords:25 }}
+                                </p>
+
+                                {% if item.published_at %}
+                                    <p class="mt-3 text-xs text-gray-500">
+                                        {{ item.published_at|date:"d M Y" }}
+                                    </p>
+                                {% endif %}
+
+                                <a href="/resources/publications/{{ item.slug }}/"
+                                   class="mt-5 inline-flex text-sm font-bold text-[#084843] hover:text-[#e97c61]">
+                                    View Publication →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- News and Updates -->
+        {% if related_news %}
+
+            <div class="mt-12 border-t border-gray-200 pt-10">
+
+                <h3 class="text-2xl font-bold text-[#084843]">
+                    News and Updates
+                </h3>
+
+                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {% for item in related_news %}
+
+                        <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+
+                            {% if item.featured_image %}
+                                <img
+                                    src="{{ item.featured_image.url }}"
+                                    alt="{{ item.image_alt_text|default:item.title }}"
+                                    class="h-48 w-full object-cover"
+                                    loading="lazy"
+                                >
+                            {% endif %}
+
+                            <div class="p-6">
+
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#e97c61]">
+                                    {{ item.get_category_display }}
+                                </span>
+
+                                <h4 class="mt-3 text-lg font-bold text-[#084843]">
+                                    {{ item.title }}
+                                </h4>
+
+                                <p class="mt-3 text-sm leading-7 text-gray-600">
+                                    {{ item.excerpt|truncatewords:25 }}
+                                </p>
+
+                                {% if item.published_at %}
+                                    <p class="mt-3 text-xs text-gray-500">
+                                        {{ item.published_at|date:"d M Y" }}
+                                    </p>
+                                {% endif %}
+
+                                <a href="/resources/news/{{ item.slug }}/"
+                                   class="mt-5 inline-flex text-sm font-bold text-[#084843] hover:text-[#e97c61]">
+                                    Read More →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Impact Stories -->
+        {% if impact_stories %}
+
+            <div class="mt-12 border-t border-gray-200 pt-10">
+
+                <h3 class="text-2xl font-bold text-[#084843]">
+                    Impact Stories
+                </h3>
+
+                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {% for item in impact_stories %}
+
+                        <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+
+                            {% if item.featured_image %}
+                                <img
+                                    src="{{ item.featured_image.url }}"
+                                    alt="{{ item.image_alt_text|default:item.title }}"
+                                    class="h-48 w-full object-cover"
+                                    loading="lazy"
+                                >
+                            {% endif %}
+
+                            <div class="p-6">
+
+                                <h4 class="text-lg font-bold text-[#084843]">
+                                    {{ item.title }}
+                                </h4>
+
+                                <p class="mt-3 text-sm leading-7 text-gray-600">
+                                    {{ item.excerpt|truncatewords:25 }}
+                                </p>
+
+                                {% if item.published_at %}
+                                    <p class="mt-3 text-xs text-gray-500">
+                                        {{ item.published_at|date:"d M Y" }}
+                                    </p>
+                                {% endif %}
+
+                                <a href="/resources/news/{{ item.slug }}/"
+                                   class="mt-5 inline-flex text-sm font-bold text-[#084843] hover:text-[#e97c61]">
+                                    Read Impact Story →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Additional Links -->
+        {% if sector.additional_links.exists %}
+
+            <div class="mt-12 border-t border-gray-200 pt-8">
+
+                <h3 class="text-xl font-bold text-[#084843]">
+                    Additional Links
+                </h3>
+
+                <div class="mt-5 flex flex-wrap gap-3">
+
+                    {% for link in sector.additional_links.all %}
+
+                        <a href="{{ link.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="rounded-lg border border-gray-200 px-5 py-3 text-sm font-semibold text-[#084843] transition hover:border-[#084843] hover:bg-[#f5f8f7]">
+                            {{ link.title }} ↗
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- =====================================================
+     9. SUPPORT THIS SECTOR
+===================================================== -->
+
+{% if sector.show_support_box %}
+
+<section class="bg-[#eaf2ef] py-16 sm:py-20">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="grid gap-8 rounded-3xl bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-2 lg:items-center">
+
+            <div>
+
+                <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+                    Make a Difference
+                </span>
+
+                <h2 class="mt-4 text-3xl font-bold text-[#084843]">
+                    Support This Sector
+                </h2>
+
+                <p class="mt-4 text-base leading-8 text-gray-600">
+                    {% if sector.support_text %}
+                        {{ sector.support_text }}
+                    {% else %}
+                        Join us in supporting locally led solutions and
+                        meaningful change for communities across Somalia.
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="flex flex-wrap gap-4 lg:justify-end">
+
+                <a href="{% url 'engagement:page' 'donate-support' %}"
+                   class="rounded-lg bg-[#e97c61] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#d96b50]">
+                    Support Our Work
+                </a>
+
+                <a href="{% url 'engagement:page' 'partnerships' %}"
+                   class="rounded-lg bg-[#084843] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#063a36]">
+                    Partner With Us
+                </a>
+
+                <a href="{% url 'contact:contact' %}"
+                   class="rounded-lg border border-[#084843] px-6 py-3.5 text-sm font-bold text-[#084843] transition hover:bg-[#084843] hover:text-white">
+                    Contact MMC
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- ==========================================
+    10 KEEP EXPLORING - RELATED SECTORS
+=========================================== -->
+
+<section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-10 text-center">
+            <span class="text-sm font-bold uppercase tracking-wider text-[#e97c61]">
+                Explore More
+            </span>
+
+            <h2 class="mt-3 text-3xl font-bold text-[#084843] sm:text-4xl">
+                Keep Exploring
+            </h2>
+
+            <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600">
+                Discover more of MMC's focus areas and learn how our work connects
+                across communities and sectors.
+            </p>
+        </div>
+
+        {% if related_sectors %}
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                {% for item in related_sectors %}
+                    <a href="{{ item.related_sector.get_absolute_url }}"
+                       class="group rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#084843] hover:shadow-lg">
+
+                        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f1ef] text-2xl">
+                            {{ item.related_sector.icon|default:"✦" }}
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#084843] transition group-hover:text-[#e97c61]">
+                            {{ item.related_sector.get_sector_name_display }}
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-6 text-gray-600">
+                            {{ item.related_sector.short_statement|truncatewords:22 }}
+                        </p>
+
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#084843]">
+                            Explore Focus Area
+                            <span aria-hidden="true">→</span>
+                        </span>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+        <!-- Previous / Next Navigation -->
+        <div class="mt-12 grid gap-4 border-t border-gray-200 pt-8 sm:grid-cols-2">
+
+            <div>
+                {% if previous_sector %}
+                    <a href="{{ previous_sector.get_absolute_url }}"
+                       class="group inline-flex flex-col">
+                        <span class="text-sm font-medium text-gray-500">
+                            ← Previous Focus Area
+                        </span>
+
+                        <span class="mt-2 text-lg font-bold text-[#084843] group-hover:text-[#e97c61]">
+                            {{ previous_sector.get_sector_name_display }}
+                        </span>
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="sm:text-right">
+                {% if next_sector %}
+                    <a href="{{ next_sector.get_absolute_url }}"
+                       class="group inline-flex flex-col">
+                        <span class="text-sm font-medium text-gray-500">
+                            Next Focus Area →
+                        </span>
+
+                        <span class="mt-2 text-lg font-bold text-[#084843] group-hover:text-[#e97c61]">
+                            {{ next_sector.get_sector_name_display }}
+                        </span>
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Back to Focus Areas -->
+        <div class="mt-10 text-center">
+            <a href="{% url 'sectors:sector_list' %}"
+               class="inline-flex items-center justify-center rounded-lg bg-[#084843] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#063b37]">
+                ← Back to All Focus Areas
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     11. SITE-WIDE CALL TO ACTION
+===================================================== -->
+
+<section class="bg-[#084843] py-16 sm:py-20">
+
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+
+        <span class="text-sm font-bold uppercase tracking-[0.18em] text-[#e97c61]">
+            Join Our Mission
+        </span>
+
+        <h2 class="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Be Part of Meaningful Change
+        </h2>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/80">
+            Together, we can support communities, strengthen local
+            capacity and contribute to a peaceful, resilient and
+            prosperous Somalia.
+        </p>
+
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+
+            <a href="{% url 'engagement:page' 'donate-support' %}"
+               class="rounded-lg bg-[#e97c61] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#d96b50]">
+                Support Our Work
+            </a>
+
+            <a href="{% url 'engagement:page' 'partnerships' %}"
+               class="rounded-lg border border-white/50 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#084843]">
+                Partner With MMC
+            </a>
+
+            <a href="{% url 'contact:contact' %}"
+               class="rounded-lg border border-white/50 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#084843]">
+                Contact MMC
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

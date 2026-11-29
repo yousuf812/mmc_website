@@ -1,6 +1,11 @@
+
 from django.db import models
 from django.utils.text import slugify
 
+
+# ============================================================
+# 1. PUBLICATIONS
+# ============================================================
 
 class Publication(models.Model):
 
@@ -13,13 +18,13 @@ class Publication(models.Model):
     ]
 
     title = models.CharField(
-        max_length=250
+        max_length=250,
     )
 
     slug = models.SlugField(
         max_length=255,
         unique=True,
-        blank=True
+        blank=True,
     )
 
     description = models.TextField()
@@ -27,49 +32,57 @@ class Publication(models.Model):
     cover_image = models.ImageField(
         upload_to="publications/covers/",
         blank=True,
-        null=True
+        null=True,
     )
 
     image_alt_text = models.CharField(
         max_length=250,
-        blank=True
+        blank=True,
     )
 
     document = models.FileField(
         upload_to="publications/documents/",
         blank=True,
-        null=True
+        null=True,
+    )
+
+    # Link this publication to one or more projects.
+    projects = models.ManyToManyField(
+        "projects.Project",
+        blank=True,
+        related_name="publications",
+        help_text="Select the projects related to this publication.",
     )
 
     access_level = models.CharField(
         max_length=20,
         choices=ACCESS_LEVEL_CHOICES,
-        default="public"
+        default="public",
     )
 
     published_at = models.DateTimeField(
         blank=True,
-        null=True
+        null=True,
     )
 
     is_featured = models.BooleanField(
-        default=False
+        default=False,
     )
 
     is_published = models.BooleanField(
-        default=False
+        default=False,
     )
 
     ordering = models.PositiveIntegerField(
-        default=0
+        default=0,
     )
 
     created_at = models.DateTimeField(
-        auto_now_add=True
+        auto_now_add=True,
     )
 
     updated_at = models.DateTimeField(
-        auto_now=True
+        auto_now=True,
     )
 
     class Meta:
@@ -79,6 +92,8 @@ class Publication(models.Model):
             "ordering",
             "-created_at",
         ]
+        verbose_name = "Publication"
+        verbose_name_plural = "Publications"
 
     def save(self, *args, **kwargs):
 
@@ -91,6 +106,10 @@ class Publication(models.Model):
         return self.title
 
 
+# ============================================================
+# 2. GALLERY ITEMS
+# ============================================================
+
 class GalleryItem(models.Model):
 
     MEDIA_TYPE_CHOICES = [
@@ -99,59 +118,59 @@ class GalleryItem(models.Model):
     ]
 
     title = models.CharField(
-        max_length=250
+        max_length=250,
     )
 
     media_type = models.CharField(
         max_length=10,
         choices=MEDIA_TYPE_CHOICES,
-        default="image"
+        default="image",
     )
 
     image = models.ImageField(
         upload_to="gallery/images/",
         blank=True,
-        null=True
+        null=True,
     )
 
     video_file = models.FileField(
         upload_to="gallery/videos/",
         blank=True,
-        null=True
+        null=True,
     )
 
     video_url = models.URLField(
-        blank=True
+        blank=True,
     )
 
     caption = models.TextField(
-        blank=True
+        blank=True,
     )
 
     alt_text = models.CharField(
         max_length=250,
-        blank=True
+        blank=True,
     )
 
     consent_cleared = models.BooleanField(
         default=False,
-        help_text="Confirm that required photography/video consent has been cleared."
+        help_text="Confirm that required photography/video consent has been cleared.",
     )
 
     is_published = models.BooleanField(
-        default=False
+        default=False,
     )
 
     ordering = models.PositiveIntegerField(
-        default=0
+        default=0,
     )
 
     created_at = models.DateTimeField(
-        auto_now_add=True
+        auto_now_add=True,
     )
 
     updated_at = models.DateTimeField(
-        auto_now=True
+        auto_now=True,
     )
 
     class Meta:
@@ -159,10 +178,16 @@ class GalleryItem(models.Model):
             "ordering",
             "-created_at",
         ]
+        verbose_name = "Gallery Item"
+        verbose_name_plural = "Gallery Items"
 
     def __str__(self):
         return self.title
 
+
+# ============================================================
+# 3. PRESS KIT ITEMS
+# ============================================================
 
 class PressKitItem(models.Model):
 
@@ -175,57 +200,57 @@ class PressKitItem(models.Model):
     ]
 
     title = models.CharField(
-        max_length=250
+        max_length=250,
     )
 
     item_type = models.CharField(
         max_length=20,
-        choices=ITEM_TYPE_CHOICES
+        choices=ITEM_TYPE_CHOICES,
     )
 
     description = models.TextField(
-        blank=True
+        blank=True,
     )
 
     file = models.FileField(
         upload_to="press-kit/",
         blank=True,
-        null=True
+        null=True,
     )
 
     image = models.ImageField(
         upload_to="press-kit/images/",
         blank=True,
-        null=True
+        null=True,
     )
 
     external_url = models.URLField(
-        blank=True
+        blank=True,
     )
 
     alt_text = models.CharField(
         max_length=250,
-        blank=True
+        blank=True,
     )
 
     consent_cleared = models.BooleanField(
-        default=False
+        default=False,
     )
 
     is_published = models.BooleanField(
-        default=False
+        default=False,
     )
 
     ordering = models.PositiveIntegerField(
-        default=0
+        default=0,
     )
 
     created_at = models.DateTimeField(
-        auto_now_add=True
+        auto_now_add=True,
     )
 
     updated_at = models.DateTimeField(
-        auto_now=True
+        auto_now=True,
     )
 
     class Meta:
@@ -233,6 +258,8 @@ class PressKitItem(models.Model):
             "ordering",
             "-created_at",
         ]
+        verbose_name = "Press Kit Item"
+        verbose_name_plural = "Press Kit Items"
 
     def __str__(self):
         return self.title

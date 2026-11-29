@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "engagement",
     "contact",
      "tenders",
+     "sectors",
 ]
 
 

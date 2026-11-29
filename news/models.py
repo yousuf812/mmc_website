@@ -1,3 +1,4 @@
+
 from django.db import models
 from django.utils.text import slugify
 
@@ -6,7 +7,8 @@ class NewsArticle(models.Model):
 
     CATEGORY_CHOICES = [
         ("news", "News"),
-        ("field_story", "Field Story"),
+        ("field_story", "Field Story / Impact Story"),
+        ("event_report", "Event Report"),
         ("analysis", "Thematic Analysis"),
         ("announcement", "Announcement"),
         ("staff_voice", "Staff Voice"),
@@ -17,17 +19,17 @@ class NewsArticle(models.Model):
     slug = models.SlugField(
         max_length=255,
         unique=True,
-        blank=True
+        blank=True,
     )
 
     category = models.CharField(
         max_length=30,
         choices=CATEGORY_CHOICES,
-        default="news"
+        default="news",
     )
 
     excerpt = models.TextField(
-        help_text="Short summary shown on news listing cards."
+        help_text="Short summary shown on news listing cards.",
     )
 
     content = models.TextField()
@@ -35,43 +37,57 @@ class NewsArticle(models.Model):
     featured_image = models.ImageField(
         upload_to="news/",
         blank=True,
-        null=True
+        null=True,
     )
 
     image_alt_text = models.CharField(
         max_length=250,
         blank=True,
-        help_text="Accessible description of the image."
+        help_text="Accessible description of the image.",
+    )
+
+    # Optional video for impact stories and field stories.
+    video_url = models.URLField(
+        blank=True,
+        help_text="Optional video URL related to this story.",
+    )
+
+    # A news article or impact story can relate to multiple projects.
+    projects = models.ManyToManyField(
+        "projects.Project",
+        blank=True,
+        related_name="news_articles",
+        help_text="Select the projects related to this article or story.",
     )
 
     author_name = models.CharField(
         max_length=150,
-        blank=True
+        blank=True,
     )
 
     published_at = models.DateTimeField(
         blank=True,
-        null=True
+        null=True,
     )
 
     is_featured = models.BooleanField(
-        default=False
+        default=False,
     )
 
     is_published = models.BooleanField(
-        default=False
+        default=False,
     )
 
     ordering = models.PositiveIntegerField(
-        default=0
+        default=0,
     )
 
     created_at = models.DateTimeField(
-        auto_now_add=True
+        auto_now_add=True,
     )
 
     updated_at = models.DateTimeField(
-        auto_now=True
+        auto_now=True,
     )
 
     class Meta:

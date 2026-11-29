@@ -1,516 +1,848 @@
+
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
     {{ project.title }} | MMC
 {% endblock %}
 
-
 {% block content %}
 
 {% include "projects/includes/submenu.html" with active_work_section="projects" %}
 
-<!-- HERO -->
 
-<section class="bg-slate-950 text-white">
+<!-- ==========================================================
+     1. PROJECT HERO
+========================================================== -->
 
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+<section class="overflow-hidden bg-slate-950 text-white">
+
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-8 text-sm text-slate-400">
+
+            <ol class="flex flex-wrap items-center gap-2">
+
+                <li>
+                    <a href="/" class="hover:text-white">Home</a>
+                </li>
+
+                <li aria-hidden="true">/</li>
+
+                <li>
+                    <a href="{% url 'projects:project_list' %}"
+                       class="hover:text-white">
+                        Our Work
+                    </a>
+                </li>
+
+                <li aria-hidden="true">/</li>
+
+                <li class="font-semibold text-white" aria-current="page">
+                    {{ project.title }}
+                </li>
+
+            </ol>
+
+        </nav>
+
 
         <div class="max-w-4xl">
 
-            <a
-                href="{% url 'projects:project_list' %}"
-                class="inline-flex items-center text-sm font-bold text-orange-400 hover:text-orange-300"
-            >
-                ← Back to Our Work
-            </a>
+            <!-- Project tags -->
+            <div class="flex flex-wrap gap-2">
 
+                <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white">
+                    {{ project.public_status_display }}
+                </span>
 
-            <div class="mt-7 flex flex-wrap gap-2">
-
-                {% if project.is_featured %}
-
-                    <span class="rounded-full bg-orange-500 px-3 py-1 text-xs font-bold text-white">
-                        Featured Project
-                    </span>
-
+                {% if primary_priority %}
+                <span class="rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white">
+                    {{ primary_priority.name }}
+                </span>
                 {% endif %}
 
-                <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold capitalize text-slate-200">
-                    {{ project.get_project_status_display }}
+                {% if primary_sector %}
+                <span class="rounded-full bg-orange-500 px-3 py-1.5 text-xs font-bold text-white">
+                    {{ primary_sector.name }}
                 </span>
+                {% endif %}
+
+                {% if primary_delivery_approach %}
+                <span class="rounded-full border border-white/30 px-3 py-1.5 text-xs font-bold text-slate-200">
+                    {{ primary_delivery_approach.name }}
+                </span>
+                {% endif %}
+
+                {% if project.is_featured %}
+                <span class="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-900">
+                    Featured Project
+                </span>
+                {% endif %}
 
             </div>
 
 
-            <h1 class="mt-6 text-4xl font-black leading-tight sm:text-5xl">
+            <!-- Title -->
+            <h1 class="mt-7 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-6xl">
                 {{ project.title }}
             </h1>
 
 
-            {% if project.short_description %}
+            <!-- Subtitle -->
+            {% if project.subtitle %}
+            <p class="mt-4 text-lg font-bold text-orange-300 sm:text-xl">
+                {{ project.subtitle }}
+            </p>
+            {% endif %}
 
-                <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-                    {{ project.short_description }}
-                </p>
+
+            <!-- Short description -->
+            {% if project.short_description %}
+            <p class="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+                {{ project.short_description }}
+            </p>
+            {% endif %}
+
+
+            <!-- Hero metadata -->
+            <div class="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm text-slate-300">
+
+                {% if project.location %}
+                <div>
+                    <span class="font-bold text-white">Location:</span>
+                    {{ project.location }}, {{ project.country }}
+                </div>
+                {% endif %}
+
+                {% if project.duration_label %}
+                <div>
+                    <span class="font-bold text-white">Duration:</span>
+                    {{ project.duration_label }}
+                </div>
+                {% endif %}
+
+                {% if project.client %}
+                <div>
+                    <span class="font-bold text-white">Client:</span>
+                    {{ project.client }}
+                </div>
+                {% endif %}
+
+                {% if project.donor %}
+                <div>
+                    <span class="font-bold text-white">Donor:</span>
+                    {{ project.donor }}
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Hero image -->
+{% if project.featured_image %}
+
+<figure class="bg-white">
+
+    <div class="mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
+
+        <img
+            src="{{ project.featured_image.url }}"
+            alt="{{ project.image_alt_text|default:project.title }}"
+            class="aspect-[16/10] w-full object-cover lg:aspect-[21/9] lg:rounded-b-3xl"
+        >
+
+    </div>
+
+    {% if project.image_caption or project.image_credit %}
+
+    <figcaption class="mx-auto max-w-7xl px-4 py-3 text-xs text-slate-500 sm:px-6 lg:px-8">
+
+        {% if project.image_caption %}
+            <span>{{ project.image_caption }}</span>
+        {% endif %}
+
+        {% if project.image_credit %}
+            <span class="ml-2">Photo: {{ project.image_credit }}</span>
+        {% endif %}
+
+    </figcaption>
+
+    {% endif %}
+
+</figure>
+
+{% endif %}
+
+
+
+<!-- ==========================================================
+     PROJECT CONTENT
+========================================================== -->
+
+<div class="bg-white">
+
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+
+
+        <!-- ==================================================
+             2. PROJECT AT A GLANCE
+        =================================================== -->
+
+        {% if show_at_a_glance %}
+
+        <section class="mb-20">
+
+            <div class="mb-8">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Project Highlights
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900">
+                    Project at a Glance
+                </h2>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                {% for item in at_a_glance_items %}
+
+                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+
+                    <p class="text-3xl font-black text-emerald-800 sm:text-4xl">
+                        {{ item.number }}
+                    </p>
+
+                    <p class="mt-3 text-sm font-semibold leading-6 text-slate-600">
+                        {{ item.label }}
+                    </p>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             3. ABOUT THE PROJECT
+        =================================================== -->
+
+        {% if project.description %}
+
+        <section class="mb-20" id="about-project">
+
+            <div class="max-w-4xl">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Project Overview
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    About the Project
+                </h2>
+
+                <div class="mt-7 text-base leading-8 text-slate-600 sm:text-lg">
+                    {{ project.description|linebreaks }}
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             4. WHAT MMC DELIVERED
+        =================================================== -->
+
+        {% if project.what_mmc_delivered or activity_photos %}
+
+        <section class="mb-20" id="what-mmc-delivered">
+
+            <div class="mb-8">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Our Contribution
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    What MMC Delivered
+                </h2>
+
+            </div>
+
+
+            <div class="grid gap-10 lg:grid-cols-2">
+
+                <!-- Delivery stages -->
+                {% if project.what_mmc_delivered %}
+
+                <div class="text-base leading-8 text-slate-600">
+                    {{ project.what_mmc_delivered|linebreaks }}
+                </div>
+
+                {% endif %}
+
+
+                <!-- Activity photos -->
+                {% if activity_photos %}
+
+                <div class="grid gap-4 sm:grid-cols-2">
+
+                    {% for photo in activity_photos %}
+
+                    <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+
+                        <img
+                            src="{{ photo.image.url }}"
+                            alt="{{ photo.alt_text|default:photo.caption|default:project.title }}"
+                            loading="lazy"
+                            class="aspect-[4/3] w-full object-cover"
+                        >
+
+                        {% if photo.caption or photo.credit %}
+
+                        <figcaption class="p-4 text-xs leading-6 text-slate-500">
+
+                            {% if photo.caption %}
+                                <p class="font-semibold text-slate-700">
+                                    {{ photo.caption }}
+                                </p>
+                            {% endif %}
+
+                            {% if photo.credit %}
+                                <p class="mt-1">Photo: {{ photo.credit }}</p>
+                            {% endif %}
+
+                        </figcaption>
+
+                        {% endif %}
+
+                    </figure>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             5. WHO BENEFITED
+        =================================================== -->
+
+        {% if beneficiaries.direct_number or beneficiaries.direct_description or beneficiaries.indirect_number or beneficiaries.indirect_description or beneficiaries.target_number or beneficiaries.target_description %}
+
+        <section class="mb-20" id="who-benefited">
+
+            <div class="mb-8">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    People and Communities
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Who Benefited
+                </h2>
+
+            </div>
+
+
+            <div class="grid gap-5 md:grid-cols-3">
+
+                {% if beneficiaries.direct_number or beneficiaries.direct_description %}
+
+                <article class="rounded-2xl border border-slate-200 p-6">
+
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                        Direct Beneficiaries
+                    </p>
+
+                    {% if beneficiaries.direct_number %}
+                    <p class="mt-4 text-3xl font-black text-slate-900">
+                        {{ beneficiaries.direct_number }}
+                    </p>
+                    {% endif %}
+
+                    {% if beneficiaries.direct_description %}
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ beneficiaries.direct_description|linebreaksbr }}
+                    </p>
+                    {% endif %}
+
+                </article>
+
+                {% endif %}
+
+
+                {% if beneficiaries.indirect_number or beneficiaries.indirect_description %}
+
+                <article class="rounded-2xl border border-slate-200 p-6">
+
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                        Indirect Beneficiaries
+                    </p>
+
+                    {% if beneficiaries.indirect_number %}
+                    <p class="mt-4 text-3xl font-black text-slate-900">
+                        {{ beneficiaries.indirect_number }}
+                    </p>
+                    {% endif %}
+
+                    {% if beneficiaries.indirect_description %}
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ beneficiaries.indirect_description|linebreaksbr }}
+                    </p>
+                    {% endif %}
+
+                </article>
+
+                {% endif %}
+
+
+                {% if beneficiaries.target_number or beneficiaries.target_description %}
+
+                <article class="rounded-2xl border border-slate-200 p-6">
+
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                        Target Group
+                    </p>
+
+                    {% if beneficiaries.target_number %}
+                    <p class="mt-4 text-3xl font-black text-slate-900">
+                        {{ beneficiaries.target_number }}
+                    </p>
+                    {% endif %}
+
+                    {% if beneficiaries.target_description %}
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ beneficiaries.target_description|linebreaksbr }}
+                    </p>
+                    {% endif %}
+
+                </article>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             6. KEY RESULTS
+        =================================================== -->
+
+        {% if project.achievements_and_results or testimonials %}
+
+        <section class="mb-20" id="key-results">
+
+            <div class="mb-8">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Outcomes and Achievements
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Key Results
+                </h2>
+
+            </div>
+
+
+            {% if project.achievements_and_results %}
+
+            <div class="max-w-4xl text-base leading-8 text-slate-600 sm:text-lg">
+                {{ project.achievements_and_results|linebreaks }}
+            </div>
 
             {% endif %}
 
-        </div>
 
-    </div>
+            <!-- Quotes and testimonies -->
+            {% if testimonials %}
 
-</section>
+            <div class="mt-10 grid gap-5 md:grid-cols-2">
+
+                {% for testimonial in testimonials %}
+
+                <figure class="rounded-2xl bg-slate-950 p-7 text-white">
+
+                    <blockquote class="text-lg leading-8 text-slate-100">
+                        “{{ testimonial.quote }}”
+                    </blockquote>
+
+                    <figcaption class="mt-6 border-t border-white/15 pt-5">
+
+                        <p class="font-bold">
+                            {{ testimonial.name }}
+                        </p>
+
+                        {% if testimonial.role %}
+                        <p class="mt-1 text-sm text-slate-400">
+                            {{ testimonial.role }}
+                        </p>
+                        {% endif %}
+
+                        {% if testimonial.story_url %}
+
+                        <a
+                            href="{{ testimonial.story_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-4 inline-flex text-sm font-bold text-orange-300 hover:text-orange-200"
+                        >
+                            Read the full story →
+                        </a>
+
+                        {% endif %}
+
+                    </figcaption>
+
+                </figure>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
 
 
-<!-- PROJECT CONTENT -->
 
-<section class="bg-white py-16 sm:py-20">
+        <!-- ==================================================
+             7. SDGS
+        =================================================== -->
 
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {% if sdgs %}
 
-        <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <section class="mb-20" id="project-sdgs">
 
-            <!-- MAIN -->
+            <div class="mb-8">
 
-            <main>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Global Development Goals
+                </span>
 
-                {% if project.featured_image %}
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Sustainable Development Goals
+                </h2>
+
+                <p class="mt-3 max-w-3xl leading-7 text-slate-600">
+                    The Sustainable Development Goals directly supported by this project.
+                </p>
+
+            </div>
+
+
+            <div class="flex flex-wrap gap-4">
+
+                {% for sdg in sdgs %}
+
+                <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+
+                    {% if sdg.icon %}
 
                     <img
-                        src="{{ project.featured_image.url }}"
-                        alt="{{ project.image_alt_text }}"
-                        class="mb-10 h-auto max-h-[520px] w-full rounded-3xl object-cover shadow-lg"
+                        src="{{ sdg.icon.url }}"
+                        alt=""
+                        loading="lazy"
+                        class="h-12 w-12 rounded-lg object-contain"
                     >
 
-                {% endif %}
-
-
-                {% if project.description %}
-
-                    <section>
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            About the Project
-                        </h2>
-
-                        <div class="mt-6 text-lg leading-9 text-slate-600">
-                            {{ project.description|linebreaks }}
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.impact_summary %}
-
-                    <section class="mt-14">
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            Impact
-                        </h2>
-
-                        <div class="mt-6 text-lg leading-9 text-slate-600">
-                            {{ project.impact_summary|linebreaks }}
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.outcomes %}
-
-                    <section class="mt-14">
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            Outcomes
-                        </h2>
-
-                        <div class="mt-6 rounded-3xl bg-slate-50 p-7 text-lg leading-9 text-slate-700">
-                            {{ project.outcomes|linebreaks }}
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.beneficiaries %}
-
-                    <section class="mt-14">
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            Beneficiaries
-                        </h2>
-
-                        <div class="mt-6 text-lg leading-9 text-slate-600">
-                            {{ project.beneficiaries|linebreaks }}
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.success_story %}
-
-                    <section class="mt-14">
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            Success Story
-                        </h2>
-
-                        <div class="mt-6 rounded-3xl border border-orange-100 bg-orange-50 p-7 text-lg leading-9 text-slate-700">
-                            {{ project.success_story|linebreaks }}
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.testimonial %}
-
-                    <section class="mt-14">
-
-                        <blockquote class="rounded-3xl bg-slate-950 p-8 text-white sm:p-10">
-
-                            <p class="text-xl font-medium leading-9 sm:text-2xl">
-                                “{{ project.testimonial }}”
-                            </p>
-
-                            {% if project.testimonial_name %}
-
-                                <footer class="mt-6">
-
-                                    <p class="font-bold">
-                                        {{ project.testimonial_name }}
-                                    </p>
-
-                                    {% if project.testimonial_role %}
-
-                                        <p class="mt-1 text-sm text-slate-400">
-                                            {{ project.testimonial_role }}
-                                        </p>
-
-                                    {% endif %}
-
-                                </footer>
-
-                            {% endif %}
-
-                        </blockquote>
-
-                    </section>
-
-                {% endif %}
-
-
-                {% if project.video_url %}
-
-                    <section class="mt-14">
-
-                        <h2 class="text-3xl font-black text-slate-900">
-                            Project Video
-                        </h2>
-
-                        <div class="mt-6">
-
-                            <a
-                                href="{{ project.video_url }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center rounded-xl bg-orange-500 px-6 py-3 font-bold text-white hover:bg-orange-600"
-                            >
-                                Watch project video
-                            </a>
-
-                        </div>
-
-                    </section>
-
-                {% endif %}
-
-            </main>
-
-
-            <!-- SIDEBAR -->
-
-            <aside>
-
-                <div class="sticky top-24 rounded-3xl border border-slate-200 bg-slate-50 p-7">
-
-                    <h2 class="text-xl font-black text-slate-900">
-                        Project Information
-                    </h2>
-
-
-                    <dl class="mt-7 space-y-6">
-
-                        {% if project.project_code %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Project Code
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.project_code }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.location %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Location
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.location }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.country %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Country
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.country }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.client_donor %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Client / Donor
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.client_donor }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.start_date %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Start Date
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.start_date|date:"d F Y" }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.end_date %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    End Date
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.end_date|date:"d F Y" }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-
-                        {% if project.priority %}
-
-                            <div>
-
-                                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Strategic Priority
-                                </dt>
-
-                                <dd class="mt-1 font-semibold text-slate-900">
-                                    {{ project.priority.title }}
-                                </dd>
-
-                            </div>
-
-                        {% endif %}
-
-                    </dl>
-
-
-                    <!-- SECTORS -->
-
-                    {% if project.sectors.all %}
-
-                        <div class="mt-8 border-t border-slate-200 pt-7">
-
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                Sectors
-                            </h3>
-
-                            <div class="mt-3 flex flex-wrap gap-2">
-
-                                {% for sector in project.sectors.all %}
-
-                                    <span class="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-                                        {{ sector.name }}
-                                    </span>
-
-                                {% endfor %}
-
-                            </div>
-
-                        </div>
+                    {% else %}
+
+                    <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-800 text-sm font-black text-white">
+                        {{ sdg.number }}
+                    </span>
 
                     {% endif %}
 
+                    <div>
 
-                    <!-- SDGS -->
+                        <p class="text-sm font-bold text-slate-900">
+                            SDG {{ sdg.number }}
+                        </p>
 
-                    {% if project.sdgs.all %}
+                        <p class="mt-1 max-w-[180px] text-xs leading-5 text-slate-600">
+                            {{ sdg.title }}
+                        </p>
 
-                        <div class="mt-8 border-t border-slate-200 pt-7">
-
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                SDGs
-                            </h3>
-
-                            <div class="mt-3 flex flex-wrap gap-2">
-
-                                {% for sdg in project.sdgs.all %}
-
-                                    <span class="rounded-full bg-orange-100 px-3 py-1.5 text-xs font-bold text-orange-700">
-                                        SDG {{ sdg.number }}
-                                    </span>
-
-                                {% endfor %}
-
-                            </div>
-
-                        </div>
-
-                    {% endif %}
-
-
-                    <!-- DELIVERY ENGINES -->
-
-                    {% if project.delivery_engines.all %}
-
-                        <div class="mt-8 border-t border-slate-200 pt-7">
-
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                Delivery Engine
-                            </h3>
-
-                            <div class="mt-3 space-y-2">
-
-                                {% for engine in project.delivery_engines.all %}
-
-                                    <p class="text-sm font-semibold text-slate-700">
-                                        {{ engine.name }}
-                                    </p>
-
-                                {% endfor %}
-
-                            </div>
-
-                        </div>
-
-                    {% endif %}
+                    </div>
 
                 </div>
 
-            </aside>
+                {% endfor %}
 
-        </div>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             8. PROJECT INFORMATION
+        =================================================== -->
+
+        <section class="mb-20" id="project-information">
+
+            <div class="mb-8">
+
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Assignment Details
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Project Information
+                </h2>
+
+            </div>
+
+
+            <div class="overflow-hidden rounded-2xl border border-slate-200">
+
+                <dl class="divide-y divide-slate-200">
+
+
+                    {% if project.project_code %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Project ID</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.project_code }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Project Title</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.title }}</dd>
+                    </div>
+
+
+                    {% if project.client %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Client</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.client }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.donor %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Donor</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.donor }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.parent_programme %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Parent Programme</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.parent_programme }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.implementing_organisation %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Implementing Organisation</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.implementing_organisation }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if delivery_approaches %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Delivery Approach</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {% for approach in delivery_approaches %}
+                                {{ approach.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if sectors %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Thematic Focus</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {% for sector in sectors %}
+                                {{ sector.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.country %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Country</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.country }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.location %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Location</dt>
+                        <dd class="text-sm font-semibold text-slate-900">{{ project.location }}</dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.start_date %}
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Start Date</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {{ project.start_date|date:"F Y" }}
+                        </dd>
+                    </div>
+                    {% endif %}
+
+
+                    {% if project.end_date %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">End Date</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {{ project.end_date|date:"F Y" }}
+                        </dd>
+                    </div>
+                    {% endif %}
+
+
+                    <div class="grid gap-2 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Project Status</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {{ project.public_status_display }}
+                        </dd>
+                    </div>
+
+
+                    {% if project.target_group_description %}
+                    <div class="grid gap-2 bg-slate-50 p-5 sm:grid-cols-[220px_1fr]">
+                        <dt class="text-sm font-bold text-slate-500">Target Group</dt>
+                        <dd class="text-sm font-semibold text-slate-900">
+                            {{ project.target_group_description }}
+                        </dd>
+                    </div>
+                    {% endif %}
+
+                </dl>
+
+            </div>
+
+
+            <!-- Predecessor note -->
+            {% if project.predecessor_note %}
+
+            <div class="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-6">
+
+                <p class="text-sm font-bold text-slate-900">
+                    Project History Note
+                </p>
+
+                <p class="mt-2 text-sm leading-7 text-slate-700">
+                    {{ project.predecessor_note }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+
+        
+<!-- ==================================================
+     9. EVIDENCE AND RESOURCES
+=================================================== -->
+
+{% if project.baseline_report or project.final_report or project.endline_report or publications or related_news or impact_stories or gallery_images or project.video_url or additional_links %}
+
+<section class="mb-20" id="evidence-resources">
+
+    <div class="mb-8">
+
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+            Learn More
+        </span>
+
+        <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+            Evidence and Resources
+        </h2>
+
+        <p class="mt-3 max-w-3xl leading-7 text-slate-600">
+            Explore project reports, publications, news, impact stories, photographs and other resources related to this project.
+        </p>
 
     </div>
 
-</section>
 
+    <!-- ==========================================
+         PROJECT REPORTS
+    =========================================== -->
 
+    {% if project.baseline_report or project.final_report or project.endline_report %}
 
-<!-- PROJECT DOCUMENTS -->
+    <div class="mb-12">
 
-{% if project.baseline_report or project.final_report or project.endline_report %}
+        <h3 class="mb-6 text-xl font-black text-slate-900">
+            Project Reports
+        </h3>
 
-<section class="bg-slate-50 py-16 sm:py-20">
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <div class="max-w-3xl">
-
-            <span class="text-sm font-bold uppercase tracking-wider text-orange-600">
-                Reports & Resources
-            </span>
-
-            <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
-                Project Documents
-            </h2>
-
-            <p class="mt-4 leading-8 text-slate-600">
-                Access the available reports and documentation for this project.
-            </p>
-
-        </div>
-
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             {% if project.baseline_report %}
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
+            <article class="rounded-2xl border border-slate-200 p-6 transition hover:border-emerald-700 hover:shadow-md">
 
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                    <span class="text-2xl" aria-hidden="true">📄</span>
-                </div>
+                <span class="text-2xl" aria-hidden="true">📄</span>
 
-                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                <h4 class="mt-4 font-bold text-slate-900">
                     Baseline Report
-                </h3>
-
-                <p class="mt-2 text-sm leading-6 text-slate-600">
-                    Review the project's baseline assessment and initial findings.
-                </p>
+                </h4>
 
                 <a
                     href="{{ project.baseline_report.url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="mt-5 inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700"
-                    aria-label="Open Baseline Report"
+                    class="mt-4 inline-flex text-sm font-bold text-emerald-800 hover:text-orange-600"
                 >
-                    View report <span aria-hidden="true">→</span>
+                    View Report →
                 </a>
 
             </article>
@@ -520,28 +852,21 @@
 
             {% if project.final_report %}
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
+            <article class="rounded-2xl border border-slate-200 p-6 transition hover:border-emerald-700 hover:shadow-md">
 
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                    <span class="text-2xl" aria-hidden="true">📑</span>
-                </div>
+                <span class="text-2xl" aria-hidden="true">📑</span>
 
-                <h3 class="mt-5 text-lg font-bold text-slate-900">
-                    Final Report
-                </h3>
-
-                <p class="mt-2 text-sm leading-6 text-slate-600">
-                    Explore the project's final findings, results and outcomes.
-                </p>
+                <h4 class="mt-4 font-bold text-slate-900">
+                    Final Project Report
+                </h4>
 
                 <a
                     href="{{ project.final_report.url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="mt-5 inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700"
-                    aria-label="Open Final Report"
+                    class="mt-4 inline-flex text-sm font-bold text-emerald-800 hover:text-orange-600"
                 >
-                    View report <span aria-hidden="true">→</span>
+                    View Report →
                 </a>
 
             </article>
@@ -551,28 +876,21 @@
 
             {% if project.endline_report %}
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
+            <article class="rounded-2xl border border-slate-200 p-6 transition hover:border-emerald-700 hover:shadow-md">
 
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                    <span class="text-2xl" aria-hidden="true">📊</span>
-                </div>
+                <span class="text-2xl" aria-hidden="true">📊</span>
 
-                <h3 class="mt-5 text-lg font-bold text-slate-900">
-                    Endline Report
-                </h3>
-
-                <p class="mt-2 text-sm leading-6 text-slate-600">
-                    Review the project's endline assessment and documented changes.
-                </p>
+                <h4 class="mt-4 font-bold text-slate-900">
+                    Endline Evaluation
+                </h4>
 
                 <a
                     href="{{ project.endline_report.url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="mt-5 inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700"
-                    aria-label="Open Endline Report"
+                    class="mt-4 inline-flex text-sm font-bold text-emerald-800 hover:text-orange-600"
                 >
-                    View report <span aria-hidden="true">→</span>
+                    View Evaluation →
                 </a>
 
             </article>
@@ -583,61 +901,704 @@
 
     </div>
 
-</section>
-
-{% endif %}
+    {% endif %}
 
 
 
-<!-- PREDECESSOR NOTE -->
+    <!-- ==========================================
+         PUBLICATIONS
+         Automatically linked through Admin
+    =========================================== -->
 
-{% if project.predecessor_note %}
+    {% if publications %}
 
-<section class="bg-white py-12">
+    <div class="mb-12">
 
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-6">
 
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm leading-7 text-slate-600">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Research and Knowledge
+            </span>
 
-            <strong class="text-slate-900">
-                Project history note:
-            </strong>
+            <h3 class="mt-2 text-2xl font-black text-slate-900">
+                Publications
+            </h3>
 
-            {{ project.predecessor_note }}
+            <p class="mt-2 text-sm leading-7 text-slate-600">
+                Reports, research and publications associated with this project.
+            </p>
+
+        </div>
+
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for publication in publications %}
+
+            <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+
+                {% if publication.cover_image %}
+
+                <img
+                    src="{{ publication.cover_image.url }}"
+                    alt="{{ publication.image_alt_text|default:publication.title }}"
+                    loading="lazy"
+                    class="aspect-[16/9] w-full object-cover"
+                >
+
+                {% else %}
+
+                <div class="flex aspect-[16/9] items-center justify-center bg-slate-100">
+                    <span class="text-5xl" aria-hidden="true">📚</span>
+                </div>
+
+                {% endif %}
+
+
+                <div class="p-6">
+
+                    {% if publication.published_at %}
+
+                    <p class="text-xs font-semibold text-slate-400">
+                        {{ publication.published_at|date:"d F Y" }}
+                    </p>
+
+                    {% endif %}
+
+                    <h4 class="mt-3 text-lg font-black leading-7 text-slate-900">
+                        {{ publication.title }}
+                    </h4>
+
+                    {% if publication.description %}
+
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ publication.description|truncatewords:25 }}
+                    </p>
+
+                    {% endif %}
+
+                    <a
+                        href="/resources/publications/{{ publication.slug }}/"
+                        class="mt-5 inline-flex items-center text-sm font-bold text-emerald-800 transition hover:text-orange-600"
+                    >
+                        View Publication →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
 
         </div>
 
     </div>
 
+    {% endif %}
+
+
+
+    <!-- ==========================================
+         NEWS AND UPDATES
+         Automatically linked through Admin
+    =========================================== -->
+
+    {% if related_news %}
+
+    <div class="mb-12">
+
+        <div class="mb-6">
+
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Latest Updates
+            </span>
+
+            <h3 class="mt-2 text-2xl font-black text-slate-900">
+                News and Updates
+            </h3>
+
+            <p class="mt-2 text-sm leading-7 text-slate-600">
+                News, announcements and updates connected with this project.
+            </p>
+
+        </div>
+
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for article in related_news %}
+
+            <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+
+                {% if article.featured_image %}
+
+                <img
+                    src="{{ article.featured_image.url }}"
+                    alt="{{ article.image_alt_text|default:article.title }}"
+                    loading="lazy"
+                    class="aspect-[16/9] w-full object-cover"
+                >
+
+                {% else %}
+
+                <div class="flex aspect-[16/9] items-center justify-center bg-slate-100">
+                    <span class="text-5xl" aria-hidden="true">📰</span>
+                </div>
+
+                {% endif %}
+
+
+                <div class="p-6">
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold capitalize text-emerald-800">
+                            {{ article.get_category_display }}
+                        </span>
+
+                        {% if article.published_at %}
+
+                        <span class="text-xs text-slate-400">
+                            {{ article.published_at|date:"d F Y" }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <h4 class="mt-4 text-lg font-black leading-7 text-slate-900">
+                        {{ article.title }}
+                    </h4>
+
+
+                    {% if article.excerpt %}
+
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ article.excerpt|truncatewords:25 }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <a
+                        href="/resources/news/{{ article.slug }}/"
+                        class="mt-5 inline-flex items-center text-sm font-bold text-emerald-800 transition hover:text-orange-600"
+                    >
+                        Read Article →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ==========================================
+         IMPACT STORIES
+         Uses NewsArticle field_story category
+    =========================================== -->
+
+    {% if impact_stories %}
+
+    <div class="mb-12">
+
+        <div class="mb-6">
+
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">
+                Voices from the Field
+            </span>
+
+            <h3 class="mt-2 text-2xl font-black text-slate-900">
+                Impact Stories
+            </h3>
+
+            <p class="mt-2 text-sm leading-7 text-slate-600">
+                Stories highlighting the experiences, progress and achievements of communities connected with this project.
+            </p>
+
+        </div>
+
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for story in impact_stories %}
+
+            <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+
+                {% if story.featured_image %}
+
+                <img
+                    src="{{ story.featured_image.url }}"
+                    alt="{{ story.image_alt_text|default:story.title }}"
+                    loading="lazy"
+                    class="aspect-[16/9] w-full object-cover"
+                >
+
+                {% else %}
+
+                <div class="flex aspect-[16/9] items-center justify-center bg-orange-50">
+                    <span class="text-5xl" aria-hidden="true">🌱</span>
+                </div>
+
+                {% endif %}
+
+
+                <div class="p-6">
+
+                    {% if story.published_at %}
+
+                    <p class="text-xs font-semibold text-slate-400">
+                        {{ story.published_at|date:"d F Y" }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <h4 class="mt-3 text-lg font-black leading-7 text-slate-900">
+                        {{ story.title }}
+                    </h4>
+
+
+                    {% if story.excerpt %}
+
+                    <p class="mt-3 text-sm leading-7 text-slate-600">
+                        {{ story.excerpt|truncatewords:25 }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <a
+                        href="/resources/news/{{ story.slug }}/"
+                        class="mt-5 inline-flex items-center text-sm font-bold text-orange-600 transition hover:text-emerald-800"
+                    >
+                        Read Impact Story →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ==========================================
+         PROJECT PHOTO GALLERY
+    =========================================== -->
+
+    {% if gallery_images %}
+
+    <div class="mb-12">
+
+        <div class="mb-6">
+
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Visual Evidence
+            </span>
+
+            <h3 class="mt-2 text-2xl font-black text-slate-900">
+                Photo Gallery
+            </h3>
+
+        </div>
+
+
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+
+            {% for photo in gallery_images %}
+
+            <figure class="overflow-hidden rounded-xl border border-slate-200">
+
+                {% if photo.image %}
+
+                <img
+                    src="{{ photo.image.url }}"
+                    alt="{{ photo.alt_text|default:photo.caption|default:project.title }}"
+                    loading="lazy"
+                    class="aspect-square w-full object-cover transition duration-500 hover:scale-105"
+                >
+
+                {% endif %}
+
+
+                {% if photo.caption or photo.credit %}
+
+                <figcaption class="p-3 text-xs leading-5 text-slate-500">
+
+                    {% if photo.caption %}
+
+                    <p class="font-semibold text-slate-700">
+                        {{ photo.caption }}
+                    </p>
+
+                    {% endif %}
+
+                    {% if photo.credit %}
+
+                    <p class="mt-1">
+                        Photo: {{ photo.credit }}
+                    </p>
+
+                    {% endif %}
+
+                </figcaption>
+
+                {% endif %}
+
+            </figure>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ==========================================
+         PROJECT VIDEO
+    =========================================== -->
+
+    {% if project.video_url %}
+
+    <div class="mb-12 rounded-2xl bg-slate-50 p-6 sm:p-8">
+
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+
+            <div>
+
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    Watch and Discover
+                </span>
+
+                <h3 class="mt-2 text-xl font-black text-slate-900">
+                    Project Video
+                </h3>
+
+                <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Watch video content related to this project.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ project.video_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-500"
+            >
+                Watch Project Video →
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ==========================================
+         ADDITIONAL LINKS
+    =========================================== -->
+
+    {% if additional_links %}
+
+    <div>
+
+        <h3 class="mb-5 text-xl font-black text-slate-900">
+            Additional Resources
+        </h3>
+
+        <div class="grid gap-3 md:grid-cols-2">
+
+            {% for link in additional_links %}
+
+            <a
+                href="{{ link.url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-5 text-sm font-semibold text-slate-700 transition hover:border-emerald-700 hover:bg-emerald-50"
+            >
+
+                <span>{{ link.title }}</span>
+
+                <span class="shrink-0 text-emerald-800" aria-hidden="true">
+                    ↗
+                </span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
 </section>
 
 {% endif %}
 
 
-<!-- CTA -->
 
-<section class="bg-orange-500 py-16">
+        <!-- ==================================================
+             10. RELATED PROJECTS
+        =================================================== -->
 
-    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        {% if related_projects %}
 
-        <h2 class="text-3xl font-black text-white sm:text-4xl">
-            Partner with MMC
-        </h2>
+        <section class="mb-20" id="related-projects">
 
-        <p class="mx-auto mt-4 max-w-2xl leading-8 text-orange-50">
-            Connect with MMC to explore partnership, programme delivery
-            and other opportunities.
-        </p>
+            <div class="mb-8">
 
-        <a
-            href="{% url 'contact:contact' %}"
-            class="mt-8 inline-flex rounded-xl bg-slate-950 px-7 py-3.5 font-bold text-white hover:bg-slate-800"
-        >
-            Contact MMC
-        </a>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    Explore More
+                </span>
+
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    More from Our Work
+                </h2>
+
+            </div>
+
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                {% for related in related_projects %}
+
+                <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    {% if related.featured_image %}
+
+                    <img
+                        src="{{ related.featured_image.url }}"
+                        alt="{{ related.image_alt_text|default:related.title }}"
+                        loading="lazy"
+                        class="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                    >
+
+                    {% endif %}
+
+
+                    <div class="p-6">
+
+                        <div class="flex flex-wrap gap-2">
+
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+                                {{ related.public_status_display }}
+                            </span>
+
+                            {% if related.primary_sector %}
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+                                {{ related.primary_sector.name }}
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <h3 class="mt-4 text-lg font-black leading-7 text-slate-900">
+                            {{ related.title }}
+                        </h3>
+
+
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            {{ related.short_description }}
+                        </p>
+
+
+                        <a
+                            href="{% url 'projects:project_detail' slug=related.slug %}"
+                            class="mt-5 inline-flex text-sm font-bold text-emerald-800 transition hover:text-orange-600"
+                        >
+                            Explore Project →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             11. SITE-WIDE CALL TO ACTION
+        =================================================== -->
+
+        {% if project.show_call_to_action %}
+
+        <section class="overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-center text-white sm:px-10 sm:py-16">
+
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">
+                Get Involved
+            </span>
+
+            <h2 class="mt-4 text-3xl font-black sm:text-4xl">
+                Be Part of Meaningful Change
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+                Lasting change requires collective effort. Support our work, partner with us or get in touch.
+            </p>
+
+
+            <div class="mx-auto mt-9 grid max-w-4xl gap-4 md:grid-cols-3">
+
+                <!-- Support Our Work -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-5">
+
+                    <p class="text-sm leading-6 text-slate-300">
+                        Help fund our work or extend its reach in this project sector.
+                    </p>
+
+                    <a
+                        href="{% url 'engagement:page' slug='donate-support' %}{% if primary_sector %}?sector={{ primary_sector.pk }}{% endif %}"
+                        class="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-orange-400"
+                    >
+                        Support Our Work
+                    </a>
+
+                </div>
+
+
+                <!-- Partner With Us -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-5">
+
+                    <p class="text-sm leading-6 text-slate-300">
+                        Explore local implementation, advisory or advocacy partnerships with MMC.
+                    </p>
+
+                    <a
+                        href="{% url 'engagement:page' slug='partnerships' %}"
+                        class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-white/40 px-4 py-3 text-sm font-bold text-white transition hover:border-orange-400 hover:bg-orange-500"
+                    >
+                        Partner with Us
+                    </a>
+
+                </div>
+
+
+                <!-- Contact MMC -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-5">
+
+                    <p class="text-sm leading-6 text-slate-300">
+                        Contact our team for more information about this project.
+                    </p>
+
+                    <a
+                        href="{% url 'contact:contact' %}?subject={{ project.title|urlencode }}"
+                        class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-white/40 px-4 py-3 text-sm font-bold text-white transition hover:border-orange-400 hover:bg-orange-500"
+                    >
+                        Contact MMC
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             PROJECT FOOTER NAVIGATION
+        =================================================== -->
+
+        <nav aria-label="Project navigation"
+             class="mt-14 flex flex-col gap-5 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+
+            <!-- Previous project -->
+            <div class="flex-1">
+
+                {% if previous_project %}
+
+                <a
+                    href="{% url 'projects:project_detail' slug=previous_project.slug %}"
+                    class="group inline-flex flex-col"
+                >
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        ← Previous Project
+                    </span>
+
+                    <span class="mt-2 font-bold text-slate-800 transition group-hover:text-orange-600">
+                        {{ previous_project.title }}
+                    </span>
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Back to Our Work -->
+            <div class="shrink-0">
+
+                <a
+                    href="{% url 'projects:project_list' %}"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-emerald-800 hover:bg-emerald-50"
+                >
+                    ← Back to Our Work
+                </a>
+
+            </div>
+
+
+            <!-- Next project -->
+            <div class="flex-1 text-left sm:text-right">
+
+                {% if next_project %}
+
+                <a
+                    href="{% url 'projects:project_detail' slug=next_project.slug %}"
+                    class="group inline-flex flex-col sm:items-end"
+                >
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Next Project →
+                    </span>
+
+                    <span class="mt-2 font-bold text-slate-800 transition group-hover:text-orange-600">
+                        {{ next_project.title }}
+                    </span>
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
 
     </div>
 
-</section>
+</div>
 
 {% endblock %}
