@@ -491,3 +491,346 @@ class MMCTestimonial(models.Model):
 
     def __str__(self):
         return self.name
+
+
+
+# ============================================================
+# PARTNER WITH US PAGE - NEW CMS MODELS
+# ============================================================
+
+class PartnerWithUsPage(models.Model):
+    """
+    Main CMS settings for the Partner With Us page.
+    Only one published page is intended.
+    """
+
+    title = models.CharField(
+        max_length=200,
+        default="Partner with us for lasting change"
+    )
+
+    short_statement = models.TextField(
+        help_text="Short introduction displayed in the hero section."
+    )
+
+    hero_image = models.ImageField(
+        upload_to="partnerships/hero/",
+        blank=True,
+        null=True
+    )
+
+    hero_image_alt = models.CharField(
+        max_length=250,
+        blank=True
+    )
+
+    hero_image_caption = models.CharField(
+        max_length=250,
+        blank=True
+    )
+
+    hero_image_credit = models.CharField(
+        max_length=250,
+        blank=True
+    )
+
+    # WhatsApp settings
+    whatsapp_number = models.CharField(
+        max_length=30,
+        blank=True,
+        help_text="Include country code, e.g. 252XXXXXXXXX"
+    )
+
+    whatsapp_message = models.CharField(
+        max_length=500,
+        default="Hello MMC, I would like to ask about partnering with MMC."
+    )
+
+    whatsapp_response_time = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Example: We reply within one working day."
+    )
+
+    whatsapp_notice = models.CharField(
+        max_length=300,
+        default="Please do not share sensitive personal information in chat."
+    )
+
+    # Publishing
+    is_published = models.BooleanField(default=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Partner With Us Page"
+        verbose_name_plural = "Partner With Us Page"
+
+    def __str__(self):
+        return self.title
+
+
+class PartnerWithUsProofPoint(models.Model):
+    """
+    Editable Why MMC proof points.
+    Buyer requires 3 to 4 proof points.
+    """
+
+    page = models.ForeignKey(
+        PartnerWithUsPage,
+        on_delete=models.CASCADE,
+        related_name="proof_points"
+    )
+
+    heading = models.CharField(max_length=150)
+
+    description = models.TextField(
+        help_text="A short supporting statement."
+    )
+
+    ordering = models.PositiveIntegerField(default=0)
+
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["ordering", "id"]
+        verbose_name = "Why MMC Proof Point"
+        verbose_name_plural = "Why MMC Proof Points"
+
+    def __str__(self):
+        return self.heading
+
+
+class PartnerWithUsOrganisation(models.Model):
+    """
+    Organisations that have trusted MMC.
+    """
+
+    ORGANISATION_TYPES = [
+        ("client", "Client"),
+        ("implementing_partner", "Implementing Partner"),
+        ("advisory_partner", "Advisory / Technical Assistance Partner"),
+        ("advocacy_partner", "Advocacy Partner"),
+        ("consortium_partner", "Consortium Partner"),
+        ("other", "Other"),
+    ]
+
+    page = models.ForeignKey(
+        PartnerWithUsPage,
+        on_delete=models.CASCADE,
+        related_name="organisations"
+    )
+
+    name = models.CharField(max_length=200)
+
+    organisation_type = models.CharField(
+        max_length=40,
+        choices=ORGANISATION_TYPES,
+        default="other"
+    )
+
+    logo = models.ImageField(
+        upload_to="partnerships/organisations/"
+    )
+
+    logo_alt_text = models.CharField(max_length=250)
+
+    website = models.URLField(blank=True)
+
+    permission_confirmed = models.BooleanField(
+        default=False,
+        help_text="Confirm that permission to display this logo has been obtained."
+    )
+
+    ordering = models.PositiveIntegerField(default=0)
+
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["ordering", "name"]
+        verbose_name = "Trusted Organisation"
+        verbose_name_plural = "Trusted Organisations"
+
+    def __str__(self):
+        return self.name
+
+
+class PartnerWithUsVoice(models.Model):
+    """
+    Testimonials from partners and clients.
+    """
+
+    SPEAKER_TYPES = [
+        ("partner", "Partner"),
+        ("client", "Client"),
+    ]
+
+    PUBLICATION_STATUS = [
+        ("draft", "Draft"),
+        ("review", "Under Review"),
+        ("ready", "Ready for publishing"),
+        ("rejected", "Rejected"),
+    ]
+
+    page = models.ForeignKey(
+        PartnerWithUsPage,
+        on_delete=models.CASCADE,
+        related_name="voices"
+    )
+
+    speaker_type = models.CharField(
+        max_length=20,
+        choices=SPEAKER_TYPES
+    )
+
+    quote = models.TextField()
+
+    speaker_name = models.CharField(max_length=150)
+
+    speaker_role = models.CharField(max_length=150)
+
+    organisation_name = models.CharField(max_length=200)
+
+    speaker_photo = models.ImageField(
+        upload_to="partnerships/voices/",
+        blank=True,
+        null=True
+    )
+
+    organisation_logo = models.ImageField(
+        upload_to="partnerships/voices/logos/",
+        blank=True,
+        null=True
+    )
+
+    publication_status = models.CharField(
+        max_length=20,
+        choices=PUBLICATION_STATUS,
+        default="draft"
+    )
+
+    show_on_partner_page = models.BooleanField(default=False)
+
+    consent_confirmed = models.BooleanField(default=False)
+
+    ordering = models.PositiveIntegerField(default=0)
+
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["ordering", "-submitted_at"]
+        verbose_name = "Partner / Client Voice"
+        verbose_name_plural = "Partner / Client Voices"
+
+    def __str__(self):
+        return f"{self.speaker_name} - {self.organisation_name}"
+
+
+class PartnershipEnquiry(models.Model):
+    """
+    Partnership enquiry submissions from the website.
+    """
+
+    ORGANISATION_TYPE_CHOICES = [
+        ("ngo", "NGO"),
+        ("un_agency", "UN agency"),
+        ("government", "Government or local authority"),
+        ("donor", "Donor"),
+        ("private_sector", "Private sector"),
+        ("university", "University or research body"),
+        ("other", "Other"),
+    ]
+
+    ENGAGEMENT_CHOICES = [
+        ("implementing_partner", "Implementing partner"),
+        ("advisory_assistance", "Advisory and technical assistance"),
+        ("advocacy_partner", "Advocacy partner"),
+        ("consortium", "Consortium partnership"),
+    ]
+
+    HEAR_ABOUT_CHOICES = [
+        ("website", "MMC Website"),
+        ("referral", "Referral"),
+        ("social_media", "Social Media"),
+        ("event", "Event"),
+        ("existing_partner", "Existing Partner"),
+        ("other", "Other"),
+    ]
+
+    STATUS_CHOICES = [
+        ("new", "New"),
+        ("reviewing", "Under Review"),
+        ("contacted", "Contacted"),
+        ("in_discussion", "In Discussion"),
+        ("accepted", "Accepted"),
+        ("declined", "Declined"),
+        ("closed", "Closed"),
+    ]
+
+    organisation_name = models.CharField(max_length=250)
+
+    organisation_type = models.CharField(
+        max_length=30,
+        choices=ORGANISATION_TYPE_CHOICES
+    )
+
+    contact_person = models.CharField(max_length=200)
+
+    role = models.CharField(max_length=150, blank=True)
+
+    email = models.EmailField()
+
+    phone = models.CharField(max_length=40, blank=True)
+
+    # Stores multiple selected engagement types.
+    engagement_types = models.JSONField(
+        default=list,
+        help_text="Selected partnership engagement types."
+    )
+
+    country_or_district = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
+    expected_timeline = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
+    message = models.TextField()
+
+    how_did_you_hear = models.CharField(
+        max_length=30,
+        choices=HEAR_ABOUT_CHOICES,
+        blank=True
+    )
+
+    safeguarding_acknowledged = models.BooleanField(
+        default=False
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="new"
+    )
+
+    admin_notes = models.TextField(blank=True)
+
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-submitted_at"]
+        verbose_name = "Partnership Enquiry"
+        verbose_name_plural = "Partnership Enquiries"
+
+    def __str__(self):
+        return f"{self.organisation_name} - {self.contact_person}"
+

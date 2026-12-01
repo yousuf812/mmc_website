@@ -184,3 +184,101 @@ class VolunteerApplicationForm(forms.ModelForm):
                 )
 
         return uploaded_file
+
+
+
+
+# ============================================================
+# PARTNER WITH US - PARTNERSHIP ENQUIRY FORM
+# ============================================================
+
+from django import forms
+from .models import PartnershipEnquiry
+
+
+
+class PartnershipEnquiryForm(forms.ModelForm):
+
+    engagement_types = forms.MultipleChoiceField(
+        choices=PartnershipEnquiry.ENGAGEMENT_CHOICES,
+        widget=forms.CheckboxSelectMultiple,
+        required=True,
+        label="Partnership interests",
+    )
+
+    safeguarding_acknowledged = forms.BooleanField(
+        required=True,
+        label="I acknowledge MMC's safeguarding requirements.",
+    )
+
+    class Meta:
+        model = PartnershipEnquiry
+
+        fields = [
+            "organisation_name",
+            "organisation_type",
+            "contact_person",
+            "role",
+            "email",
+            "phone",
+            "engagement_types",
+            "country_or_district",
+            "expected_timeline",
+            "message",
+            "how_did_you_hear",
+            "safeguarding_acknowledged",
+        ]
+
+        widgets = {
+            "organisation_name": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Organisation name",
+            }),
+            "organisation_type": forms.Select(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+            }),
+            "contact_person": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Full name",
+            }),
+            "role": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Your role",
+            }),
+            "email": forms.EmailInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Work email address",
+            }),
+            "phone": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Phone number",
+            }),
+            "country_or_district": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Country or district",
+            }),
+            "expected_timeline": forms.TextInput(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "placeholder": "Expected timeline",
+            }),
+            "message": forms.Textarea(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+                "rows": 5,
+                "placeholder": "Tell us about your partnership interests.",
+            }),
+            "how_did_you_hear": forms.Select(attrs={
+                "class": "w-full rounded-xl border border-slate-300 px-4 py-3",
+            }),
+        }
+
+    def clean_engagement_types(self):
+        return list(self.cleaned_data["engagement_types"])
+
+    def clean_organisation_name(self):
+        return self.cleaned_data["organisation_name"].strip()
+
+    def clean_contact_person(self):
+        return self.cleaned_data["contact_person"].strip()
+
+    def clean_message(self):
+        return self.cleaned_data["message"].strip()

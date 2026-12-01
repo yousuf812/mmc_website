@@ -167,14 +167,14 @@ footer img {
                     </a>
 
                     <!-- Our Work -->
-                    <a href="{% url 'projects:project_list' %}"
+                    <a href="{% url 'projects:our_impact' %}"
                        class="inline-flex shrink-0 items-center rounded-t-lg px-2.5 py-1.5 text-[14px] xl:px-3 xl:text-[15px] font-medium transition-all
                        {% if 'project' in request.path and 'what-we-do' not in request.path %}
                            bg-emerald-50 text-emerald-700 font-semibold border-b-2 border-emerald-600
                        {% else %}
                            text-slate-600 border-b-2 border-transparent hover:bg-slate-100 hover:text-slate-900 rounded-b-lg
                        {% endif %}">
-                        Our Work
+                        Our Impact
                     </a>
 
                     <!-- Resources -->
@@ -305,7 +305,7 @@ footer img {
                 <a href="{% url 'pages:home' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Home</a>
                 <a href="{% url 'pages:about' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Who We Are</a>
                 <a href="{% url 'projects:what_we_do' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">What We Do</a>
-                <a href="{% url 'projects:project_list' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Our Work</a>
+                <a href="{% url 'projects:our_impact' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Our Impact</a>
                 <a href="{% url 'news:news_list' %}" class="rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Resources</a>
 
                 <!-- Mobile Opportunities -->

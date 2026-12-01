@@ -1,222 +1,801 @@
+
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ page.title }} | MMC{% endblock %}
+{% block title %}{{ partner_page.title|default:"Partner with MMC" }} | MMC{% endblock %}
 
 {% block content %}
 
-<!-- Submenu -->
-{% include "engagement/includes/submenu.html" %}
+<!-- =========================================================
+     1. HERO SECTION
+========================================================= -->
+
+<section class="relative overflow-hidden bg-[#102746] text-white">
+
+    <div class="absolute inset-0 opacity-10"
+         style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;">
+    </div>
+
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24">
+
+        <div>
+            <nav class="mb-8 text-sm text-slate-300" aria-label="Breadcrumb">
+                <a href="/" class="hover:text-white">Home</a>
+                <span class="mx-2">/</span>
+                <a href="/get-involved/" class="hover:text-white">Get Involved</a>
+                <span class="mx-2">/</span>
+                <span class="font-semibold text-white">Partner with us</span>
+            </nav>
+
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#f47b45]">
+                Partnerships
+            </p>
+
+            <h1 class="max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                {{ partner_page.title|default:"Partner with us for lasting change" }}
+            </h1>
+
+            <p class="mt-7 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">
+                {{ partner_page.short_statement }}
+            </p>
+
+            <div class="mt-9 flex flex-wrap gap-3">
+
+                <a href="#enquiry-form"
+                   class="inline-flex items-center justify-center rounded-full bg-[#f47b45] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#e9652e]">
+                    Start an enquiry
+                    <span class="ml-2">→</span>
+                </a>
+
+                <a href="{% url 'projects:what_we_do' %}"
+                   class="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#102746]">
+                    Explore what we do
+                </a>
+
+                <a href="{% url 'projects:project_list' %}"
+                   class="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#102746]">
+                    Explore our impact
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Hero image -->
+        <div class="relative">
+
+            {% if partner_page.hero_image %}
+                <div class="overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
+                    <img src="{{ partner_page.hero_image.url }}"
+                         alt="{{ partner_page.hero_image_alt }}"
+                         class="h-[320px] w-full object-cover sm:h-[430px]">
+
+                    {% if partner_page.hero_image_caption or partner_page.hero_image_credit %}
+                        <div class="bg-[#0b1d34] px-5 py-3 text-xs text-slate-300">
+                            {% if partner_page.hero_image_caption %}
+                                <p>{{ partner_page.hero_image_caption }}</p>
+                            {% endif %}
+                            {% if partner_page.hero_image_credit %}
+                                <p class="mt-1">Photo: {{ partner_page.hero_image_credit }}</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="flex min-h-[320px] items-center justify-center rounded-3xl border border-white/20 bg-white/5 p-8 sm:min-h-[430px]">
+
+                    <div class="w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-7 shadow-2xl backdrop-blur">
+
+                        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#f47b45] text-2xl font-extrabold text-white">
+                            MMC
+                        </div>
+
+                        <div class="mt-7 grid grid-cols-2 gap-4">
+
+                            <div class="rounded-xl bg-white px-4 py-5 text-center text-sm font-bold text-[#102746]">
+                                Implementing
+                                <br>Partners
+                            </div>
+
+                            <div class="rounded-xl bg-white px-4 py-5 text-center text-sm font-bold text-[#102746]">
+                                Technical
+                                <br>Assistance
+                            </div>
+
+                            <div class="rounded-xl bg-white px-4 py-5 text-center text-sm font-bold text-[#102746]">
+                                Advocacy
+                                <br>Partners
+                            </div>
+
+                            <div class="rounded-xl bg-[#f47b45] px-4 py-5 text-center text-sm font-bold text-white">
+                                Consortium
+                                <br>Partnerships
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
 
 <!-- =========================================================
-     PARTNERSHIPS HERO
+     2. WHY PARTNER WITH MMC
 ========================================================= -->
-<section class="relative isolate overflow-hidden bg-slate-950 text-white">
-    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950"></div>
-    <div class="absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
 
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <!-- Breadcrumb -->
-        <nav aria-label="Breadcrumb" class="mb-8 text-base text-slate-300">
-            <a href="{% url 'pages:home' %}" class="transition hover:text-white">Home</a>
-            <span class="mx-2 text-slate-500">/</span>
-            <a href="{% url 'engagement:home' %}" class="transition hover:text-white">Get Involved</a>
-            <span class="mx-2 text-slate-500">/</span>
-            <span class="font-medium text-emerald-300">{{ page.title }}</span>
-        </nav>
+<section class="bg-[#fbf8f0] px-5 py-16 sm:px-8 lg:py-20">
 
-        <div class="grid items-center gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-8">
-                <span class="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-5 py-2 text-base font-semibold text-emerald-300">
-                    Collaboration for Lasting Impact
-                </span>
+    <div class="mx-auto max-w-7xl">
 
-                <h1 class="mt-6 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                    {{ page.title }}
-                </h1>
+        <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
 
-                {% if page.short_description %}
-                    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-                        {{ page.short_description }}
-                    </p>
-                {% else %}
-                    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-                        Join MMC in building meaningful partnerships that support communities, strengthen collaboration and contribute to sustainable development.
-                    </p>
+            <div class="max-w-2xl">
+                <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#e8753d]">
+                    Why choose MMC
+                </p>
+
+                <h2 class="text-3xl font-extrabold text-[#102746] sm:text-4xl">
+                    Why partner with MMC?
+                </h2>
+
+                <p class="mt-4 leading-7 text-slate-600">
+                    Strong partnerships are built on trust, local understanding,
+                    technical capability and a shared commitment to meaningful change.
+                </p>
+            </div>
+
+            <a href="{% url 'projects:what_we_do' %}"
+               class="inline-flex shrink-0 items-center justify-center rounded-full bg-[#087f70] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#06695d]">
+                Discover our capabilities →
+            </a>
+
+        </div>
+
+
+        <!-- Proof points -->
+
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+            {% for item in partner_page.proof_points.all %}
+                {% if item.is_active %}
+
+                    <article class="rounded-2xl border border-[#e9e2d3] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#102746] text-lg font-bold text-white">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </div>
+
+                        <h3 class="text-lg font-bold text-[#102746]">
+                            {{ item.heading }}
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            {{ item.description }}
+                        </p>
+
+                    </article>
+
+                {% endif %}
+            {% empty %}
+                <div class="col-span-full rounded-xl bg-white p-6 text-center text-slate-500">
+                    Partnership information will be available soon.
+                </div>
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Headline figures -->
+
+        {% if impact_statistics %}
+
+            <div class="mt-10 grid gap-5 overflow-hidden rounded-2xl bg-[#102746] p-7 text-white sm:grid-cols-3 sm:p-9">
+
+                {% for statistic in impact_statistics %}
+
+                    <div class="border-white/20 px-3 text-center sm:border-r last:border-0">
+
+                        <p class="text-3xl font-extrabold text-[#f47b45] sm:text-4xl">
+                            {{ statistic.value }}
+                        </p>
+
+                        <p class="mt-2 font-semibold">
+                            {{ statistic.label }}
+                        </p>
+
+                        {% if statistic.description %}
+                            <p class="mt-2 text-xs leading-5 text-slate-300">
+                                {{ statistic.description }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     3. ORGANISATIONS THAT HAVE TRUSTED MMC
+========================================================= -->
+
+<section class="bg-[#f3eddf] px-5 py-16 sm:px-8 lg:py-20">
+
+    <div class="mx-auto max-w-7xl">
+
+        <div class="mx-auto mb-10 max-w-3xl text-center">
+
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#e8753d]">
+                Our network
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-[#102746] sm:text-4xl">
+                Organisations that have trusted MMC
+            </h2>
+
+            <p class="mt-4 leading-7 text-slate-600">
+                We value the organisations, institutions and partners
+                who have worked alongside our team to support communities
+                and strengthen local systems.
+            </p>
+
+        </div>
+
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+
+            {% for organisation in partner_page.organisations.all %}
+
+                {% if organisation.is_active and organisation.permission_confirmed %}
+
+                    <div class="flex min-h-[125px] items-center justify-center rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md">
+
+                        {% if organisation.website %}
+                            <a href="{{ organisation.website }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="flex h-full w-full items-center justify-center">
+                        {% endif %}
+
+                        <img src="{{ organisation.logo.url }}"
+                             alt="{{ organisation.logo_alt_text|default:organisation.name }}"
+                             loading="lazy"
+                             class="max-h-20 max-w-full object-contain">
+
+                        {% if organisation.website %}
+                            </a>
+                        {% endif %}
+
+                    </div>
+
                 {% endif %}
 
-                <div class="mt-8 flex flex-wrap gap-4">
-                    {% if page.call_to_action_url and page.call_to_action %}
-                        <a href="{{ page.call_to_action_url }}"
-                           class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-emerald-400">
-                            {{ page.call_to_action }}
-                            <span class="ml-2" aria-hidden="true">&rarr;</span>
-                        </a>
-                    {% else %}
-                        <a href="{% url 'contact:contact' %}"
-                           class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-emerald-400">
-                            Discuss a Partnership &rarr;
-                        </a>
+            {% empty %}
+
+                <div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
+                    Organisation logos will be displayed here as permissions are confirmed.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     4. VOICES OF OUR CLIENTS AND PARTNERS
+========================================================= -->
+
+<section class="bg-[#fbf8f0] px-5 py-16 sm:px-8 lg:py-20">
+
+    <div class="mx-auto max-w-7xl">
+
+        <div class="mb-10 text-center">
+
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#e8753d]">
+                Shared experiences
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-[#102746] sm:text-4xl">
+                Voices of our clients and partners
+            </h2>
+
+            <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
+                Hear from organisations and people who have engaged
+                with MMC through partnership and collaboration.
+            </p>
+
+        </div>
+
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for voice in partner_page.voices.all %}
+
+                {% if voice.publication_status == "ready" and voice.show_on_partner_page and voice.consent_confirmed %}
+
+                    <article class="flex flex-col rounded-2xl border border-[#e9e2d3] bg-white p-7 shadow-sm">
+
+                        <div class="mb-5 text-4xl font-extrabold leading-none text-[#f47b45]">
+                            “
+                        </div>
+
+                        <blockquote class="flex-1 text-sm leading-7 text-slate-600">
+                            {{ voice.quote }}
+                        </blockquote>
+
+                        <div class="mt-7 flex items-center gap-4 border-t border-slate-100 pt-5">
+
+                            {% if voice.speaker_photo %}
+                                <img src="{{ voice.speaker_photo.url }}"
+                                     alt="{{ voice.speaker_name }}"
+                                     loading="lazy"
+                                     class="h-12 w-12 rounded-full object-cover">
+                            {% elif voice.organisation_logo %}
+                                <img src="{{ voice.organisation_logo.url }}"
+                                     alt="{{ voice.organisation_name }}"
+                                     loading="lazy"
+                                     class="h-12 w-12 rounded-full border border-slate-100 bg-white object-contain p-1">
+                            {% else %}
+                                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[#102746] font-bold text-white">
+                                    {{ voice.speaker_name|first|upper }}
+                                </div>
+                            {% endif %}
+
+                            <div>
+                                <p class="font-bold text-[#102746]">
+                                    {{ voice.speaker_name }}
+                                </p>
+
+                                <p class="text-xs text-slate-500">
+                                    {{ voice.speaker_role }}
+                                </p>
+
+                                <p class="mt-1 text-xs font-semibold text-[#087f70]">
+                                    {{ voice.organisation_name }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endif %}
+
+            {% empty %}
+
+                <div class="col-span-full rounded-xl bg-white p-8 text-center text-slate-500">
+                    Partner and client testimonials will appear here once approved for publication.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="mt-9 text-center">
+
+            <p class="text-sm text-slate-600">
+                Have you worked with MMC and would like to share your experience?
+            </p>
+
+            <a href="mailto:partnership@mmcintnl.org?subject=Voices%20of%20MMC%20-%20Partner%20or%20Client%20Testimonial"
+               class="mt-3 inline-flex items-center font-bold text-[#087f70] underline decoration-2 underline-offset-4 hover:text-[#e8753d]">
+                Share your voice with MMC →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     5. PARTNERSHIP ENQUIRY FORM
+========================================================= -->
+
+<section id="enquiry-form"
+         class="scroll-mt-24 bg-[#102746] px-5 py-16 text-white sm:px-8 lg:py-24">
+
+    <div class="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2">
+
+        <!-- Left information -->
+
+        <div class="lg:sticky lg:top-28">
+
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#f47b45]">
+                Start a conversation
+            </p>
+
+            <h2 class="text-3xl font-extrabold leading-tight sm:text-4xl">
+                Tell us how you would like to work with MMC
+            </h2>
+
+            <p class="mt-6 max-w-xl leading-8 text-slate-300">
+                Whether you are looking for an implementing partner,
+                technical assistance, advocacy collaboration or a
+                consortium partner, tell us about your organisation
+                and what you have in mind.
+            </p>
+
+            <div class="mt-9 rounded-2xl border border-white/15 bg-white/5 p-6">
+
+                <h3 class="text-lg font-bold text-white">
+                    Prefer to talk?
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-300">
+                    Contact our partnerships team through WhatsApp
+                    for an initial conversation.
+                </p>
+
+                {% if partner_page.whatsapp_number %}
+
+                    <a href="https://wa.me/{{ partner_page.whatsapp_number|cut:' '|cut:'+'|cut:'-'|cut:'('|cut:')' }}?text={{ partner_page.whatsapp_message|urlencode }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mt-5 inline-flex items-center rounded-full border border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#102746]">
+                        Chat on WhatsApp →
+                    </a>
+
+                    {% if partner_page.whatsapp_response_time %}
+                        <p class="mt-3 text-xs text-slate-300">
+                            {{ partner_page.whatsapp_response_time }}
+                        </p>
                     {% endif %}
 
-                    <a href="#partnership-details"
-                       class="inline-flex items-center justify-center rounded-xl border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10">
-                        Learn More
-                    </a>
-                </div>
+                    {% if partner_page.whatsapp_notice %}
+                        <p class="mt-3 text-xs leading-5 text-slate-400">
+                            {{ partner_page.whatsapp_notice }}
+                        </p>
+                    {% endif %}
+
+                {% endif %}
+
             </div>
 
-            <div class="lg:col-span-4">
-                {% if page.featured_image %}
-                    <div class="overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
-                        <img src="{{ page.featured_image.url }}"
-                             alt="{{ page.image_alt_text|default:page.title }}"
-                             class="max-h-[420px] w-full object-cover"
-                             loading="lazy">
-                    </div>
-                {% else %}
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-10">
-                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400/10 text-3xl text-emerald-300" aria-hidden="true">
-                            🤝
-                        </div>
-                        <h2 class="mt-6 text-2xl font-bold">Stronger Together</h2>
-                        <p class="mt-3 text-base leading-relaxed text-slate-300">
-                            Bring together knowledge, resources and shared commitment to create meaningful outcomes.
-                        </p>
-                    </div>
-                {% endif %}
-            </div>
         </div>
+
+
+        <!-- Right form -->
+
+        <div class="rounded-3xl bg-white p-6 text-slate-800 shadow-2xl sm:p-8 lg:p-9">
+
+            <div class="mb-7">
+                <h3 class="text-2xl font-extrabold text-[#102746]">
+                    Partnership enquiry
+                </h3>
+
+                <p class="mt-2 text-sm text-slate-500">
+                    Fields marked with * are required.
+                </p>
+            </div>
+
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-6 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-medium text-green-800">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            {% if partnership_form %}
+
+                <form method="POST" action="#enquiry-form" class="space-y-5">
+                    {% csrf_token %}
+
+                    {% if partnership_form.non_field_errors %}
+                        <div class="rounded-xl bg-red-50 p-4 text-sm text-red-700">
+                            {{ partnership_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+
+                    <!-- Organisation name -->
+
+                    <div>
+                        <label for="{{ partnership_form.organisation_name.id_for_label }}"
+                               class="mb-2 block text-sm font-bold text-[#102746]">
+                            Organisation name *
+                        </label>
+
+                        {{ partnership_form.organisation_name }}
+
+                        {% for error in partnership_form.organisation_name.errors %}
+                            <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Organisation type -->
+
+                    <div>
+                        <label for="{{ partnership_form.organisation_type.id_for_label }}"
+                               class="mb-2 block text-sm font-bold text-[#102746]">
+                            Organisation type *
+                        </label>
+
+                        {{ partnership_form.organisation_type }}
+
+                        {% for error in partnership_form.organisation_type.errors %}
+                            <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="{{ partnership_form.contact_person.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Contact person *
+                            </label>
+
+                            {{ partnership_form.contact_person }}
+
+                            {% for error in partnership_form.contact_person.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            <label for="{{ partnership_form.role.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Role
+                            </label>
+
+                            {{ partnership_form.role }}
+
+                            {% for error in partnership_form.role.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="{{ partnership_form.email.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Work email *
+                            </label>
+
+                            {{ partnership_form.email }}
+
+                            {% for error in partnership_form.email.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            <label for="{{ partnership_form.phone.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Phone
+                            </label>
+
+                            {{ partnership_form.phone }}
+
+                            {% for error in partnership_form.phone.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Partnership types -->
+
+                    <div>
+                        <p class="mb-3 text-sm font-bold text-[#102746]">
+                            How would you like to engage MMC? *
+                        </p>
+
+                        <div class="grid gap-3 sm:grid-cols-2">
+
+                            {% for checkbox in partnership_form.engagement_types %}
+
+                                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-[#fbf8f0] p-4 text-sm transition hover:border-[#087f70]">
+
+                                    {{ checkbox.tag }}
+
+                                    <span class="leading-5 text-slate-700">
+                                        {{ checkbox.choice_label }}
+                                    </span>
+
+                                </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% for error in partnership_form.engagement_types.errors %}
+                            <p class="mt-2 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="{{ partnership_form.country_or_district.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Country or district
+                            </label>
+
+                            {{ partnership_form.country_or_district }}
+
+                            {% for error in partnership_form.country_or_district.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            <label for="{{ partnership_form.expected_timeline.id_for_label }}"
+                                   class="mb-2 block text-sm font-bold text-[#102746]">
+                                Expected start or timeline
+                            </label>
+
+                            {{ partnership_form.expected_timeline }}
+
+                            {% for error in partnership_form.expected_timeline.errors %}
+                                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Message -->
+
+                    <div>
+                        <label for="{{ partnership_form.message.id_for_label }}"
+                               class="mb-2 block text-sm font-bold text-[#102746]">
+                            Tell us about your partnership enquiry *
+                        </label>
+
+                        {{ partnership_form.message }}
+
+                        {% for error in partnership_form.message.errors %}
+                            <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- How did you hear -->
+
+                    <div>
+                        <label for="{{ partnership_form.how_did_you_hear.id_for_label }}"
+                               class="mb-2 block text-sm font-bold text-[#102746]">
+                            How did you hear about MMC?
+                        </label>
+
+                        {{ partnership_form.how_did_you_hear }}
+
+                        {% for error in partnership_form.how_did_you_hear.errors %}
+                            <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Safeguarding -->
+
+                    <div class="rounded-xl border border-slate-200 bg-[#fbf8f0] p-4">
+
+                        <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-700">
+
+                            {{ partnership_form.safeguarding_acknowledged }}
+
+                            <span>
+                                I have read MMC's Safeguarding Policy,
+                                Partnership Policy and Code of Conduct. *
+
+                            </span>
+
+                        </label>
+
+                        {% for error in partnership_form.safeguarding_acknowledged.errors %}
+                            <p class="mt-2 text-xs text-red-600">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="inline-flex w-full items-center justify-center rounded-full bg-[#f47b45] px-8 py-4 text-sm font-extrabold text-white shadow-md transition hover:bg-[#e9652e] sm:w-auto">
+                        Submit partnership enquiry
+                        <span class="ml-2">→</span>
+                    </button>
+
+                    <p class="text-xs leading-5 text-slate-500">
+                        Your information will be used by MMC to review
+                        and respond to your partnership enquiry.
+                    </p>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
     </div>
 </section>
+
 
 <!-- =========================================================
-     PARTNERSHIP DETAILS SECTION
+     6. SITE-WIDE CALL TO ACTION
 ========================================================= -->
-<section id="partnership-details" class="bg-[#F8F6F0] py-12 sm:py-16 lg:py-20 text-slate-800">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
 
-        <!-- Top Notice Banner -->
-        <div class="border-l-4 border-amber-600 bg-amber-50/90 p-4 text-base leading-relaxed text-amber-950 rounded-r-xl border border-amber-200/50">
-            <strong>Design sample:</strong> vacancies, tenders, volunteer roles, dates and payment options are placeholders for layout review. Forms send nothing.
-        </div>
+<section class="bg-[#f47b45] px-5 py-12 sm:px-8 lg:py-16">
 
-        <!-- Intro Description -->
-        <p class="max-w-4xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            {% if page.short_description %}
-                {{ page.short_description }}
-            {% else %}
-                Engage MMC as a local implementing partner or as a partner in a joint consortium. We bring local access, community trust and accountable systems to your programme.
-            {% endif %}
-        </p>
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-7 md:flex-row md:items-center">
 
-        <!-- Two Ways to Partner -->
-        <div>
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Two ways to partner
+        <div class="max-w-2xl">
+
+            <p class="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[#102746]">
+                Learn more
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-[#102746] sm:text-4xl">
+                Be Part of Meaningful Change
             </h2>
 
-            <div class="mt-6 grid gap-6 md:grid-cols-2">
-                <!-- Card 1: Local Implementing Partner -->
-                <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-900">
-                            Local implementing partner
-                        </h3>
-                        <p class="mt-3 text-base leading-relaxed text-slate-600">
-                            We deliver your programme in Somalia through our field teams, local networks and accountable financial and reporting systems.
-                        </p>
-                    </div>
-                    <div class="mt-8 pt-2">
-                        <a href="{% url 'contact:contact' %}?topic=implementation" 
-                        style="background-color: var(--color-mmc-secondary, #e97c61); color: #ffffff;"
-                                onmouseover="this.style.backgroundColor='var(--color-mmc-primary, #184544)';"
-                                onmouseout="this.style.backgroundColor='var(--color-mmc-secondary, #e97c61)';"
-                                class="inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-base font-bold shadow-md transition-colors duration-200"
-                            >
-                            Discuss implementation
-                        </a>
-                    </div>
-                </div>
+            <p class="mt-3 leading-7 text-[#263c55]">
+                Discover how MMC works with communities and partners
+                to build resilience, strengthen local systems and
+                create opportunities for lasting change.
+            </p>
 
-                <!-- Card 2: Consortium or Joint Bid -->
-                <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-900">
-                            Consortium or joint bid
-                        </h3>
-                        <p class="mt-3 text-base leading-relaxed text-slate-600">
-                            We join or help build consortia for funding opportunities, with clear roles, shared risk and joint accountability.
-                        </p>
-                    </div>
-                    <div class="mt-8 pt-2">
-                        <a href="{% url 'contact:contact' %}?topic=consortium" 
-                           style="background-color: var(--color-mmc-secondary, #e97c61); color: #ffffff;"
-                            onmouseover="this.style.backgroundColor='var(--color-mmc-primary, #184544)';"
-                            onmouseout="this.style.backgroundColor='var(--color-mmc-secondary, #e97c61)';"
-                            class="inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-base font-bold shadow-md transition-colors duration-200"
-                        >
-                            Discuss a consortium
-                        </a>
-                    </div>
-                </div>
-            </div>
         </div>
 
-        <!-- Why Partner with MMC -->
-        <div>
-            <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Why partner with MMC
-            </h2>
+        <div class="flex shrink-0 flex-wrap gap-3">
 
-            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <!-- Box 1 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                    <h3 class="text-lg font-bold text-slate-900 sm:text-xl">Established institution</h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-600">
-                        17+ years of operating experience, now a registered not-for-profit NGO.
-                    </p>
-                </div>
+            <a href="{% url 'projects:what_we_do' %}"
+               class="inline-flex items-center justify-center rounded-full bg-[#102746] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#183c65]">
+                What We Do
+            </a>
 
-                <!-- Box 2 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                    <h3 class="text-lg font-bold text-slate-900 sm:text-xl">Locally led, field-rooted</h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-600">
-                        Somali leadership with field teams across the Federal Member States.
-                    </p>
-                </div>
+            <a href="{% url 'projects:project_list' %}"
+               class="inline-flex items-center justify-center rounded-full border-2 border-[#102746] px-7 py-3.5 text-sm font-bold text-[#102746] transition hover:bg-white">
+                Explore Our Work
+            </a>
 
-                <!-- Box 3 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                    <h3 class="text-lg font-bold text-slate-900 sm:text-xl">Audit-ready governance</h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-600">
-                        Board committees for finance, audit, risk, and people, with clear controls.
-                    </p>
-                </div>
-
-                <!-- Box 4 -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                    <h3 class="text-lg font-bold text-slate-900 sm:text-xl">Integrated offer</h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-600">
-                        Humanitarian action, resilience, systems strengthening, social enterprise and policy influence.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Bottom Action Button -->
-            <div class="mt-10">
-                <a href="{% url 'contact:contact' %}?action=capability_profile" 
-                  style="background-color: var(--color-mmc-secondary, #e97c61); color: #ffffff;"
-                        onmouseover="this.style.backgroundColor='var(--color-mmc-primary, #184544)';"
-                        onmouseout="this.style.backgroundColor='var(--color-mmc-secondary, #e97c61)';"
-                        class="inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-base font-bold shadow-md transition-colors duration-200"
-                    >
-                    Request a capability profile
-                </a>
-            </div>
         </div>
 
     </div>
 </section>
+
+
+<!-- =========================================================
+     FLOATING WHATSAPP BUTTON
+========================================================= -->
+
+{% if partner_page.whatsapp_number %}
+
+    <a href="https://wa.me/{{ partner_page.whatsapp_number|cut:' '|cut:'+'|cut:'-'|cut:'('|cut:')' }}?text={{ partner_page.whatsapp_message|urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with MMC on WhatsApp"
+       class="fixed bottom-6 right-5 z-40 flex items-center gap-2 rounded-full bg-[#087f70] px-5 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-[#06695d]">
+
+        <span class="text-lg">✆</span>
+        <span>Chat on WhatsApp</span>
+
+    </a>
+
+{% endif %}
 
 {% endblock %}

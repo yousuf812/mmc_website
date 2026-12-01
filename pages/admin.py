@@ -79,6 +79,41 @@ class StrategicPriorityAdmin(admin.ModelAdmin):
         "number",
     ]
 
+    fieldsets = (
+        (
+            "Priority Information",
+            {
+                "fields": (
+                    "number",
+                    "title",
+                    "short_description",
+                    "full_description",
+                    "icon",
+                )
+            },
+        ),
+        (
+            "Priority Image",
+            {
+                "fields": (
+                    "image",
+                    "image_alt_text",
+                    "image_caption",
+                    "image_credit",
+                )
+            },
+        ),
+        (
+            "Publishing and Ordering",
+            {
+                "fields": (
+                    "ordering",
+                    "is_active",
+                )
+            },
+        ),
+    )
+
 
 @admin.register(ImpactStatistic)
 class ImpactStatisticAdmin(admin.ModelAdmin):

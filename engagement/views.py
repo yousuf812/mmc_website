@@ -1,5 +1,5 @@
 
-from django.shortcuts import get_object_or_404, render
+
 from django.db.models import Q
 from .models import (
     EngagementPage,
@@ -9,7 +9,7 @@ from .models import (
 from .models import MMCTestimonial
 
 from django.contrib import messages
-from django.shortcuts import redirect
+from pages.models import ImpactStatistic
 
 from .forms import JobApplicationForm
 from .models import VolunteerApplication
@@ -18,6 +18,18 @@ import logging
 
 from django.conf import settings
 from django.core.mail import send_mail
+
+
+
+
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import PartnershipEnquiryForm
+from .models import (
+    EngagementPage,
+    PartnerWithUsPage,
+    PartnershipEnquiry,
+)
 logger = logging.getLogger(__name__)
 
 
@@ -75,45 +87,14 @@ def get_involved_home(request):
 
 
 
+
+
 def engagement_page(request, slug):
-
-    # Join Our Team combines the existing Volunteer
-    # and Careers page content.
-    if slug == "join-our-team":
-        volunteer_page = get_object_or_404(
-            EngagementPage,
-            slug="volunteer",
-            is_published=True,
-        )
-
-        careers_page = get_object_or_404(
-            EngagementPage,
-            slug="careers",
-            is_published=True,
-        )
-
-        return render(
-            request,
-            "engagement/join_our_team.html",
-            {
-                "volunteer_page": volunteer_page,
-                "careers_page": careers_page,
-                "get_involved_menu": GET_INVOLVED_MENU,
-                "active_engagement_slug": "join-our-team",
-            },
-        )
-
-    # Donors uses the existing Donate & Support page content.
-    page_slug = (
-        "donate-support"
-        if slug in ("donors", "only-donors")
-        else slug
-    )
 
     page = get_object_or_404(
         EngagementPage,
-        slug=page_slug,
-        is_published=True,
+        slug=slug,
+        is_published=True
     )
 
     page_templates = {
@@ -123,20 +104,118 @@ def engagement_page(request, slug):
     }
 
     template_name = page_templates.get(
-        page.slug,
-        "engagement/engagement_page.html",
+        slug,
+        "engagement/engagement_page.html"
     )
 
     context = {
         "page": page,
-        "get_involved_menu": GET_INVOLVED_MENU,
+        "menu": GET_INVOLVED_MENU,
         "active_engagement_slug": slug,
     }
+
+    if slug == "partnerships":
+
+        partner_page = (
+            PartnerWithUsPage.objects
+            .filter(is_published=True)
+            .prefetch_related(
+                "proof_points",
+                "organisations",
+                "voices",
+            )
+            .first()
+        )
+
+        context["partner_page"] = partner_page
+
+        # Three headline figures from the Our Impact hub.
+        context["impact_statistics"] = (
+            ImpactStatistic.objects
+            .filter(is_active=True)
+            .order_by("ordering", "id")[:3]
+        )
+
+        # Partnership enquiry form
+        if request.method == "POST":
+
+            form = PartnershipEnquiryForm(request.POST)
+
+            if form.is_valid():
+
+                enquiry = form.save()
+
+                engagement_labels = dict(
+                    PartnershipEnquiry.ENGAGEMENT_CHOICES
+                )
+
+                selected_types = ", ".join(
+                    engagement_labels.get(item, item)
+                    for item in enquiry.engagement_types
+                )
+
+                subject = (
+                    f"New Partnership Enquiry - "
+                    f"{enquiry.organisation_name}"
+                )
+
+                email_message = f"""
+A new partnership enquiry has been submitted through the MMC website.
+
+Organisation: {enquiry.organisation_name}
+Organisation Type: {enquiry.get_organisation_type_display()}
+
+Contact Person: {enquiry.contact_person}
+Role: {enquiry.role}
+Email: {enquiry.email}
+Phone: {enquiry.phone}
+
+Partnership Interests: {selected_types}
+
+Country / District: {enquiry.country_or_district}
+Expected Timeline: {enquiry.expected_timeline}
+
+Message:
+{enquiry.message}
+
+How They Heard About MMC:
+{enquiry.get_how_did_you_hear_display()}
+
+Safeguarding Acknowledged:
+{enquiry.safeguarding_acknowledged}
+
+Submitted At: {enquiry.submitted_at}
+"""
+
+                send_mail(
+                    subject=subject,
+                    message=email_message,
+                    from_email=getattr(
+                        settings,
+                        "DEFAULT_FROM_EMAIL",
+                        None
+                    ),
+                    recipient_list=["partnership@mmcintnl.org"],
+                    fail_silently=True,
+                )
+
+                messages.success(
+                    request,
+                    "Thank you for your interest in partnering with MMC. "
+                    "Your enquiry has been submitted successfully."
+                )
+
+                return redirect(request.path + "#enquiry-form")
+
+        else:
+            form = PartnershipEnquiryForm()
+
+        context["partnership_form"] = form
 
     return render(
         request,
         template_name,
-        context,
+        context
     )
 
 

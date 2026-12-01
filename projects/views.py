@@ -14,6 +14,9 @@ from .models import (
     SDG,
     ImpactMetric,
 )
+from sectors.models import SectorPage
+from resources.models import Publication
+from news.models import NewsArticle
 
 
 # ============================================================
@@ -99,14 +102,19 @@ def filter_projects_by_delivery(queryset, delivery_id):
 
 def what_we_do(request):
 
-    page = (
-        WhatWeDoPage.objects
-        .filter(is_published=True)
-        .first()
-    )
+    # ==========================================
+    # 1. What We Do Page Settings
+    # ==========================================
 
-    # StrategicPriority belongs to the pages app.
-    # It remains separate from ProjectPriority.
+    page = WhatWeDoPage.objects.filter(
+        is_published=True
+    ).first()
+
+
+    # ==========================================
+    # 2. Strategic Priorities
+    # ==========================================
+
     priorities = (
         StrategicPriority.objects
         .filter(is_active=True)
@@ -114,11 +122,68 @@ def what_we_do(request):
         .order_by("ordering", "number")
     )
 
+
+    # ==========================================
+    # 3. Focus Areas / Sector Pages
+    # ==========================================
+
+    sectors = (
+        SectorPage.objects.all()
+        .order_by("ordering", "sector_name")
+    )
+
+
+    # ==========================================
+    # 4. Individual Focus Area Images
+    # ==========================================
+
+    sector_emergency = SectorPage.objects.filter(
+        sector_name="emergency-response-and-protection"
+    ).first()
+
+    sector_wash = SectorPage.objects.filter(
+        sector_name="water-sanitation-and-hygiene"
+    ).first()
+
+    sector_food = SectorPage.objects.filter(
+        sector_name="food-security-and-livelihoods"
+    ).first()
+
+    sector_health = SectorPage.objects.filter(
+        sector_name="health-and-nutrition"
+    ).first()
+
+    sector_education = SectorPage.objects.filter(
+        sector_name="education-and-skills-development"
+    ).first()
+
+    sector_economic = SectorPage.objects.filter(
+        sector_name="economic-empowerment-and-inclusive-growth"
+    ).first()
+
+    sector_governance = SectorPage.objects.filter(
+        sector_name="good-governance"
+    ).first()
+
+    sector_climate = SectorPage.objects.filter(
+        sector_name="climate-and-disaster-resilience"
+    ).first()
+
+
+    # ==========================================
+    # 5. Delivery Engines
+    # ==========================================
+
     delivery_engines = (
         DeliveryEngine.objects
         .filter(is_active=True)
         .order_by("ordering", "name")
     )
+
+
+    # ==========================================
+    # 6. Cross-Cutting Commitments
+    # ==========================================
 
     commitments = (
         CrossCuttingCommitment.objects
@@ -126,19 +191,42 @@ def what_we_do(request):
         .order_by("ordering", "title")
     )
 
+
+    # ==========================================
+    # 7. Context
+    # ==========================================
+
     context = {
         "page": page,
+
         "priorities": priorities,
+
+        "sectors": sectors,
+
+        "sector_emergency": sector_emergency,
+        "sector_wash": sector_wash,
+        "sector_food": sector_food,
+        "sector_health": sector_health,
+        "sector_education": sector_education,
+        "sector_economic": sector_economic,
+        "sector_governance": sector_governance,
+        "sector_climate": sector_climate,
+
         "delivery_engines": delivery_engines,
+
         "commitments": commitments,
     }
+
+
+    # ==========================================
+    # 8. Render Template
+    # ==========================================
 
     return render(
         request,
         "projects/what_we_do.html",
-        context,
+        context
     )
-
 
 # ============================================================
 # 2. OUR PROJECTS / PROJECT LIST

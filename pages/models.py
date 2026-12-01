@@ -205,6 +205,23 @@ class StrategicPriority(models.Model):
         blank=True,
         null=True,
     )
+    image_alt_text = models.CharField(
+    max_length=300,
+    blank=True,
+    help_text="Describe the image for screen readers."
+    )
+
+    image_caption = models.CharField(
+        max_length=250,
+        blank=True,
+        help_text="Optional caption displayed below the image."
+    )
+
+    image_credit = models.CharField(
+        max_length=250,
+        blank=True,
+        help_text="Photographer or image source credit."
+    )
 
     is_active = models.BooleanField(
         default=True,
