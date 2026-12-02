@@ -1,10 +1,26 @@
 
 from django.contrib import admin
-from .models import NewsArticle
+from .models import NewsArticle, NewsArticleImage
+
+
+class NewsArticleImageInline(admin.TabularInline):
+    model = NewsArticleImage
+    extra = 3
+    fields = (
+        "image",
+        "alt_text",
+        "caption",
+        "ordering",
+        "is_active",
+    )
+    ordering = ("ordering", "id")
+    show_change_link = True
 
 
 @admin.register(NewsArticle)
 class NewsArticleAdmin(admin.ModelAdmin):
+
+    inlines = [NewsArticleImageInline]
 
     list_display = [
         "title",
@@ -71,7 +87,7 @@ class NewsArticleAdmin(admin.ModelAdmin):
             },
         ),
         (
-            "Image",
+            "Featured Image",
             {
                 "fields": (
                     "featured_image",

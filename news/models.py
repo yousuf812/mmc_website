@@ -43,16 +43,14 @@ class NewsArticle(models.Model):
     image_alt_text = models.CharField(
         max_length=250,
         blank=True,
-        help_text="Accessible description of the image.",
+        help_text="Accessible description of the featured image.",
     )
 
-    # Optional video for impact stories and field stories.
     video_url = models.URLField(
         blank=True,
         help_text="Optional video URL related to this story.",
     )
 
-    # A news article or impact story can relate to multiple projects.
     projects = models.ManyToManyField(
         "projects.Project",
         blank=True,
@@ -109,3 +107,53 @@ class NewsArticle(models.Model):
 
     def __str__(self):
         return self.title
+
+
+# =====================================================
+# NEWS ARTICLE GALLERY IMAGES
+# =====================================================
+
+class NewsArticleImage(models.Model):
+
+    article = models.ForeignKey(
+        NewsArticle,
+        on_delete=models.CASCADE,
+        related_name="gallery_images",
+    )
+
+    image = models.ImageField(
+        upload_to="news/gallery/",
+    )
+
+    alt_text = models.CharField(
+        max_length=250,
+        blank=True,
+        help_text="Accessible description of this image.",
+    )
+
+    caption = models.CharField(
+        max_length=300,
+        blank=True,
+        help_text="Optional caption displayed below the image.",
+    )
+
+    ordering = models.PositiveIntegerField(
+        default=0,
+        help_text="Lower numbers appear first.",
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    class Meta:
+        ordering = ["ordering", "id"]
+        verbose_name = "News Gallery Image"
+        verbose_name_plural = "News Gallery Images"
+
+    def __str__(self):
+        return f"{self.article.title} - Gallery Image"

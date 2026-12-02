@@ -52,6 +52,12 @@ path(
         name="job_application",
     ),
 
+    path(
+    "fund-us/",
+    views.donate_support,
+    name="fund_us",
+),
+
     # Individual engagement pages
     path(
         "<slug:slug>/",

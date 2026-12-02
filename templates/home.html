@@ -378,38 +378,41 @@
         </div>
 
         {% if priorities %}
-        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {% for priority in priorities %}
-            <article class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-md">
-                {% if priority.image %}
-                <img
-                    src="{{ priority.image.url }}"
-                    alt="{{ priority.title }}"
-                    class="h-48 w-full object-cover"
-                    loading="lazy"
-                >
-                {% else %}
-                <div class="flex h-44 items-center justify-center bg-emerald-50">
-                    <span class="text-4xl font-extrabold text-emerald-700">
-                        {{ priority.number|stringformat:"02d" }}
-                    </span>
-                </div>
-                {% endif %}
-
-                <div class="flex flex-1 flex-col p-6 sm:p-7">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                        Priority {{ priority.number }}
-                    </span>
-                    <h3 class="mt-2 text-xl font-bold text-slate-900">
-                        {{ priority.title }}
-                    </h3>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                        {{ priority.short_description }}
-                    </p>
-                </div>
-            </article>
-            {% endfor %}
+       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for priority in priorities %}
+    <article class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-md">
+        
+        {% if priority.image %}
+        <!-- Fixed height (h-52), full width (w-full), and object-cover to prevent distortion -->
+        <img
+            src="{{ priority.image.url }}"
+            alt="{{ priority.title }}"
+            class="h-52 w-full object-cover"
+            loading="lazy"
+        >
+        {% else %}
+        <!-- Matched the exact same height (h-52) and width (w-full) for the fallback background -->
+        <div class="flex h-52 w-full items-center justify-center bg-emerald-50">
+            <span class="text-4xl font-extrabold text-emerald-700">
+                {{ priority.number|stringformat:"02d" }}
+            </span>
         </div>
+        {% endif %}
+
+        <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Priority {{ priority.number }}
+            </span>
+            <h3 class="mt-2 text-xl font-bold text-slate-900">
+                {{ priority.title }}
+            </h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                {{ priority.short_description }}
+            </p>
+        </div>
+    </article>
+    {% endfor %}
+</div>
         {% endif %}
 
         <div class="mt-12 text-center">

@@ -1,3 +1,4 @@
+
 from django.shortcuts import get_object_or_404, render
 
 from .models import NewsArticle
@@ -32,6 +33,14 @@ def news_detail(request, slug):
         is_published=True,
     )
 
+    # Gallery Images
+    gallery_images = (
+        article.gallery_images
+        .filter(is_active=True)
+        .order_by("ordering", "id")[:3]
+    )
+
+    # Related Articles
     related_articles = (
         NewsArticle.objects
         .filter(
@@ -45,6 +54,7 @@ def news_detail(request, slug):
     context = {
         "article": article,
         "related_articles": related_articles,
+        "gallery_images": gallery_images,
     }
 
     return render(

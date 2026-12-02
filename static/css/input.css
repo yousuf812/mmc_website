@@ -887,3 +887,22 @@ button {
         padding-bottom: 18px !important;
     }
 }
+
+/* =====================================================
+   MMC ARTICLE CONTENT TYPOGRAPHY
+===================================================== */
+
+@layer components {
+
+    .article-content p {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        line-height: 1.85;
+        text-align: left;
+    }
+
+    .article-content p:last-child {
+        margin-bottom: 0;
+    }
+
+}

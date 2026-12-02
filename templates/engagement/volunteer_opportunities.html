@@ -1475,6 +1475,62 @@
     </div>
 </section>
 
+<!--  new section -->
+
+<section class="bg-[#113537] px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+
+        <!-- Grid Container -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+
+            <!-- Consultant Pool Card -->
+            <div class="flex flex-col rounded-2xl border border-white/5 bg-[#1C4E4F] p-6 shadow-lg sm:p-8">
+
+                <h3 class="text-lg font-bold text-white sm:text-xl">
+                    Individual consultants: join our pool
+                </h3>
+
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-[#A5BDBA] sm:text-base">
+                    Open all year round. Submit a rolling application to join MMC's individual consultant pool database. We contact you when an assignment matches your expertise.
+                </p>
+
+                <div class="mt-8 flex items-center justify-start">
+                    <a
+                        href="{% url 'engagement:volunteer_opportunities' %}?type=consulting"
+                        class="inline-flex items-center justify-center rounded-full bg-[#BC4B2A] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#A84A5C] focus:outline-none focus:ring-2 focus:ring-[#BC4B2A] focus:ring-offset-2 focus:ring-offset-[#1C4E4F]"
+                    >
+                        Join the consultant pool
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Volunteer Pool Card -->
+            <div class="flex flex-col rounded-2xl border border-white/5 bg-[#1C4E4F] p-6 shadow-lg sm:p-8">
+
+                <h3 class="text-lg font-bold text-white sm:text-xl">
+                    Volunteers: join our pool
+                </h3>
+
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-[#A5BDBA] sm:text-base">
+                    Open all year round. Submit a rolling application to join MMC's volunteer pool database. We contact you when a placement matches your interest.
+                </p>
+
+                <div class="mt-8 flex items-center justify-start">
+                    <a
+                        href="{% url 'engagement:volunteer_opportunities' %}?type=volunteer"
+                        class="inline-flex items-center justify-center rounded-full bg-[#BC4B2A] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#A84A5C] focus:outline-none focus:ring-2 focus:ring-[#BC4B2A] focus:ring-offset-2 focus:ring-offset-[#1C4E4F]"
+                    >
+                        Join the volunteer pool
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 
 
 

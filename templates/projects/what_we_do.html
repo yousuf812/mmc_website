@@ -97,7 +97,7 @@
 </section>
 
 
-<!-- new impact priorities -->
+
  
 <!-- =====================================================
      OUR IMPACT PRIORITIES
@@ -238,7 +238,7 @@
                             href="{% url 'engagement:page' 'partnerships' %}"
                             class="inline-flex items-center justify-center rounded-full border border-[#BC4B2A] px-4 py-2 text-xs font-semibold text-[#BC4B2A] transition hover:bg-[#BC4B2A]/5"
                         >
-                            Partner with Us
+                            Learn More
                         </a>
 
                     </div>
@@ -425,7 +425,7 @@
             <!-- Card 1: Emergency Response -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#D96C4A] to-[#E58C73]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#D96C4A] to-[#E58C73]">
 
                     {% if sector_emergency and sector_emergency.hero_image %}
                         <img
@@ -433,13 +433,13 @@
                             alt="{{ sector_emergency.hero_image_alt|default:'Emergency Response' }}"
                             class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30"
                         />
-
-
                         {% if sector_emergency.hero_image_caption %}
                             <div class="absolute bottom-2 left-2 max-w-[90%] rounded bg-black/45 px-2 py-1 text-[9px] font-medium text-white backdrop-blur-md">
                                 {{ sector_emergency.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Emergency Response</span>
                     {% endif %}
 
                 </div>
@@ -449,10 +449,10 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We offer vital support and resources to our communities when they need us most.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_emergency %}{{ sector_emergency.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <!-- Updated alignment classes here -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_emergency %}{{ sector_emergency.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -461,7 +461,7 @@
             <!-- Card 2: WASH -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#2A7588] to-[#4B98AB]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#2A7588] to-[#4B98AB]">
 
                     {% if sector_wash and sector_wash.hero_image %}
                         <img src="{{ sector_wash.hero_image.url }}" alt="{{ sector_wash.hero_image_alt|default:'WASH' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -470,6 +470,8 @@
                                 {{ sector_wash.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">WASH</span>
                     {% endif %}
 
                 </div>
@@ -479,10 +481,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We work with communities to provide access to clean water, safe sanitation and better hygiene.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_wash %}{{ sector_wash.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_wash %}{{ sector_wash.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -491,7 +492,7 @@
             <!-- Card 3: Food Security -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#C69C4E] to-[#E3C488]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#C69C4E] to-[#E3C488]">
 
                     {% if sector_food and sector_food.hero_image %}
                         <img src="{{ sector_food.hero_image.url }}" alt="{{ sector_food.hero_image_alt|default:'Food Security' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -500,6 +501,8 @@
                                 {{ sector_food.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Food Security</span>
                     {% endif %}
 
                 </div>
@@ -509,10 +512,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We help create food security and more sustainable livelihoods for our communities.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_food %}{{ sector_food.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_food %}{{ sector_food.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -521,7 +523,7 @@
             <!-- Card 4: Health and Nutrition -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#A84A5C] to-[#CA6E81]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#A84A5C] to-[#CA6E81]">
 
                     {% if sector_health and sector_health.hero_image %}
                         <img src="{{ sector_health.hero_image.url }}" alt="{{ sector_health.hero_image_alt|default:'Health and Nutrition' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -530,6 +532,8 @@
                                 {{ sector_health.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Health and Nutrition</span>
                     {% endif %}
 
                 </div>
@@ -539,10 +543,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We provide health and nutritional support for healthier, stronger communities.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_health %}{{ sector_health.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_health %}{{ sector_health.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -551,7 +554,7 @@
             <!-- Card 5: Education and Skills -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#625997] to-[#8A81B8]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#625997] to-[#8A81B8]">
 
                     {% if sector_education and sector_education.hero_image %}
                         <img src="{{ sector_education.hero_image.url }}" alt="{{ sector_education.hero_image_alt|default:'Education' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -560,6 +563,8 @@
                                 {{ sector_education.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Education</span>
                     {% endif %}
 
                 </div>
@@ -569,10 +574,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We build better futures by enabling a strong and stable educational environment and giving young people the skills to earn a living.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_education %}{{ sector_education.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_education %}{{ sector_education.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -581,7 +585,7 @@
             <!-- Card 6: Economic Empowerment -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#5D8667] to-[#80A68A]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#5D8667] to-[#80A68A]">
 
                     {% if sector_economic and sector_economic.hero_image %}
                         <img src="{{ sector_economic.hero_image.url }}" alt="{{ sector_economic.hero_image_alt|default:'Economic Empowerment' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -590,6 +594,8 @@
                                 {{ sector_economic.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Economic Empowerment</span>
                     {% endif %}
 
                 </div>
@@ -599,10 +605,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We equip our communities with the business skills and access to finance, markets and decent work they need to thrive.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_economic %}{{ sector_economic.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_economic %}{{ sector_economic.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -611,7 +616,7 @@
             <!-- Card 7: Good Governance -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#1C4E4F] to-[#367173]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#1C4E4F] to-[#367173]">
 
                     {% if sector_governance and sector_governance.hero_image %}
                         <img src="{{ sector_governance.hero_image.url }}" alt="{{ sector_governance.hero_image_alt|default:'Good Governance' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -620,6 +625,8 @@
                                 {{ sector_governance.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Good Governance</span>
                     {% endif %}
 
                 </div>
@@ -629,10 +636,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We help communities find their voice, and public institutions answer to the people they serve.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_governance %}{{ sector_governance.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_governance %}{{ sector_governance.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -641,7 +647,7 @@
             <!-- Card 8: Climate Resilience -->
             <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
 
-                <div class="relative h-36 w-full bg-gradient-to-br from-[#857643] to-[#AFA170]">
+                <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-[#857643] to-[#AFA170]">
 
                     {% if sector_climate and sector_climate.hero_image %}
                         <img src="{{ sector_climate.hero_image.url }}" alt="{{ sector_climate.hero_image_alt|default:'Climate Resilience' }}" class="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-30" />
@@ -650,6 +656,8 @@
                                 {{ sector_climate.hero_image_caption }}
                             </div>
                         {% endif %}
+                    {% else %}
+                        <span class="text-center text-sm font-bold text-white/80 px-4">Climate Resilience</span>
                     {% endif %}
 
                 </div>
@@ -659,10 +667,9 @@
                     <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#2C3E3D]">
                         We help communities prepare for droughts and floods and adapt to a changing climate.
                     </p>
-                    <div class="mt-6 flex flex-col items-start gap-2.5">
-                        <a href="{% if sector_climate %}{{ sector_climate.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex rounded-full bg-[#113537] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
-                        <a href="{% url 'projects:project_list' %}" class="inline-flex rounded-full border border-[#113537] px-4 py-1.5 text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
-                        <a href="{% url 'engagement:page' 'donate-support' %}" class="inline-flex rounded-full border border-[#BC4B2A] px-4 py-1.5 text-[11px] font-semibold text-[#BC4B2A] transition-colors hover:bg-[#BC4B2A]/5">Support our work</a>
+                    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 px-4">
+                        <a href="{% if sector_climate %}{{ sector_climate.get_absolute_url }}{% else %}#{% endif %}" class="inline-flex items-center justify-center rounded-full bg-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-white transition-colors hover:bg-[#0B2426]">Learn more</a>
+                        <a href="{% url 'projects:project_list' %}" class="inline-flex items-center justify-center rounded-full border border-[#113537] px-4 py-1.5 text-center text-[11px] font-semibold text-[#113537] transition-colors hover:bg-[#113537]/5">Explore our work</a>
                     </div>
                 </div>
             </div>
@@ -672,147 +679,6 @@
 </section>
 
 
-
-
-
-<!-- =====================================================
-     DELIVERY ENGINES
-===================================================== -->
-
-<section class="bg-slate-950 py-20 text-white sm:py-24">
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <div class="mx-auto max-w-3xl text-center">
-
-            <p class="text-sm font-bold uppercase tracking-widest text-orange-400">
-                How We Deliver
-            </p>
-
-            <h2 class="mt-3 text-3xl font-black sm:text-4xl">
-                Delivery Engines
-            </h2>
-
-            {% if page and page.delivery_intro %}
-                <p class="mt-5 text-lg leading-8 text-slate-300">
-                    {{ page.delivery_intro }}
-                </p>
-            {% endif %}
-
-        </div>
-
-
-        {% if delivery_engines %}
-
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
-
-            {% for engine in delivery_engines %}
-
-                <article class="group rounded-3xl border border-white/10 bg-white/5 p-7 transition hover:-translate-y-1 hover:bg-white/10 sm:p-8">
-
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 font-black text-white">
-                        {{ forloop.counter }}
-                    </div>
-
-                    <h3 class="mt-6 text-2xl font-bold">
-                        {{ engine.name }}
-                    </h3>
-
-                    {% if engine.description %}
-
-                        <p class="mt-4 leading-8 text-slate-300">
-                            {{ engine.description }}
-                        </p>
-
-                    {% endif %}
-
-                </article>
-
-            {% endfor %}
-
-        </div>
-
-        {% endif %}
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     CROSS-CUTTING COMMITMENTS
-===================================================== -->
-
-<section class="bg-orange-50 py-20 sm:py-24">
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <div class="max-w-3xl">
-
-            <p class="text-sm font-bold uppercase tracking-widest text-orange-600">
-                Our Standards
-            </p>
-
-            <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
-
-                {% if page %}
-                    {{ page.commitments_title }}
-                {% else %}
-                    Cross-Cutting Commitments
-                {% endif %}
-
-            </h2>
-
-            {% if page and page.commitments_intro %}
-                <p class="mt-5 text-lg leading-8 text-slate-600">
-                    {{ page.commitments_intro }}
-                </p>
-            {% endif %}
-
-        </div>
-
-
-        {% if commitments %}
-
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-            {% for commitment in commitments %}
-
-                <article class="rounded-3xl border border-orange-100 bg-white p-7 shadow-sm">
-
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 font-bold text-orange-600">
-                        {{ forloop.counter }}
-                    </div>
-
-                    <h3 class="mt-5 text-xl font-bold text-slate-900">
-                        {{ commitment.title }}
-                    </h3>
-
-                    <p class="mt-4 leading-7 text-slate-600">
-                        {{ commitment.standard }}
-                    </p>
-
-                </article>
-
-            {% endfor %}
-
-        </div>
-
-        {% else %}
-
-            <div class="mt-10 rounded-2xl bg-white p-8">
-                <p class="text-slate-600">
-                    Cross-cutting commitments will be published here.
-                </p>
-            </div>
-
-        {% endif %}
-
-    </div>
-
-</section>
-
-<!-- our commitment  -->
  <!-- Our Principles / Commitments Section -->
 <section class="bg-white px-4 py-16 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl">
