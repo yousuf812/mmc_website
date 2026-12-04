@@ -1042,6 +1042,7 @@ class ImpactMetricAdmin(admin.ModelAdmin):
         "title",
         "value",
         "unit",
+        "priority",
         "reporting_period",
         "is_published",
         "ordering",
@@ -1049,6 +1050,7 @@ class ImpactMetricAdmin(admin.ModelAdmin):
 
     list_filter = (
         "is_published",
+         "priority",
         "reporting_period",
     )
 
@@ -1060,6 +1062,7 @@ class ImpactMetricAdmin(admin.ModelAdmin):
     )
 
     list_editable = (
+        "priority",
         "is_published",
         "ordering",
     )

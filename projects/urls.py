@@ -27,10 +27,17 @@ urlpatterns = [
         name="project_detail",
     ),
 
-    # Our Work: Our Impact
+    # Existing Our Impact Page
     path(
         "our-impact/",
         views.our_impact,
         name="our_impact",
+    ),
+
+    # New Our Impact Evidence Page
+    path(
+        "our-impact-evidence/",
+        views.our_impact_evidence,
+        name="our_impact_evidence",
     ),
 ]

@@ -14,29 +14,87 @@
      HERO
 ===================================================== -->
 
-<section class="bg-slate-950 text-white">
+<section class="bg-[#F7F1E5] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="mx-auto max-w-7xl">
 
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs font-medium tracking-wide text-[#5C6B68] sm:text-sm">
+    <ol class="flex flex-wrap items-center gap-2">
 
-        <div class="max-w-4xl">
+        <li>
+            <a href="{% url 'pages:home' %}"
+               class="transition-colors hover:text-[#113537]">
+                Home
+            </a>
+        </li>
 
-            <span class="inline-flex rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-sm font-semibold text-orange-300">
-                Our Work
-            </span>
+        <li>/</li>
 
-            <h1 class="mt-6 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-                Projects that create meaningful change
-            </h1>
+        <li>
+            <a href="{% url 'projects:our_impact' %}"
+               class="transition-colors hover:text-[#113537]">
+                Our Impact
+            </a>
+        </li>
 
-            <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
-                Explore MMC's projects, partnerships, areas of intervention
-                and measurable outcomes across Somalia.
-            </p>
+        <li>/</li>
+
+        <li class="font-bold text-[#113537]" aria-current="page">
+            Our Projects
+        </li>
+
+    </ol>
+</nav>
+
+        <!-- Main Layout: Content (Left) & Toggles (Right) -->
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+
+            <!-- Left Column: Content -->
+            <div class="max-w-3xl">
+                
+                <!-- Headline -->
+                <h1 class="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                    <span class="block text-[#113537]">Projects that create</span>
+                    <span class="mt-2 block text-[#BC4B2A]">meaningful change</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#2C3E3D] sm:text-lg">
+                    Our projects, partners and intervention areas across Somalia, and the outcomes they deliver.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="#browse-projects" 
+                       class="inline-flex items-center justify-center rounded-full bg-[#BC4B2A] px-7 py-3 text-sm font-bold text-white transition-all hover:bg-[#A84A5C]">
+                        Browse projects
+                    </a>
+                    <a href="#impact-evidence" 
+                       class="inline-flex items-center justify-center rounded-full border border-[#113537] bg-transparent px-7 py-3 text-sm font-bold text-[#113537] transition-all hover:bg-[#113537]/10">
+                        See impact evidence
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Top Toggle Buttons -->
+            <!-- On mobile, these stack under the main content. On desktop, they float to the right side -->
+           <div class="flex shrink-0 flex-wrap items-center gap-3 pt-2 lg:justify-end">
+
+    <span class="inline-flex cursor-default items-center justify-center rounded-full bg-[#113537] px-6 py-2.5 text-sm font-bold text-white shadow-sm">
+        Our Projects
+    </span>
+
+    <a href="{% url 'projects:our_impact_evidence' %}"
+       class="inline-flex items-center justify-center rounded-full border border-[#113537] bg-transparent px-6 py-2.5 text-sm font-bold text-[#113537] transition-all hover:bg-[#113537]/10">
+        Impact Evidence
+    </a>
+
+</div>
 
         </div>
 
     </div>
-
 </section>
 
 {# Impact statistics #}
@@ -642,358 +700,214 @@
 <!-- =========================
      WHERE WE WORK SECTION
 ========================= -->
-<section id="where-we-work" class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-orange-50 py-16 sm:py-20">
+<section id="where-we-work" class="bg-[#F7F1E5] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="mx-auto max-w-7xl">
 
-    <!-- Decorative Background -->
-    <div class="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-orange-200/30 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-teal-200/30 blur-3xl"></div>
+        <!-- Main Grid Container -->
+        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Heading -->
-        <div class="mx-auto mb-12 max-w-3xl text-center">
-
-            <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-100 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-orange-800">
-                <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-mmc-secondary"></span>
-                Explore Our Geographic Reach
-            </span>
-
-            <h2 class="mt-5 text-3xl font-black tracking-tight text-mmc-primary sm:text-4xl lg:text-5xl">
-                Where We Work
-            </h2>
-
-            <div class="mx-auto mt-5 h-1.5 w-24 rounded-full bg-mmc-secondary"></div>
-
-            <p class="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
-                Discover the communities and locations where MMC International
-                works to support people, strengthen communities, and create
-                sustainable positive change.
-            </p>
-
-        </div>
-
-        <!-- Location Summary Cards -->
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-            <!-- Elbardo -->
-            <article class="group overflow-hidden rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-100/70 p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-mmc-secondary hover:shadow-xl">
-
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-mmc-secondary transition-all duration-300 group-hover:scale-110 group-hover:bg-mmc-secondary group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
-                        <circle cx="12" cy="9" r="2.5"/>
-                    </svg>
-                </div>
-
-                <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-orange-700">
-                    Field Location 01
-                </p>
-
-                <h3 class="mt-2 text-xl font-extrabold text-mmc-primary">
-                    Elbardo
-                </h3>
-
-                <p class="mt-3 text-sm leading-6 text-slate-600">
-                    Explore our geographic presence and community engagement
-                    in and around Elbardo, Somalia.
-                </p>
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Elbardo%2C+Somalia"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                    View on Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
-                    </svg>
-                </a>
-
-            </article>
-
-            <!-- Hudur -->
-            <article class="group overflow-hidden rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-emerald-100/70 p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-mmc-primary hover:shadow-xl">
-
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-mmc-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-mmc-primary group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
-                        <circle cx="12" cy="9" r="2.5"/>
-                    </svg>
-                </div>
-
-                <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-teal-700">
-                    Field Location 02
-                </p>
-
-                <h3 class="mt-2 text-xl font-extrabold text-mmc-primary">
-                    Hudur
-                </h3>
-
-                <p class="mt-3 text-sm leading-6 text-slate-600">
-                    Learn more about our work and community engagement
-                    in and around Hudur, Somalia.
-                </p>
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Hudur%2C+Somalia"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                    View on Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
-                    </svg>
-                </a>
-
-            </article>
-
-            <!-- Baidoa -->
-            <article class="group overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-cyan-100/70 p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-sky-400 hover:shadow-xl">
-
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 transition-all duration-300 group-hover:scale-110 group-hover:bg-mmc-secondary group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
-                        <circle cx="12" cy="9" r="2.5"/>
-                    </svg>
-                </div>
-
-                <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-sky-700">
-                    Field Location 03
-                </p>
-
-                <h3 class="mt-2 text-xl font-extrabold text-mmc-primary">
-                    Baidoa
-                </h3>
-
-                <p class="mt-3 text-sm leading-6 text-slate-600">
-                    Discover our community-focused work in and around
-                    Baidoa, Somalia.
-                </p>
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Baidoa%2C+Somalia"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                    View on Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
-                    </svg>
-                </a>
-
-            </article>
-
-            <!-- Xudur -->
-            <article class="group overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-100/70 p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-violet-400 hover:shadow-xl">
-
-                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 transition-all duration-300 group-hover:scale-110 group-hover:bg-mmc-secondary group-hover:text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
-                        <circle cx="12" cy="9" r="2.5"/>
-                    </svg>
-                </div>
-
-                <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-violet-700">
-                    Field Location 04
-                </p>
-
-                <h3 class="mt-2 text-xl font-extrabold text-mmc-primary">
-                    Xudur
-                </h3>
-
-                <p class="mt-3 text-sm leading-6 text-slate-600">
-                    Explore our geographic reach and community presence
-                    in and around Xudur, Somalia.
-                </p>
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Xudur%2C+Somalia"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                    View on Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
-                    </svg>
-                </a>
-
-            </article>
-
-        </div>
-
-        <!-- Map Section Heading -->
-        <div class="mt-16 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-
-            <div>
-                <span class="text-xs font-extrabold uppercase tracking-widest text-mmc-secondary">
-                    Find Us on the Map
+            <!-- LEFT: Content & Location Cards -->
+            <div class="lg:col-span-6 xl:col-span-5">
+                
+                <!-- Section Header -->
+                <span class="text-xs font-bold uppercase tracking-widest text-[#BC4B2A]">
+                    Where We Work
                 </span>
+                
+                <h2 class="mt-3 text-3xl font-extrabold leading-tight text-[#113537] sm:text-4xl lg:text-5xl">
+                    Rooted in South West State, working across Somalia
+                </h2>
+                
+                <p class="mt-4 text-sm leading-relaxed text-[#2C3E3D] sm:text-base">
+                    Our headquarters are in Mogadishu and our main office is in Baidoa. Select a pin to see the projects delivered there.
+                </p>
 
-                <h3 class="mt-2 text-2xl font-black text-mmc-primary sm:text-3xl">
-                    Our Geographic Locations
+                <!-- 2-Column Location Grid -->
+                <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    
+                    <!-- Mogadishu -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Mogadishu</h4>
+                        <p class="text-xs text-slate-500">Headquarters</p>
+                    </div>
+
+                    <!-- Baidoa -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Baidoa</h4>
+                        <p class="text-xs text-slate-500">Main office</p>
+                    </div>
+
+                    <!-- Beletweyne -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Beletweyne</h4>
+                        <p class="text-xs text-slate-500">Field office</p>
+                    </div>
+
+                    <!-- Marka -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Marka</h4>
+                        <p class="text-xs text-slate-500">Field office</p>
+                    </div>
+
+                    <!-- Jowhar -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Jowhar</h4>
+                        <p class="text-xs text-slate-500">Field office</p>
+                    </div>
+
+                    <!-- Hudur, Elbarde, Dinsoor -->
+                    <div class="rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md cursor-pointer border border-transparent hover:border-[#113537]/10">
+                        <h4 class="font-extrabold text-[#113537]">Hudur, Elbarde, Dinsoor</h4>
+                        <p class="text-xs text-slate-500">Project locations</p>
+                    </div>
+
+                </div>
+
+                <!-- Legend -->
+                <div class="mt-6 flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-[#BC4B2A]"></span>
+                    <span class="text-xs text-[#5C6B68]">Office or project location</span>
+                </div>
+
+            </div>
+
+            
+<!-- RIGHT: Somalia Map Illustration -->
+<div class="lg:col-span-6 xl:col-span-7">
+    <div class="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-[#E8F0F4] p-4 shadow-inner sm:p-6 lg:p-8">
+
+        <div class="flex min-h-[380px] flex-1 items-center justify-center sm:min-h-[480px]">
+
+            <svg
+                viewBox="0 0 520 560"
+                class="h-auto w-full max-w-[520px] overflow-visible"
+                role="img"
+                aria-labelledby="somalia-map-title somalia-map-description"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <title id="somalia-map-title">
+                    MMC locations across Somalia
+                </title>
+
+                <desc id="somalia-map-description">
+                    Schematic map of Somalia showing Mogadishu, Baidoa,
+                    Beletweyne, Marka, Jowhar, Hudur, Elbarde and Dinsoor.
+                </desc>
+
+                <!-- Somalia Map Shape -->
+                <path
+                    d="
+                        M 112 62
+                        L 183 105
+                        L 270 82
+                        L 385 73
+                        L 369 170
+                        L 327 235
+                        L 280 302
+                        L 240 354
+                        L 187 409
+                        L 130 466
+                        L 88 425
+                        L 88 245
+                        L 146 239
+                        L 205 204
+                        L 250 165
+                        L 157 130
+                        Z
+                    "
+                    fill="#DCE7D7"
+                    stroke="#879B88"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                />
+
+                <!-- Location: Beletweyne -->
+                <circle cx="185" cy="245" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="164" y="230" text-anchor="end" fill="#263B3A" font-size="12" font-weight="700">
+                    Beletweyne
+                </text>
+
+                <!-- Location: Hudur -->
+                <circle cx="205" cy="260" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="222" y="258" fill="#263B3A" font-size="12" font-weight="700">
+                    Hudur
+                </text>
+
+                <!-- Location: Elbarde -->
+                <circle cx="165" cy="270" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="150" y="290" text-anchor="end" fill="#263B3A" font-size="12" font-weight="700">
+                    Elbarde
+                </text>
+
+                <!-- Location: Baidoa -->
+                <circle cx="210" cy="310" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="190" y="330" text-anchor="end" fill="#263B3A" font-size="12" font-weight="700">
+                    Baidoa
+                </text>
+
+                <!-- Location: Dinsoor -->
+                <circle cx="185" cy="340" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="166" y="359" text-anchor="end" fill="#263B3A" font-size="12" font-weight="700">
+                    Dinsoor
+                </text>
+
+                <!-- Location: Jowhar -->
+                <circle cx="300" cy="305" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="319" y="303" fill="#263B3A" font-size="12" font-weight="700">
+                    Jowhar
+                </text>
+
+                <!-- Location: Mogadishu -->
+                <circle cx="285" cy="365" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="304" y="366" fill="#263B3A" font-size="12" font-weight="700">
+                    Mogadishu
+                </text>
+
+                <!-- Location: Marka -->
+                <circle cx="268" cy="385" r="7" fill="#BC4B2A" stroke="white" stroke-width="3"/>
+                <text x="285" y="408" fill="#263B3A" font-size="12" font-weight="700">
+                    Marka
+                </text>
+
+            </svg>
+
+        </div>
+
+        <!-- Map Caption -->
+        <p class="mt-4 text-[10px] leading-relaxed text-slate-400">
+            Schematic map showing MMC office and project locations across Somalia. Not intended for geographic navigation.
+        </p>
+
+    </div>
+</div>
+
+
+        </div>
+
+        <!-- BOTTOM: CTA Banner -->
+        <div class="mt-16 flex flex-col gap-6 rounded-3xl bg-[#113537] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+            
+            <div class="max-w-2xl text-white">
+                <h3 class="text-2xl font-extrabold sm:text-3xl">
+                    Partner with us for lasting change
                 </h3>
-
-                <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                    Use the map previews below to explore these locations.
-                    For exact office locations, please verify the official
-                    address before publishing.
+                <p class="mt-3 text-sm leading-relaxed text-[#A5BDBA] sm:text-base">
+                    Together we can respond to immediate needs while building pathways towards resilience and self-reliance, and an enabling ecosystem for inclusive governance.
                 </p>
             </div>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=Somalia"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                Explore Somalia on Maps
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10M7 17 17 7"/>
-                </svg>
-            </a>
-
-        </div>
-
-        <!-- Embedded Google Maps -->
-        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-
-            <!-- Elbardo Map -->
-            <article class="group overflow-hidden rounded-2xl border border-orange-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-mmc-secondary hover:shadow-xl">
-                <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-orange-100 to-amber-50 px-5 py-4">
-                    <div>
-                        <h4 class="font-extrabold text-mmc-primary">Elbardo</h4>
-                        <p class="mt-1 text-xs text-slate-600">Somalia</p>
-                    </div>
-                    <span class="rounded-full bg-orange-200 px-3 py-1 text-xs font-bold text-orange-800">Location 01</span>
-                </div>
-
-                <iframe
-                    title="Map showing Elbardo, Somalia"
-                    src="https://maps.google.com/maps?q=Elbardo%2C%20Somalia&t=&z=10&ie=UTF8&iwloc=&output=embed"
-                    class="h-64 w-full border-0 sm:h-72"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-
-                <div class="p-4">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Elbardo%2C+Somalia"
-                       target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 rounded-lg bg-mmc-secondary px-4 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-md focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                        Open Map
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Hudur Map -->
-            <article class="group overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-mmc-primary hover:shadow-xl">
-                <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-teal-100 to-emerald-50 px-5 py-4">
-                    <div>
-                        <h4 class="font-extrabold text-mmc-primary">Hudur</h4>
-                        <p class="mt-1 text-xs text-slate-600">Somalia</p>
-                    </div>
-                    <span class="rounded-full bg-teal-200 px-3 py-1 text-xs font-bold text-teal-800">Location 02</span>
-                </div>
-
-                <iframe
-                    title="Map showing Hudur, Somalia"
-                    src="https://maps.google.com/maps?q=Hudur%2C%20Somalia&t=&z=10&ie=UTF8&iwloc=&output=embed"
-                    class="h-64 w-full border-0 sm:h-72"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-
-                <div class="p-4">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Hudur%2C+Somalia"
-                       target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 rounded-lg bg-mmc-secondary px-4 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-md focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                        Open Map
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Baidoa Map -->
-            <article class="group overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl">
-                <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-sky-100 to-cyan-50 px-5 py-4">
-                    <div>
-                        <h4 class="font-extrabold text-mmc-primary">Baidoa</h4>
-                        <p class="mt-1 text-xs text-slate-600">Somalia</p>
-                    </div>
-                    <span class="rounded-full bg-sky-200 px-3 py-1 text-xs font-bold text-sky-800">Location 03</span>
-                </div>
-
-                <iframe
-                    title="Map showing Baidoa, Somalia"
-                    src="https://maps.google.com/maps?q=Baidoa%2C%20Somalia&t=&z=10&ie=UTF8&iwloc=&output=embed"
-                    class="h-64 w-full border-0 sm:h-72"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-
-                <div class="p-4">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Baidoa%2C+Somalia"
-                       target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 rounded-lg bg-mmc-secondary px-4 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-md focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                        Open Map
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Xudur Map -->
-            <article class="group overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl">
-                <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-100 to-fuchsia-50 px-5 py-4">
-                    <div>
-                        <h4 class="font-extrabold text-mmc-primary">Xudur</h4>
-                        <p class="mt-1 text-xs text-slate-600">Somalia</p>
-                    </div>
-                    <span class="rounded-full bg-violet-200 px-3 py-1 text-xs font-bold text-violet-800">Location 04</span>
-                </div>
-
-                <iframe
-                    title="Map showing Xudur, Somalia"
-                    src="https://maps.google.com/maps?q=Xudur%2C%20Somalia&t=&z=10&ie=UTF8&iwloc=&output=embed"
-                    class="h-64 w-full border-0 sm:h-72"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-
-                <div class="p-4">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Xudur%2C+Somalia"
-                       target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 rounded-lg bg-mmc-secondary px-4 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-mmc-secondary-dark hover:shadow-md focus:outline-none focus:ring-4 focus:ring-mmc-secondary/30">
-                        Open Map
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-        </div>
-
-        <!-- Bottom CTA -->
-        <div class="mt-12 overflow-hidden rounded-3xl bg-gradient-to-r from-mmc-primary to-teal-800 p-7 shadow-xl sm:p-10">
-            <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-
-                <div class="max-w-2xl">
-                    <p class="text-xs font-extrabold uppercase tracking-widest text-orange-200">
-                        Community First
-                    </p>
-
-                    <h3 class="mt-3 text-2xl font-black text-white sm:text-3xl">
-                        Working Together for Lasting Change
-                    </h3>
-
-                    <p class="mt-3 text-sm leading-7 text-teal-50 sm:text-base">
-                        Our geographic reach reflects our commitment to working
-                        with communities and partners toward meaningful,
-                        sustainable outcomes.
-                    </p>
-                </div>
-
-                <a href="{% url 'contact:contact' %}"
-                   class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-mmc-secondary px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-mmc-secondary-dark hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-mmc-secondary/40">
-                    Contact Our Team
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"/>
-                    </svg>
+            <div class="flex shrink-0 flex-wrap items-center gap-4">
+                <a href="#" 
+                   class="inline-flex items-center justify-center rounded-full bg-[#BC4B2A] px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-[#A84A5C]">
+                    Start an enquiry
                 </a>
-
+                <a href="#" 
+                   class="inline-flex items-center justify-center rounded-full border border-white bg-transparent px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10">
+                    Download our capability statement
+                </a>
             </div>
+
         </div>
 
     </div>

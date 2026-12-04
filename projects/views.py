@@ -17,7 +17,8 @@ from .models import (
 from sectors.models import SectorPage
 from resources.models import Publication
 from news.models import NewsArticle
-
+from django.db.models import Prefetch
+from resources.models import Publication
 
 # ============================================================
 # SHARED PROJECT QUERYSET
@@ -773,6 +774,45 @@ def our_impact(request):
         .filter(project_status="completed")
     )
 
+    priorities = (
+        StrategicPriority.objects
+        .filter(is_active=True)
+        .prefetch_related(
+            Prefetch(
+                "impact_metrics",
+                queryset=ImpactMetric.objects.filter(
+                    is_published=True
+                ).order_by("ordering", "title"),
+            )
+        )
+        .order_by("ordering", "number")
+    )
+
+    # Published Publications
+    publications = list(
+        Publication.objects.filter(
+            is_published=True
+        ).order_by(
+            "-is_featured",
+            "-published_at",
+            "ordering",
+            "-created_at",
+        )
+    )
+
+    # Featured Publication
+    featured_publication = next(
+        (item for item in publications if item.is_featured),
+        publications[0] if publications else None
+    )
+
+    # Other Publications
+    other_publications = [
+        item for item in publications
+        if featured_publication is None
+        or item.pk != featured_publication.pk
+    ][:4]
+
     # --------------------------------------------------------
     # KEYWORD SEARCH
     # --------------------------------------------------------
@@ -881,7 +921,7 @@ def our_impact(request):
 
     context = {
         "active_work_section": "impact",
-
+         "priorities": priorities,
         "completed_projects": completed_projects,
         "completed_projects_count": completed_projects.count(),
 
@@ -895,6 +935,10 @@ def our_impact(request):
         "search_query": search_query,
         "selected_sector": sector_id,
         "location_query": location,
+         "featured_publication": featured_publication,
+        "other_publications": other_publications,
+        "publications_count": len(publications),
+        "active_work_section": "impact",
     }
 
     return render(
@@ -902,3 +946,123 @@ def our_impact(request):
         "projects/our_impact.html",
         context,
     )
+
+
+
+
+# ============================================================
+# OUR IMPACT EVIDENCE
+# New independent page - reuses existing project models
+# ============================================================
+
+def our_impact_evidence(request):
+
+    # --------------------------------------------------------
+    # 1. SEARCH
+    # --------------------------------------------------------
+
+    search_query = request.GET.get("q", "").strip()
+    location_query = request.GET.get("location", "").strip()
+    selected_sector = request.GET.get("sector", "").strip()
+
+    # --------------------------------------------------------
+    # 2. FEATURED PUBLISHED PROJECTS
+    # --------------------------------------------------------
+
+    evidence_projects = (
+        published_projects_queryset()
+        .filter(is_featured=True)
+    )
+
+    # --------------------------------------------------------
+    # 3. PROJECT SEARCH
+    # --------------------------------------------------------
+
+    if search_query:
+        evidence_projects = evidence_projects.filter(
+            Q(title__icontains=search_query)
+            | Q(client__icontains=search_query)
+            | Q(donor__icontains=search_query)
+            | Q(client_donor__icontains=search_query)
+            | Q(short_description__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(location__icontains=search_query)
+            | Q(country__icontains=search_query)
+            | Q(impact_summary__icontains=search_query)
+            | Q(success_story__icontains=search_query)
+        )
+
+    # --------------------------------------------------------
+    # 4. LOCATION FILTER
+    # --------------------------------------------------------
+
+    if location_query:
+        evidence_projects = evidence_projects.filter(
+            Q(location__icontains=location_query)
+            | Q(country__icontains=location_query)
+        )
+
+    # --------------------------------------------------------
+    # 5. SECTOR FILTER
+    # --------------------------------------------------------
+
+    evidence_projects = filter_projects_by_sector(
+        evidence_projects,
+        selected_sector,
+    )
+
+    evidence_projects = (
+        evidence_projects
+        .distinct()
+        .order_by(
+            "-is_featured",
+            "ordering",
+            "-start_date",
+            "title",
+        )
+    )
+
+    # --------------------------------------------------------
+    # 6. SECTOR FILTER OPTIONS
+    # --------------------------------------------------------
+
+    sectors = (
+        ProjectSector.objects
+        .filter(is_active=True)
+        .order_by("ordering", "name")
+    )
+
+    # --------------------------------------------------------
+    # 7. EXISTING IMPACT METRICS
+    # --------------------------------------------------------
+
+    impact_metrics = (
+        ImpactMetric.objects
+        .filter(is_published=True)
+        .order_by("ordering", "title")
+    )
+
+    # --------------------------------------------------------
+    # 8. PAGE CONTEXT
+    # --------------------------------------------------------
+
+    context = {
+        "evidence_projects": evidence_projects,
+        "evidence_projects_count": evidence_projects.count(),
+
+        "impact_metrics": impact_metrics,
+        "sectors": sectors,
+
+        "search_query": search_query,
+        "location_query": location_query,
+        "selected_sector": selected_sector,
+
+        "active_work_section": "impact",
+    }
+
+    return render(
+        request,
+        "projects/our_impact_evidence.html",
+        context,
+    )
+

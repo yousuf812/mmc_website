@@ -400,119 +400,82 @@
 <!-- =========================================================
      CAREER OPPORTUNITY HERO SECTION
 ========================================================= -->
-<section class="relative overflow-hidden bg-[#184544] text-white py-12 sm:py-16 md:py-20 lg:py-24">
-    <!-- Main Responsive Grid Container -->
-    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+<section class="bg-[#F7F1E5] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             
-            <!-- ==========================================
-                 IMAGE SECTION (Mobile-এ Order 1, Desktop-এ Order 2)
-                 ========================================== -->
-            <div class="order-1 w-full lg:order-2 lg:col-span-5 xl:col-span-6 flex justify-center lg:justify-end">
-                <div class="relative w-full max-w-md lg:max-w-none">
-                    
-                    <!-- Decorative Frame Border behind image (as shown in reference design) -->
-                    <div class="absolute -inset-3 sm:-inset-4 rounded-3xl border-2 border-[#e97c61]/40 -translate-x-2 translate-y-2 sm:-translate-x-3 sm:translate-y-3 -z-10"></div>
-                    
-                    <!-- Soft Glow behind image -->
-                    <div class="absolute -inset-4 rounded-3xl bg-[#e97c61]/15 blur-xl -z-20"></div>
+            <!-- LEFT CONTENT COLUMN (Order 2 on Mobile, Order 1 on Desktop) -->
+            <div class="order-2 w-full lg:order-1 lg:col-span-6">
+                
+                <!-- Breadcrumb -->
+                <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium tracking-wide text-[#5C6B68] sm:text-sm">
+                    <ol class="flex flex-wrap items-center gap-2">
+                        <li>
+                            <a href="{% url 'pages:home' %}" class="transition-colors hover:text-[#113537]">
+                                Home
+                            </a>
+                        </li>
+                        <li>/</li>
+                        <li>
+                            <a href="{% url 'engagement:home' %}" class="transition-colors hover:text-[#113537]">
+                                Get Involved
+                            </a>
+                        </li>
+                        <li>/</li>
+                        <li class="text-[#113537]">
+                            <a href="{% url 'engagement:job_vacancies' %}" class="text-[#113537] hover:text-[#BC4B2A]">
+                                Career opportunities
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
 
-                    <!-- Main Image Box -->
-                    <div class="relative overflow-hidden rounded-2xl shadow-2xl border border-white/20 bg-[#084843]/60 aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full">
-                        <img 
-                            src="{% static 'images/about/who-we-are.jpeg' %}" 
-                            alt="MMC Feature Image" 
-                            class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                        />
-                        
-                        <!-- Floating Top Badge (matches the clean white card in reference) -->
-                        <div class="absolute top-4 right-4 z-20 flex items-center gap-2 rounded-xl bg-white/95 backdrop-blur-md px-3.5 py-2 text-xs font-bold text-[#084843] shadow-lg">
-                            <svg class="h-4 w-4 text-[#e97c61]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                            </svg>
-                            <span>Built for progress</span>
-                        </div>
-                    </div>
+                <!-- Headline -->
+                <h1 class="mt-2 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+                    <span class="text-[#113537]">Join MMC.</span>
+                    <span class="text-[#BC4B2A]">Make an impact.</span>
+                </h1>
 
-                    <!-- Floating Bottom Accent Pill (as in reference image) -->
-                    <div class="mt-4 sm:absolute sm:-bottom-4 sm:left-4 sm:mt-0 z-20 inline-flex items-center gap-2 rounded-xl bg-white/95 backdrop-blur-md px-4 py-2 text-xs sm:text-sm font-semibold text-[#0f172a] shadow-lg border border-slate-100">
-                        <span class="h-1.5 w-6 rounded-full bg-[#e97c61]"></span>
-                        <span>Built on expertise. Focused on lasting value.</span>
-                    </div>
+                <!-- Description -->
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-[#2C3E3D] sm:text-lg">
+                    Volunteer, intern, build a career or consult with MMC. Browse every current vacancy on one job board.
+                </p>
 
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="{% url 'engagement:job_vacancies' %}"
+                       class="inline-flex items-center justify-center rounded-full bg-[#BC4B2A] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[#A84A5C] focus:outline-none focus:ring-2 focus:ring-[#BC4B2A] focus:ring-offset-2 focus:ring-offset-[#F7F1E5]">
+                        Explore opportunities
+                    </a>
+                    <a href="{% url 'engagement:volunteer_opportunities' %}?type=volunteer"
+                       class="inline-flex items-center justify-center rounded-full border border-[#113537] bg-transparent px-6 py-3 text-sm font-bold text-[#113537] transition-all hover:bg-[#113537]/10 focus:outline-none focus:ring-2 focus:ring-[#113537] focus:ring-offset-2 focus:ring-offset-[#F7F1E5]">
+                        Join our pool
+                    </a>
                 </div>
             </div>
 
-            <!-- ==========================================
-                 CONTENT SECTION (Mobile-এ Order 2, Desktop-এ Order 1)
-                 ========================================== -->
-            <div class="order-2 w-full lg:order-1 lg:col-span-7 xl:col-span-6 flex flex-col justify-center text-left">
-                
-                <!-- Breadcrumb / Section Label Tag with accent line -->
-                <div class="flex items-center gap-3">
-                    <span class="h-[2px] w-8 bg-[#e97c61]"></span>
-                    <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-emerald-200/90">
-                        GET INVOLVED &middot; WORK FOR US
-                    </p>
-                </div>
-
-                <!-- Main Headline -->
-                <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-white leading-[1.12]">
-                    Join MMC.<br>
-                    <span class="text-[#e97c61]">Make an impact.</span>
-                </h1>
-
-                <!-- Subtitle Description -->
-                <p class="mt-5 text-sm leading-relaxed text-emerald-100/90 sm:text-base md:text-lg">
-                    Explore jobs, internships, consulting, and volunteer opportunities with Mission for Meaningful Change (MMC).
-                </p>
-
-                <!-- Call-to-Action Buttons -->
-                <div class="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <!-- RIGHT IMAGE COLUMN (Order 1 on Mobile, Order 2 on Desktop) -->
+            <div class="order-1 w-full lg:order-2 lg:col-span-6">
+                <!-- Image Container with soft shadow and rounded corners -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#1C4E4F] to-[#C69C4E] shadow-lg">
                     
-                    <!-- Primary Solid Button -->
-                  <!-- Primary Button (MMC Primary -> Hover: MMC Secondary) -->
-<!-- Primary Button (With border & MMC Primary -> Hover: MMC Secondary) -->
-<a href="#open-vacancies"
-   style="background-color: #084843; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.35); text-decoration: none; transition: all 0.3s ease;"
-   onmouseover="this.style.backgroundColor='#e97c61'; this.style.borderColor='#e97c61'; this.style.transform='translateY(-2px)';"
-   onmouseout="this.style.backgroundColor='#084843'; this.style.borderColor='rgba(255, 255, 255, 0.35)'; this.style.transform='translateY(0)';"
-   class="group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-xs sm:text-sm font-bold shadow-md">
-    <span>View Open Career Opportunities</span>
-    <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1 font-bold">→</span>
-</a>
+                    <img 
+                        src="{% static 'images/career.jpeg' %}" 
+                        alt="MMC team photo" 
+                        class="h-full w-full object-cover"
+                    />
 
-<!-- Secondary Outline Button (Fixed Hover) -->
-<a href="#explore-path"
-   style="background-color: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.4); text-decoration: none; transition: all 0.3s ease;"
-   onmouseover="this.style.backgroundColor='rgba(255, 255, 255, 0.15)'; this.style.borderColor='#ffffff'; this.style.transform='translateY(-2px)';"
-   onmouseout="this.style.backgroundColor='transparent'; this.style.borderColor='rgba(255, 255, 255, 0.4)'; this.style.transform='translateY(0)';"
-   class="inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-xs sm:text-sm font-bold shadow-sm">
-    Explore your path
-</a>
+                    <!-- Bottom-Left Caption Badge -->
+                    <div class="absolute bottom-3 left-3 rounded bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:bottom-4 sm:left-4 sm:text-xs">
+                        Hero photo: MMC Team photo
+                    </div>
+
                 </div>
-
-                <!-- Bottom Tagline / Micro-copy -->
-                <p class="mt-8 sm:mt-10 text-xs sm:text-sm font-medium text-emerald-100/75">
-                    Bring your skills. Grow your experience. Contribute to meaningful change.
-                </p>
-
             </div>
 
         </div>
     </div>
 </section>
-
-<div class="job-board-container">
-  
-  <div class="alert-notice">
-    Design sample: vacancies, tenders, volunteer roles, dates and payment options are placeholders for layout review. Forms send nothing.
-  </div>
-
-  <p class="intro-text">
-    Join us in saving lives and transforming lives. Whether you want to volunteer, build experience as an intern, start or grow a career, or offer your expertise as a consultant, there is a place for you. Browse every opportunity in one job board and filter to find the right fit.
-  </p>
-
   
 <!-- ==========================================
      MMC OPPORTUNITY CATEGORY CARDS
@@ -1063,261 +1026,148 @@
 =========================================== -->
 
 {% if testimonials %}
+<section class="w-full bg-white py-14 sm:py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-<section class="relative overflow-hidden bg-[#f5f8f7] py-16 sm:py-20 lg:py-24">
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ">
-
-        <!-- Two-Column Grid: Left Slider + Right Content -->
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14 ">
-
+        <!-- =========================================================
+             TOP: Header & Description
+        ========================================================== -->
+        <div class="max-w-3xl">
+            <h2 class="text-3xl font-bold tracking-tight text-[#113537] sm:text-4xl">
+                Voices of MMC Employees
+            </h2>
             
-<!-- =========================================================
-     LEFT SECTION: REDESIGNED TESTIMONIAL CAROUSEL
-========================================================== -->
-
-<div class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#084843] bg-[#084843] p-5 shadow-xl sm:p-7 lg:col-span-7 lg:p-8">
-
-    <!-- Decorative Background -->
-    <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.04] blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#e97c61]/10 blur-3xl"></div>
-
-    <!-- Top Heading -->
-    <div class="relative z-10 mb-8 flex items-center justify-between gap-4">
-
-        <div>
-            <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#f3b09d]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#e97c61]"></span>
-                Voices of MMC
-            </span>
-
-            <h3 class="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                Community Stories
+            <h3 class="mt-4 text-base font-semibold text-[#2C3E3D]">
+                People make the mission.
             </h3>
-        </div>
 
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06]">
-            <i class="fas fa-quote-right text-lg text-[#e97c61]"></i>
-        </div>
-
-    </div>
-
-
-    <!-- Main Carousel -->
-    <div id="mmc-testimonial-carousel"
-         class="relative z-10 w-full overflow-hidden">
-
-        <div id="mmc-testimonial-track"
-             class="flex items-stretch transition-transform duration-500 ease-in-out">
-
-            {% for testimonial in testimonials %}
-
-            <div class="flex w-full min-w-0 shrink-0 flex-col px-1">
-
-                <!-- Quote Content -->
-                <div class="flex-1">
-
-                    <!-- Large Quote Icon -->
-                    <div class="mb-5">
-                        <i class="fas fa-quote-left text-3xl text-[#e97c61] sm:text-4xl"></i>
-                    </div>
-
-                    <!-- Testimonial Text -->
-                    <blockquote class="max-w-[560px] text-left text-base font-medium leading-8 text-white sm:text-lg sm:leading-9 lg:text-xl lg:leading-10">
-                        “{{ testimonial.quote }}”
-                    </blockquote>
-
-                </div>
-
-
-                <!-- Divider -->
-                <div class="my-7 h-px w-full bg-gradient-to-r from-white/25 via-white/10 to-transparent"></div>
-
-
-                <!-- Author Information -->
-                <div class="flex min-w-0 items-center gap-4">
-
-                    <!-- Profile Image -->
-                    <div class="shrink-0">
-
-                        {% if testimonial.photo %}
-
-                        <img
-                            src="{{ testimonial.photo.url }}"
-                            alt="{{ testimonial.name }}"
-                            class="h-14 w-14 rounded-full border-2 border-[#e97c61] object-cover shadow-lg sm:h-16 sm:w-16"
-                        >
-
-                        {% else %}
-
-                        <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#e97c61] bg-white/10 text-xl font-extrabold text-white sm:h-16 sm:w-16">
-                            {{ testimonial.name|first|upper }}
-                        </div>
-
-                        {% endif %}
-
-                    </div>
-
-
-                    <!-- Name & Designation -->
-                    <div class="min-w-0 flex-1">
-
-                        <h4 class="break-words text-sm font-extrabold text-white sm:text-base">
-                            {{ testimonial.name }}
-                        </h4>
-
-                        <p class="mt-1 break-words text-xs font-semibold text-[#f3a18b] sm:text-sm">
-                            {{ testimonial.role }}
-                        </p>
-
-                        {% if testimonial.location %}
-                        <p class="mt-1 text-[11px] text-teal-100/60 sm:text-xs">
-                            <i class="fas fa-map-marker-alt mr-1 text-[#e97c61]"></i>
-                            {{ testimonial.location }}
-                        </p>
-                        {% endif %}
-
-                    </div>
-
-
-                    <!-- Small Decorative Quote -->
-                    <div class="hidden shrink-0 sm:block">
-                        <i class="fas fa-quote-right text-3xl text-white/10"></i>
-                    </div>
-
-                </div>
-
-            </div>
-
-            {% empty %}
-
-            <div class="w-full shrink-0 py-10 text-center text-sm text-teal-100/70">
-                Testimonials will be available soon.
-            </div>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-
-    <!-- Bottom Navigation -->
-    <div class="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-
-        <!-- Left Label -->
-        <div class="flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#e97c61]"></span>
-
-            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-teal-100/60 sm:text-[10px]">
-                Community Voices
-            </span>
-        </div>
-
-
-        <!-- Navigation -->
-        <div class="flex items-center gap-4">
-
-            <!-- Dots -->
-            <div id="mmc-testimonial-dots"
-                 class="flex items-center gap-2">
-            </div>
-
-
-            <!-- Previous / Next -->
-            <div class="flex items-center gap-2">
-
-                <button
-                    id="mmc-testimonial-prev"
-                    type="button"
-                    aria-label="Previous testimonial"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-white transition duration-300 hover:border-[#e97c61] hover:bg-[#e97c61] hover:text-white"
-                >
-                    <i class="fas fa-arrow-left text-xs"></i>
-                </button>
-
-                <button
-                    id="mmc-testimonial-next"
-                    type="button"
-                    aria-label="Next testimonial"
-                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-white transition duration-300 hover:border-[#e97c61] hover:bg-[#e97c61] hover:text-white"
-                >
-                    <i class="fas fa-arrow-right text-xs"></i>
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-            <!-- =========================================================
-                 RIGHT SECTION (Matching Reference Design Image)
-                 Desktop: lg:col-span-5
-            ========================================================== -->
-            <div class="flex flex-col justify-center lg:col-span-5">
-
-                <!-- Eyebrow -->
-                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#084843]">
-                    VOICES OF MMC
-                </span>
-
-                <!-- Heading -->
-                <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#084843] sm:text-4xl lg:text-5xl">
-                    People make the mission.
-                </h2>
-
-                <!-- Description -->
-                <p class="mt-5 text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-                    Hear from people who have contributed to MMC through employment, internships, consulting, and volunteering. Their experiences reflect the value of shared purpose, learning, and teamwork.
-                </p>
-
-                <!-- Disclaimer Subtext -->
-                <p class="mt-6 text-xs leading-relaxed text-slate-400 sm:text-xs">
-                    Names and testimonials shown are illustrative samples. Obtain confirmation and consent before public use; add approved staff or contributor photographs.
-                </p>
-
-            </div>
-
+            <p class="mt-2 text-sm leading-relaxed text-[#5C6B68] sm:text-base">
+                Hear from people who have contributed to MMC through employment, internships, consulting, and volunteering. Their experiences reflect the value of shared purpose, learning, and teamwork.
+            </p>
         </div>
 
         <!-- =========================================================
-             BOTTOM CALL TO ACTION BANNER (Matching Reference Design)
+             MIDDLE: 3-Column Testimonial Slider Grid
         ========================================================== -->
-        <div class="mt-14 rounded-2xl border border-emerald-900/10 bg-emerald-50/70 p-6 sm:p-8 lg:p-10 shadow-xs">
-            <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h3 class="text-xl font-bold text-slate-900 sm:text-2xl">
-                        Have you worked with MMC?
-                    </h3>
-                    <p class="mt-1.5 text-xs text-slate-600 sm:text-sm">
-                        Share your experience and help others discover what it is like to be part of our team.
-                    </p>
-                </div>
+        <div class="relative mt-12 overflow-hidden">
+            <!-- Slider Track -->
+            <div id="employee-testimonial-track" class="flex transition-transform duration-500 ease-in-out">
+                
+                {% for testimonial in testimonials %}
+                <!-- Individual Card (Takes up 1/3 width on desktop, 1/2 on tablet, full on mobile) -->
+                <div class="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3">
+                    <div class="flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
+                        
+                        <blockquote class="text-sm font-medium leading-relaxed text-[#113537] sm:text-base">
+                            "{{ testimonial.quote|linebreaksbr }}"
+                        </blockquote>
 
-                <div class="shrink-0">
-                    <a
-                        href="{% url 'engagement:page' slug='partnerships' %}"
-                        style="background-color: #084843; color: #ffffff; border: 1.5px solid #084843; transition: all 0.3s ease;"
-                        onmouseenter="this.style.setProperty('background-color', '#e97c61', 'important'); this.style.setProperty('border-color', '#e97c61', 'important'); this.style.transform='translateY(-2px)';"
-                        onmouseleave="this.style.setProperty('background-color', '#084843', 'important'); this.style.setProperty('border-color', '#084843', 'important'); this.style.transform='translateY(0)';"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-xs sm:text-sm font-bold shadow-sm"
-                    >
-                        <span>Share Your Story</span>
-                        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                    </a>
+                        <div class="mt-8">
+                            <h4 class="text-sm font-bold text-[#113537]">
+                                {{ testimonial.name }}
+                            </h4>
+                            <p class="mt-1 text-xs text-[#5C6B68]">
+                                {{ testimonial.role }}{% if testimonial.location %} | {{ testimonial.location }}{% endif %}
+                            </p>
+                        </div>
+
+                    </div>
                 </div>
+                {% endfor %}
+
             </div>
         </div>
 
-    </div>
+        <!-- =========================================================
+             BOTTOM: Action Button & Disclaimer
+        ========================================================== -->
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a 
+                href="{% url 'engagement:page' slug='partnerships' %}" 
+                class="inline-flex items-center justify-center rounded-full bg-[#113537] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#0B2426]"
+            >
+                Share your experience
+            </a>
+            <p class="text-xs text-[#5C6B68]">
+                Have you worked with MMC? Share your experience and help others discover what it is like to be part of our team.
+            </p>
+        </div>
 
+    </div>
 </section>
 
+<!-- Auto-Scrolling Slider Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const track = document.getElementById("employee-testimonial-track");
+    if (!track) return;
+
+    // Convert children to an array to count actual slides
+    const slides = Array.from(track.children);
+    const totalSlides = slides.length;
+
+    // If there are 3 or fewer slides, it handles it gracefully.
+    // Clone slides and append them to the track for seamless looping.
+    slides.forEach(slide => {
+        const clone = slide.cloneNode(true);
+        track.appendChild(clone);
+    });
+
+    let currentIndex = 0;
+    let autoSlideInterval = null;
+
+    function updateSliderPosition() {
+        // Calculate the width of a single slide (including padding/margin)
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        
+        // Move the track to the left
+        track.style.transition = "transform 0.5s ease-in-out";
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    }
+
+    function slideNext() {
+        currentIndex++;
+        updateSliderPosition();
+
+        // If we have reached the start of the cloned set, jump back to the beginning seamlessly
+        if (currentIndex === totalSlides) {
+            setTimeout(() => {
+                // Disable transition temporarily to snap back
+                track.style.transition = "none";
+                currentIndex = 0;
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                track.style.transform = `translateX(0px)`;
+            }, 500); // Wait for the transition to finish (0.5s)
+        }
+    }
+
+    function startAutoSlide() {
+        if (autoSlideInterval) clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(slideNext, 4000); // Change slide every 4 seconds
+    }
+
+    function stopAutoSlide() {
+        if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+        }
+    }
+
+    // Pause on hover
+    track.addEventListener("mouseenter", stopAutoSlide);
+    track.addEventListener("mouseleave", startAutoSlide);
+
+    // Handle window resize (recalculate widths)
+    window.addEventListener("resize", () => {
+        track.style.transition = "none";
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    });
+
+    // Start the slider
+    startAutoSlide();
+});
+</script>
 {% endif %}
 
 
@@ -1530,209 +1380,6 @@
 
     </div>
 </section>
-
-
-
-
-
-<!-- Testimonial Carousel Script -->
-
-<script>
-
-/* ==========================================
-   MMC TESTIMONIAL CAROUSEL
-   Auto Slide + Navigation + Dots
-========================================== */
-
-(function () {
-    function initMMCTestimonialCarousel() {
-        const carousel = document.getElementById(
-            "mmc-testimonial-carousel"
-        );
-
-        const track = document.getElementById(
-            "mmc-testimonial-track"
-        );
-
-        const prevButton = document.getElementById(
-            "mmc-testimonial-prev"
-        );
-
-        const nextButton = document.getElementById(
-            "mmc-testimonial-next"
-        );
-
-        const dotsContainer = document.getElementById(
-            "mmc-testimonial-dots"
-        );
-
-        if (
-            !carousel ||
-            !track ||
-            !prevButton ||
-            !nextButton ||
-            !dotsContainer
-        ) {
-            return;
-        }
-
-        const slides = Array.from(track.children);
-        const totalSlides = slides.length;
-
-        if (totalSlides <= 1) {
-            return;
-        }
-
-        let currentIndex = 0;
-        let autoSlideTimer = null;
-
-        const AUTO_SLIDE_DELAY = 5000;
-
-        // Create navigation dots
-        dotsContainer.innerHTML = "";
-
-        const dots = slides.map((slide, index) => {
-            const dot = document.createElement("button");
-
-            dot.type = "button";
-            dot.setAttribute(
-                "aria-label",
-                `Go to testimonial ${index + 1}`
-            );
-
-            dot.className =
-                "h-2 rounded-full transition-all duration-300";
-
-            dot.addEventListener("click", function () {
-                goToSlide(index);
-                restartAutoSlide();
-            });
-
-            dotsContainer.appendChild(dot);
-
-            return dot;
-        });
-
-        // Update carousel position
-        function updateCarousel() {
-            track.style.transform =
-                `translateX(-${currentIndex * 100}%)`;
-
-            dots.forEach((dot, index) => {
-                const isActive = index === currentIndex;
-
-                dot.style.width = isActive ? "22px" : "8px";
-
-                dot.style.backgroundColor = isActive
-                    ? "#e97c61"
-                    : "rgba(255,255,255,0.4)";
-
-                dot.setAttribute(
-                    "aria-current",
-                    isActive ? "true" : "false"
-                );
-            });
-        }
-
-        // Go to a specific slide
-        function goToSlide(index) {
-            currentIndex =
-                (index + totalSlides) % totalSlides;
-
-            updateCarousel();
-        }
-
-        // Next slide
-        function nextSlide() {
-            goToSlide(currentIndex + 1);
-        }
-
-        // Previous slide
-        function prevSlide() {
-            goToSlide(currentIndex - 1);
-        }
-
-        // Stop automatic sliding
-        function stopAutoSlide() {
-            if (autoSlideTimer !== null) {
-                clearInterval(autoSlideTimer);
-                autoSlideTimer = null;
-            }
-        }
-
-        // Start automatic sliding
-        function startAutoSlide() {
-            stopAutoSlide();
-
-            autoSlideTimer = setInterval(function () {
-                if (!document.hidden) {
-                    nextSlide();
-                }
-            }, AUTO_SLIDE_DELAY);
-        }
-
-        // Restart timer after manual navigation
-        function restartAutoSlide() {
-            startAutoSlide();
-        }
-
-        // Button events
-        nextButton.addEventListener("click", function () {
-            nextSlide();
-            restartAutoSlide();
-        });
-
-        prevButton.addEventListener("click", function () {
-            prevSlide();
-            restartAutoSlide();
-        });
-
-        // Pause when mouse enters carousel
-        carousel.addEventListener("mouseenter", stopAutoSlide);
-
-        carousel.addEventListener("mouseleave", startAutoSlide);
-
-        // Pause when browser tab is inactive
-        document.addEventListener("visibilitychange", function () {
-            if (document.hidden) {
-                stopAutoSlide();
-            } else {
-                startAutoSlide();
-            }
-        });
-
-        // Initial setup
-        updateCarousel();
-        startAutoSlide();
-
-        console.log(
-            "MMC Testimonial Carousel initialized:",
-            totalSlides,
-            "slides"
-        );
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initMMCTestimonialCarousel
-        );
-    } else {
-        initMMCTestimonialCarousel();
-    }
-})();
-
-</script>
-
-
-
-
-
-
-
-
-<!-- END VOICES OF MMC -->
-
 
 
 {% endblock %}

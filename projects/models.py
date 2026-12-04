@@ -1007,6 +1007,15 @@ class ImpactMetric(models.Model):
         help_text="Example: 2025 or January–December 2025",
     )
 
+    priority = models.ForeignKey(
+    "pages.StrategicPriority",
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="impact_metrics",
+    verbose_name="Strategic Priority",
+    )
+
     ordering = models.PositiveIntegerField(default=0)
 
     is_published = models.BooleanField(
