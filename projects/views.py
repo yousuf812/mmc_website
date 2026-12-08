@@ -18,7 +18,7 @@ from sectors.models import SectorPage
 from resources.models import Publication
 from news.models import NewsArticle
 from django.db.models import Prefetch
-from resources.models import Publication
+from projects.models import ProjectTestimonial
 
 # ============================================================
 # SHARED PROJECT QUERYSET
@@ -919,6 +919,77 @@ def our_impact(request):
         )
     )
 
+    # Total published project count
+    total_projects_count = published_projects_queryset().count()
+
+    # Latest published field story
+    latest_field_story = (
+            NewsArticle.objects
+            .filter(
+                is_published=True,
+                category="field_story",
+            )
+            .order_by("-published_at", "ordering")
+            .first()
+    )
+
+    # Latest completed project with a success story
+    latest_success_story = (
+            published_projects_queryset()
+            .filter(project_status="completed")
+            .exclude(success_story="")
+            .order_by("-is_featured", "ordering", "-start_date", "title")
+            .first()
+    
+     )
+
+        # Section 6: In Their Own Words
+
+    # 1. Latest Field Stories
+    field_stories = (
+        NewsArticle.objects
+        .filter(
+            is_published=True,
+            category="field_story",
+        )
+        .order_by("-published_at", "ordering")[:3]
+    )
+
+    # 2. Consent-confirmed Community Testimonials
+    community_testimonials = (
+        ProjectTestimonial.objects
+        .filter(
+            consent_confirmed=True,
+            project__in=published_projects_queryset(),
+        )
+        .select_related("project")
+        .order_by("ordering", "id")[:3]
+    )
+
+    # 3. Project Video Stories
+    video_stories = (
+        published_projects_queryset()
+        .exclude(video_url__isnull=True)
+        .exclude(video_url="")
+        .order_by("-is_featured", "ordering", "-id")[:3]
+    )
+
+    # Section 7: Reports that document our results
+
+    reports = (
+        Publication.objects
+        .filter(is_published=True)
+        .order_by("-is_featured", "-published_at", "ordering", "title")
+    )
+
+    featured_report = reports.first()
+
+    other_reports = (
+        reports.exclude(pk=featured_report.pk)[:4]
+        if featured_report
+        else Publication.objects.none()
+    )
+
     context = {
         "active_work_section": "impact",
          "priorities": priorities,
@@ -939,7 +1010,15 @@ def our_impact(request):
         "other_publications": other_publications,
         "publications_count": len(publications),
         "active_work_section": "impact",
-    }
+        "total_projects_count": total_projects_count,
+        "latest_field_story": latest_field_story,
+        "latest_success_story": latest_success_story,
+        "field_stories": field_stories,
+        "community_testimonials": community_testimonials,
+        "video_stories": video_stories,
+        "featured_report": featured_report,
+        "other_reports": other_reports,
+        }
 
     return render(
         request,
