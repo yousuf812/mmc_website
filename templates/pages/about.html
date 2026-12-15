@@ -1,596 +1,1203 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}
-    {% if about_page %}
-        {{ about_page.title }} | MMC
-    {% else %}
-        Who We Are | MMC
-    {% endif %}
-{% endblock %}
+
+{% block title %}Who We Are | MMC{% endblock %}
 
 {% block content %}
 
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+
 <!-- =========================================================
-     PAGE HERO
+     HERO | PAGE BANNER
 ========================================================= -->
-<section class="relative overflow-hidden text-white py-12 sm:py-16 md:py-20 lg:py-24"
-         style="background: linear-gradient(135deg, #084843 0%, #052d2a 55%, #e97c61 100%);">
-    
-    <!-- Subtle Radial Glow Overlay (Primary & Secondary Balance) -->
-    <div class="absolute inset-0 bg-gradient-to-tr from-[#084843]/80 via-transparent to-[#e97c61]/25 pointer-events-none"></div>
+<section class="relative overflow-hidden bg-[#052d2a] text-white">
+    <!-- Full-Width Background Photo (1920 x 800 px landscape) -->
+    <div class="absolute inset-0">
+        <img
+            src="{% static 'images/about/who-we-are.jpeg' %}"
+            alt="MMC work with communities in Somalia"
+            class="h-full w-full object-cover object-center opacity-35"
+        />
+        <!-- Dark Green Overlay Behind Text + Subtle Coral Glow -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#052d2a]/95 via-[#084843]/90 to-[#084843]/75"></div>
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#052d2a]/70 via-transparent to-[#e97c61]/20"></div>
+    </div>
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <!-- 2-Column Responsive Grid Layout -->
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-16">
-            
-            <!-- ==========================================
-                 RIGHT SIDE IMAGE (Mobile: Order 1, Desktop: Order 2)
-                 ========================================== -->
-            <div class="order-1 w-full lg:order-2 lg:col-span-5 xl:col-span-6 flex justify-center lg:justify-end">
-                <div class="relative w-full max-w-md lg:max-w-none">
-                    
-                    <!-- Decorative Offset Frame (MMC Secondary #e97c61 Accent) -->
-                    <div class="absolute -inset-3 sm:-inset-4 rounded-3xl border-2 border-[#e97c61]/40 -translate-x-2 translate-y-2 sm:-translate-x-3 sm:translate-y-3 -z-10"></div>
-                    
-                    <!-- Warm Secondary Glow Behind Image -->
-                    <div class="absolute -inset-4 rounded-3xl bg-[#e97c61]/20 blur-xl -z-20"></div>
+    <!-- Decorative Ambient Accents -->
+    <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#e97c61]/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl"></div>
 
-                    <!-- Main Image Frame Container -->
-                    <div class="relative overflow-hidden rounded-2xl shadow-2xl border border-white/20 bg-[#084843]/60 aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full">
-                        <img 
-                            src="{% static 'images/about/who-we-are.jpeg' %}" 
-                            alt="Who We Are - MMC" 
-                            class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                        />
-                        
-                        <!-- Top Floating Badge -->
-                        <div class="absolute top-4 right-4 z-20 flex items-center gap-2 rounded-xl bg-[#084843]/90 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg">
-                            <span class="h-2 w-2 rounded-full bg-[#e97c61]"></span>
-                            <span>Dedicated to Purpose</span>
-                        </div>
-                    </div>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 md:py-24 lg:px-8 lg:py-28">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
 
-                    <!-- Bottom Floating Accent Card -->
-                    <div class="mt-4 sm:absolute sm:-bottom-4 sm:left-4 sm:mt-0 z-20 inline-flex items-center gap-2.5 rounded-xl bg-[#084843]/90 backdrop-blur-md px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-100 shadow-xl border border-white/20">
-                        <span class="h-1.5 w-6 rounded-full bg-[#e97c61]"></span>
-                        <span>One institution. A lasting mission.</span>
-                    </div>
+            <!-- Left Column: Headline, Copy & CTAs -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#e97c61]/50 bg-[#e97c61]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#fbd5cb] backdrop-blur-sm sm:text-sm">
+                    <span class="h-2 w-2 rounded-full bg-[#e97c61]"></span>
+                    Who We Are
+                </div>
 
+                <h1 class="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+                    Rooted in Somalia. Driven by Communities. Focused on Lasting Self-Reliance.
+                </h1>
+
+                <p class="mt-6 max-w-3xl text-base leading-relaxed text-emerald-50/90 sm:text-lg lg:text-xl">
+                    Mission for Meaningful Change (MMC) is a Somali humanitarian and development organisation built on 17 years of institutional experience. We work alongside crisis-affected and disadvantaged communities to save lives, build resilience and advance inclusive development.
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <a
+                        href="/get-involved/partnerships/"
+                        class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#e97c61] px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-[#e97c61]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6684d] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#e97c61] focus:ring-offset-2 focus:ring-offset-[#084843]"
+                    >
+                        <span>Partner With Us</span>
+                        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+
+                    <a
+                        href="#journey"
+                        class="group inline-flex items-center justify-center gap-2.5 rounded-xl border-2 border-white/30 bg-[#084843]/80 px-7 py-3.5 text-base font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#084843] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#084843]"
+                    >
+                        <span>Explore Our Journey</span>
+                        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                        </svg>
+                    </a>
                 </div>
             </div>
 
-            <!-- ==========================================
-                 LEFT SIDE CONTENT (Mobile: Order 2, Desktop: Order 1)
-                 ========================================== -->
-            <div class="order-2 w-full lg:order-1 lg:col-span-7 xl:col-span-6 flex flex-col justify-center text-left">
-                
-                <!-- Tag / Badge -->
-                <div>
-                    <span class="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-[#e97c61]/50 bg-[#e97c61]/15 px-4 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-base font-semibold text-[#fbd5cb]">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#e97c61]"></span>
-                        Who We Are
-                    </span>
+            <!-- Right Column: Framed Visual Highlight -->
+            <div class="lg:col-span-5 xl:col-span-4">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <div class="absolute -inset-3 rounded-3xl border-2 border-[#e97c61]/40 -translate-x-2 translate-y-2"></div>
+                    <div class="relative overflow-hidden rounded-2xl border border-white/20 bg-[#084843]/60 shadow-2xl aspect-[16/10] sm:aspect-[4/3]">
+                        <img
+                            src="{% static 'images/about/who-we-are.jpeg' %}"
+                            alt="MMC community work in Somalia"
+                            class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#052d2a]/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/15 bg-[#052d2a]/85 px-4 py-2.5 backdrop-blur-md">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-[#e97c61]">Since 2009</p>
+                                <p class="text-sm font-semibold text-white">17 Years of Institutional Experience</p>
+                            </div>
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e97c61]/20 text-[#fbd5cb] font-extrabold text-xs">
+                                MMC
+                            </span>
+                        </div>
+                    </div>
                 </div>
-
-                <!-- Headline -->
-                <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.15]">
-                    {% if about_page %}
-                        {{ about_page.title }}
-                    {% else %}
-                        Who We Are
-                    {% endif %}
-                </h1>
-
-                <!-- Subtitle Description -->
-                <p class="mt-5 sm:mt-6 text-base leading-relaxed text-emerald-100/90 sm:text-lg lg:text-xl">
-                    {% if about_page %}
-                        {{ about_page.subtitle }}
-                    {% else %}
-                        One institution. A new legal form. A lasting mission.
-                    {% endif %}
-                </p>
-                
             </div>
 
         </div>
     </div>
 </section>
 
+
 <!-- =========================================================
-     ABOUT MMC
+     1 | ABOUT MMC (About Us, Vision & Mission, Core Values)
 ========================================================= -->
-{% if about_page %}
-<section class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/70 py-16 sm:py-20 lg:py-28">
-    <!-- Subtle Ambient Background Glows -->
-    <div class="pointer-events-none absolute -left-20 top-1/4 h-80 w-80 rounded-full bg-[#084843]/5 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-20 bottom-10 h-96 w-96 rounded-full bg-[#e97c61]/10 blur-3xl"></div>
+<section id="about" class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/70 py-16 sm:py-20 lg:py-28">
+    <div class="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-[#084843]/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-20 h-96 w-96 rounded-full bg-[#e97c61]/10 blur-3xl"></div>
 
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20">
-            
-            <!-- LEFT CONTENT COLUMN -->
-            <div class="lg:col-span-7 flex flex-col justify-center">
-                <!-- Eyebrow Badge -->
-                <div class="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#e97c61]/30 bg-[#e97c61]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#e97c61] shadow-xs">
-                    <span class="h-2 w-2 rounded-full bg-[#e97c61] animate-pulse"></span>
-                    About MMC
+
+        <!-- About Us Grid -->
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <!-- Left Text -->
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 rounded-full border border-[#084843]/20 bg-[#084843]/5 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#084843]">
+                    <span class="h-2 w-2 rounded-full bg-[#e97c61]"></span>
+                    1 · About MMC
                 </div>
 
-                <!-- Section Headline with Decorative Line -->
-                <h2 class="mt-4 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl leading-[1.2]">
-                    {{ about_page.about_title }}
+                <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                    About Us
                 </h2>
-                <div class="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-[#084843] to-[#e97c61]"></div>
+                <div class="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#084843] to-[#e97c61]"></div>
 
-                <!-- Justified Content Text Area -->
-                <div class="mt-6 space-y-4 text-justify text-sm sm:text-base leading-relaxed sm:leading-loose text-slate-700 [text-justify:inter-word]">
-                    {{ about_page.about_content|linebreaks }}
+                <div class="mt-6 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+                    <p>
+                        Mission for Meaningful Change (MMC) is a national humanitarian and development organisation working alongside crisis-affected and disadvantaged communities across Somalia. We deliver life-saving assistance and invest in longer-term solutions that strengthen livelihoods, resilience and inclusive development.
+                    </p>
+                    <p>
+                        Established in 2009 as Modern Management Company International (MMCI), the organisation transitioned into MMC in September 2026, building on 17 years of institutional experience in development consulting, technical services and programme support.
+                    </p>
                 </div>
             </div>
 
-            <!-- RIGHT MEDIA / CARD COLUMN -->
-            <div class="lg:col-span-5 w-full flex justify-center">
-                {% if about_page.featured_image %}
-                    <!-- Image Showcase with Frame & Floating Accent -->
-                    <div class="relative w-full max-w-md lg:max-w-none">
-                        
-                        <!-- Offset Accent Frame -->
-                        <div class="absolute -inset-3 sm:-inset-4 rounded-3xl border-2 border-[#e97c61]/30 -translate-x-2 translate-y-2 sm:-translate-x-3 sm:translate-y-3 -z-10"></div>
-                        
-                        <!-- Soft Ambient Glow Behind Frame -->
-                        <div class="absolute -inset-4 rounded-3xl bg-[#084843]/10 blur-xl -z-20"></div>
-
-                        <!-- Main Image Box -->
-                        <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200/80 aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full group">
+            <!-- Right 4:3 Image Placeholder / Media Card (1000 x 750 px) -->
+            <div class="lg:col-span-5">
+                <div class="relative mx-auto max-w-lg lg:max-w-none">
+                    <div class="absolute -inset-3 rounded-3xl border-2 border-[#084843]/15 translate-x-2 translate-y-2"></div>
+                    <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl aspect-[4/3]">
+                        {% if about_page and about_page.featured_image %}
                             <img
                                 src="{{ about_page.featured_image.url }}"
-                                alt="{{ about_page.image_alt_text|default:'About MMC' }}"
-                                class="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                                alt="{{ about_page.image_alt_text|default:'MMC community and team in Somalia' }}"
+                                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                 loading="lazy"
-                            >
-                            <!-- Gentle Gradient Overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+                            />
+                        {% else %}
+                            <img
+                                src="{% static 'images/about/about-mmc.jpeg' %}"
+                                alt="MMC community and team in Somalia"
+                                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                loading="lazy"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            />
+                            <!-- Fallback Placeholder if image file is not yet added -->
+                            <div class="hidden flex h-full w-full flex-col items-center justify-center border-2 border-dashed border-slate-300 bg-slate-100 p-6 text-center">
+                                <svg class="h-12 w-12 text-[#084843]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                                </svg>
+                                <p class="mt-3 text-sm font-bold text-slate-700">About MMC Image</p>
+                                <p class="mt-1 text-xs text-slate-500">4:3 Landscape · 1000 × 750 px · Community or team photo</p>
+                            </div>
+                        {% endif %}
 
-                            <!-- Floating Top Badge -->
-                            <div class="absolute top-4 right-4 z-10 flex items-center gap-2 rounded-xl bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-[#084843] shadow-md border border-slate-100">
-                                <span class="h-2 w-2 rounded-full bg-[#084843]"></span>
-                                <span>MMC Mission</span>
+                        <!-- Gradient & Caption on Image -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#052d2a]/95 via-[#052d2a]/60 to-transparent p-5 pt-12">
+                            <div class="flex items-center gap-3">
+                                <span class="h-2 w-7 shrink-0 rounded-full bg-[#e97c61]"></span>
+                                <p class="text-sm font-semibold text-white sm:text-base">
+                                    Dedicated to lasting impact and change.
+                                </p>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                        <!-- Floating Accent Card -->
-                        <div class="mt-4 sm:absolute sm:-bottom-5 sm:left-4 sm:mt-0 z-20 inline-flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md px-5 py-3 text-xs sm:text-sm font-semibold text-slate-800 shadow-xl border border-slate-100">
-                            <span class="h-2 w-6 rounded-full bg-[#e97c61]"></span>
-                            <span>Dedicated to lasting impact and change.</span>
+        <!-- Our Vision & Our Mission -->
+        <div class="mt-16 grid gap-8 md:grid-cols-2 lg:mt-20">
+            <!-- Vision Card -->
+            <article class="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:shadow-xl sm:p-10">
+                <div class="absolute right-0 top-0 h-28 w-28 translate-x-8 -translate-y-8 rounded-full bg-[#084843]/5 transition-transform duration-500 group-hover:scale-150"></div>
+                <div class="relative">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#084843]/10 text-[#084843] transition-colors duration-300 group-hover:bg-[#084843] group-hover:text-white">
+                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-6 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                        Our Vision
+                    </h3>
+                    <p class="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+                        A peaceful, resilient and prosperous Somalia where all people can thrive.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Mission Card -->
+            <article class="group relative overflow-hidden rounded-3xl border border-[#084843] bg-gradient-to-br from-[#084843] to-[#052d2a] p-8 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-10">
+                <div class="absolute right-0 top-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-[#e97c61]/15 transition-transform duration-500 group-hover:scale-150"></div>
+                <div class="relative">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e97c61] text-white shadow-md">
+                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
+                        </svg>
+                    </div>
+                    <h3 class="mt-6 text-2xl font-extrabold text-white sm:text-3xl">
+                        Our Mission
+                    </h3>
+                    <p class="mt-4 text-base leading-relaxed text-emerald-50/95 sm:text-lg">
+                        To work with crisis-affected people and partners to save lives, protect dignity, build resilience, strengthen local systems, create decent work, and advance self-reliance and inclusive prosperity.
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Our Core Values -->
+        <div class="mt-16 lg:mt-24">
+            <div class="mx-auto max-w-3xl text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#e97c61] sm:text-sm">
+                    What Guides Us
+                </span>
+                <h3 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl">
+                    Our Core Values
+                </h3>
+            </div>
+
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Value 1 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#084843]/10 text-[#084843] transition-colors duration-300 group-hover:bg-[#084843] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Integrity and Transparency
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Acting honestly, communicating openly and upholding high ethical standards.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e97c61]/50 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e97c61]/15 text-[#e97c61] transition-colors duration-300 group-hover:bg-[#e97c61] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Accountability
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Taking responsibility for our decisions, actions and results.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#084843]/10 text-[#084843] transition-colors duration-300 group-hover:bg-[#084843] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Human Dignity
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Respecting everyone's rights, dignity and potential.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e97c61]/50 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e97c61]/15 text-[#e97c61] transition-colors duration-300 group-hover:bg-[#e97c61] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Impartiality and Inclusion
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Responding to needs fairly and promoting meaningful participation.
+                    </p>
+                </div>
+
+                <!-- Value 5 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#084843]/10 text-[#084843] transition-colors duration-300 group-hover:bg-[#084843] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Commitment to Excellence
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Pursuing quality, professionalism and continuous improvement.
+                    </p>
+                </div>
+
+                <!-- Value 6 -->
+                <div class="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e97c61]/50 hover:shadow-lg sm:p-7">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e97c61]/15 text-[#e97c61] transition-colors duration-300 group-hover:bg-[#e97c61] group-hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg>
+                    </div>
+                    <h4 class="mt-5 text-lg font-bold text-slate-900 group-hover:text-[#084843]">
+                        Collaboration
+                    </h4>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Working together to achieve lasting change.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     2 | OUR JOURNEY
+========================================================= -->
+<section id="journey" class="scroll-mt-20 border-t border-slate-200/80 bg-white py-16 sm:py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="mx-auto max-w-3xl text-center">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#e97c61]/30 bg-[#e97c61]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#e97c61]">
+                2 · From MMCI to MMC
+            </div>
+
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Our Journey
+            </h2>
+
+            <p class="mt-3 text-lg font-bold text-[#084843] sm:text-xl">
+                From Technical Consultancy to a Locally Led Humanitarian and Development NGO
+            </p>
+
+            <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Our journey began with MMCI in 2009. Over 17 years, the organisation expanded its expertise, partnerships and reach, responding to Somalia's evolving humanitarian and development challenges. In September 2026, this institutional evolution led to MMC.
+            </p>
+        </div>
+
+        <!-- Our Journey at a Glance -->
+        <div class="mt-14">
+            <div class="mb-8 flex items-center justify-center gap-3">
+                <span class="h-px w-10 bg-slate-300"></span>
+                <h3 class="text-sm font-extrabold uppercase tracking-widest text-slate-500">
+                    Our Journey at a Glance
+                </h3>
+                <span class="h-px w-10 bg-slate-300"></span>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-3">
+                <!-- Milestone 1: 2009-2013 -->
+                <article class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/70 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#084843]/40 hover:bg-white hover:shadow-xl">
+                    <!-- 4:3 Image Placeholder (800 x 600 px) -->
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
+                        <img
+                            src="{% static 'images/about/who-we-are.jpeg' %}"
+                            alt="MMCI logo or early-years photo (2009–2013)"
+                            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        />
+                        <div class="hidden flex h-full w-full flex-col items-center justify-center border-b-2 border-dashed border-slate-300 bg-slate-100/90 p-5 text-center">
+                            <span class="rounded-lg bg-white px-3 py-1 text-xs font-bold text-[#084843] shadow-xs">4:3 · 800 × 600 px</span>
+                            <p class="mt-2 text-xs font-medium text-slate-500">MMCI logo or early-years photo</p>
+                        </div>
+
+                        <div class="absolute left-4 top-4 rounded-xl bg-[#084843] px-3.5 py-1.5 text-sm font-extrabold tracking-wide text-white shadow-md">
+                            2009–2013
                         </div>
                     </div>
-                {% else %}
-                    <!-- Modern Styled Fallback Quote Card -->
-                    <div class="relative w-full max-w-md lg:max-w-none rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-9 shadow-xl shadow-slate-200/50">
-                        <div class="absolute -top-3 left-8 inline-block rounded-full bg-gradient-to-r from-[#084843] to-[#e97c61] px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
-                            Core Philosophy
+
+                    <div class="flex flex-1 flex-col p-6 sm:p-7">
+                        <h4 class="text-xl font-extrabold text-slate-900 group-hover:text-[#084843]">
+                            Foundation
+                        </h4>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            MMCI began operating as a national technical consultancy, undertaking research, community development, institutional support and livelihoods assignments.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Milestone 2: 2014-2025 -->
+                <article class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/70 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#084843]/40 hover:bg-white hover:shadow-xl">
+                    <!-- 4:3 Image Placeholder (800 x 600 px) -->
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
+                        <img
+                            src="{% static 'images/teams/team-1.jpg' %}"
+                            alt="Programme photo from the growth years (2014–2025)"
+                            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        />
+                        <div class="hidden flex h-full w-full flex-col items-center justify-center border-b-2 border-dashed border-slate-300 bg-slate-100/90 p-5 text-center">
+                            <span class="rounded-lg bg-white px-3 py-1 text-xs font-bold text-[#084843] shadow-xs">4:3 · 800 × 600 px</span>
+                            <p class="mt-2 text-xs font-medium text-slate-500">Programme photo from the growth years</p>
                         </div>
 
-                        <div class="mt-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#084843]/10 text-[#084843]">
+                        <div class="absolute left-4 top-4 rounded-xl bg-[#084843] px-3.5 py-1.5 text-sm font-extrabold tracking-wide text-white shadow-md">
+                            2014–2025
+                        </div>
+                    </div>
+
+                    <div class="flex flex-1 flex-col p-6 sm:p-7">
+                        <h4 class="text-xl font-extrabold text-slate-900 group-hover:text-[#084843]">
+                            Growth and Expansion
+                        </h4>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            The organisation expanded its technical services, partnerships and programming across livelihoods, skills development, humanitarian response and resilience.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Milestone 3: 2026 -->
+                <article class="group flex flex-col overflow-hidden rounded-3xl border border-[#e97c61]/40 bg-gradient-to-b from-[#fdf2ef]/60 to-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e97c61] hover:shadow-xl">
+                    <!-- 4:3 Image Placeholder (800 x 600 px) -->
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
+                        <img
+                            src="{% static 'images/teams/team-4.jpg' %}"
+                            alt="MMC logo or rebrand photo (2026)"
+                            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        />
+                        <div class="hidden flex h-full w-full flex-col items-center justify-center border-b-2 border-dashed border-[#e97c61]/40 bg-[#fdf2ef]/70 p-5 text-center">
+                            <span class="rounded-lg bg-white px-3 py-1 text-xs font-bold text-[#e97c61] shadow-xs">4:3 · 800 × 600 px</span>
+                            <p class="mt-2 text-xs font-medium text-slate-600">MMC logo or rebrand photo</p>
+                        </div>
+
+                        <div class="absolute left-4 top-4 rounded-xl bg-[#e97c61] px-3.5 py-1.5 text-sm font-extrabold tracking-wide text-white shadow-md">
+                            2026
+                        </div>
+                    </div>
+
+                    <div class="flex flex-1 flex-col p-6 sm:p-7">
+                        <h4 class="text-xl font-extrabold text-slate-900 group-hover:text-[#e97c61]">
+                            Institutional Transformation
+                        </h4>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            MMCI transitioned into Mission for Meaningful Change (MMC), a registered not-for-profit humanitarian and development NGO, building on 17 years of institutional experience.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Journey Commitment & Links Banner -->
+        <div class="mt-12 rounded-3xl border border-[#084843]/15 bg-gradient-to-r from-[#084843] via-[#063632] to-[#084843] p-8 text-white shadow-lg sm:p-10">
+            <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#fbd5cb]">Continuing Forward</p>
+                    <p class="mt-2 text-xl font-extrabold sm:text-2xl">
+                        Our journey continues with one commitment: <span class="text-[#e97c61]">Saving Lives. Transforming Lives.</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                        href="https://test.mmcintnl.org/resources/news/"
+                        class="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#e97c61] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#d6684d] hover:shadow-md"
+                    >
+                        <span>View MMC Rebranding Announcement</span>
+                        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+
+                    <a
+                        href="https://test.mmcintnl.org/resources/news/"
+                        class="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-[#084843]"
+                    >
+                        <span>Discover Our Journey in Detail</span>
+                        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     3 | GOVERNANCE AND ACCOUNTABILITY
+========================================================= -->
+<section id="governance" class="relative overflow-hidden bg-[#052d2a] py-16 text-white sm:py-20 lg:py-28">
+    <div class="pointer-events-none absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-[#e97c61]/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-10 h-96 w-96 rounded-full bg-emerald-400/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Part A: Our Governance -->
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#e97c61]/40 bg-[#e97c61]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#fbd5cb]">
+                3 · Governance &amp; Accountability
+            </div>
+
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Our Governance
+            </h2>
+
+            <p class="mt-4 text-base leading-relaxed text-emerald-100/90 sm:text-lg">
+                MMC is governed by a framework that promotes responsible leadership, strategic oversight and effective organisational management.
+            </p>
+        </div>
+
+        <!-- Governance Pillars -->
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+            <!-- Board of Trustees -->
+            <article class="rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur-sm transition-all duration-300 hover:border-[#e97c61]/50 hover:bg-white/[0.08] sm:p-8">
+                <div class="flex items-center gap-3.5">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e97c61]/20 text-[#fbd5cb]">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white sm:text-2xl">Board of Trustees</h3>
+                </div>
+
+                <p class="mt-4 text-base leading-relaxed text-emerald-50/90">
+                    The Board of Trustees provides overall governance and strategic direction, supported by two specialised committees:
+                </p>
+
+                <ul class="mt-5 space-y-3">
+                    <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#084843]/60 px-4 py-3 text-sm font-semibold text-white sm:text-base">
+                        <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#e97c61]"></span>
+                        Finance, Audit and Risk Committee
+                    </li>
+                    <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#084843]/60 px-4 py-3 text-sm font-semibold text-white sm:text-base">
+                        <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#e97c61]"></span>
+                        Governance and People Committee
+                    </li>
+                </ul>
+            </article>
+
+            <!-- Executive Management -->
+            <article class="flex flex-col justify-between rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur-sm transition-all duration-300 hover:border-emerald-300/40 hover:bg-white/[0.08] sm:p-8">
+                <div>
+                    <div class="flex items-center gap-3.5">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300">
                             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                             </svg>
                         </div>
+                        <h3 class="text-xl font-bold text-white sm:text-2xl">Executive Leadership</h3>
+                    </div>
 
-                        <h3 class="mt-5 text-xl font-extrabold text-[#084843] sm:text-2xl leading-snug">
-                            From vulnerability to self-reliance
-                        </h3>
+                    <p class="mt-4 text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+                        The Executive Director leads MMC's day-to-day operations and implementation of the organisation's strategy, supported by the Senior Management Team and professional staff.
+                    </p>
+                </div>
 
-                        <p class="mt-4 text-justify text-sm sm:text-base leading-relaxed text-slate-600 [text-justify:inter-word]">
-                            MMC builds on the institutional experience, technical expertise and field presence developed through its predecessor institution.
-                        </p>
+                <!-- Organogram & Leadership Action Buttons -->
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                        href="#organogram"
+                        onclick="openOrganogramModal(event)"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#e97c61] px-5 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6684d]"
+                    >
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                        <span>View Organogram</span>
+                    </a>
 
-                        <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                            <span class="h-1.5 w-8 rounded-full bg-[#e97c61]"></span>
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Institutional Heritage</span>
+                    <a
+                        href="#leadership"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#084843] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#084843]"
+                    >
+                        <span>Meet Our Leadership</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Social Enterprise Subsidiaries -->
+        <div class="mt-14 rounded-3xl border border-white/15 bg-[#084843]/50 p-7 sm:p-10">
+            <div class="max-w-3xl">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#e97c61]">
+                    Institutional Ecosystem
+                </span>
+                <h3 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+                    Social Enterprise Subsidiaries
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-emerald-100/90">
+                    MMC also owns two separately registered social enterprise subsidiaries that complement its wider institutional mission.
+                </p>
+            </div>
+
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <!-- Subsidiary 1: MITC -->
+                <article class="group flex flex-col justify-between rounded-2xl border border-white/15 bg-[#052d2a]/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e97c61]/60 hover:shadow-xl sm:p-7">
+                    <div>
+                        <div class="flex items-center justify-between gap-4">
+                            <h4 class="text-xl font-bold text-white group-hover:text-[#fbd5cb]">
+                                Modern Industrial Training Centre (MITC)
+                            </h4>
+                            <span class="rounded-full bg-[#e97c61]/20 px-3 py-1 text-xs font-bold text-[#fbd5cb]">
+                                Subsidiary
+                            </span>
                         </div>
+                        <p class="mt-3 text-base leading-relaxed text-emerald-100/85">
+                            MMC's technical and vocational training centre, equipping young people with practical, market-relevant skills.
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <a
+                            href="https://mitc.mmcintnl.org"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 rounded-xl bg-[#e97c61] px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#d6684d]"
+                        >
+                            <span>Visit MITC Website</span>
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Subsidiary 2: Excoll Services Ltd -->
+                <article class="group flex flex-col justify-between rounded-2xl border border-white/15 bg-[#052d2a]/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/60 hover:shadow-xl sm:p-7">
+                    <div>
+                        <div class="flex items-center justify-between gap-4">
+                            <h4 class="text-xl font-bold text-white group-hover:text-emerald-200">
+                                Excoll Services Ltd
+                            </h4>
+                            <span class="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-200">
+                                Subsidiary
+                            </span>
+                        </div>
+                        <p class="mt-3 text-base leading-relaxed text-emerald-100/85">
+                            MMC's fee-for-service enterprise delivering advisory, engineering and operations services.
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <a
+                            href="https://excols.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#084843] px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#084843]"
+                        >
+                            <span>Visit Excoll Website</span>
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <p class="mt-7 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm leading-relaxed text-emerald-100/90 sm:text-base">
+                Both subsidiaries operate as separate legal entities, with their own management teams and financial records. MMC provides parent-level oversight to promote responsible management and alignment with its wider mission. Surpluses generated support enterprise sustainability and contribute to MMC's humanitarian and development programmes.
+            </p>
+        </div>
+
+        <!-- Part B: Institutional Organogram -->
+        <div id="organogram" class="mt-16 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#e97c61]">
+                        Organisational Structure
+                    </span>
+                    <h3 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+                        Organisational Chart (Organogram)
+                    </h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="openOrganogramModal()"
+                    class="inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white hover:text-[#084843]"
+                >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6" />
+                    </svg>
+                    <span>Expand Chart</span>
+                </button>
+            </div>
+
+            <div
+                onclick="openOrganogramModal()"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){openOrganogramModal();}"
+                class="group mt-6 cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-white p-4 shadow-2xl transition-all duration-300 hover:border-[#e97c61] sm:p-6 lg:p-8"
+            >
+                {% if about_page and about_page.organogram_image %}
+                    <img
+                        id="organogram-source-img"
+                        src="{{ about_page.organogram_image.url }}"
+                        alt="{{ about_page.organogram_alt_text|default:'MMC Organisational Chart showing Board of Trustees, Committees, Executive Director, Senior Management Team, and Subsidiaries' }}"
+                        class="mx-auto h-auto w-full rounded-xl transition-transform duration-300 group-hover:scale-[1.01]"
+                        loading="lazy"
+                    />
+                {% else %}
+                    <div class="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+                        <svg class="h-12 w-12 text-[#084843]/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+                        </svg>
+                        <p class="mt-3 text-base font-bold text-slate-800">Organisational Chart (Organogram)</p>
+                        <p class="mt-1 max-w-md text-xs text-slate-500 sm:text-sm">
+                            Wide format diagram (at least 1600 px wide) with descriptive alt text. Upload via About Page admin to display automatically.
+                        </p>
                     </div>
                 {% endif %}
             </div>
-
         </div>
-    </div>
-</section>
 
-
-<!-- =========================================================
-     PURPOSE
-========================================================= -->
-<section class="bg-slate-50 py-12 sm:py-16 lg:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-3xl text-center">
-            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                Our Purpose
-            </p>
-
-            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                {{ about_page.purpose_title }}
-            </h2>
-
-            <p class="mt-6 text-base leading-relaxed text-slate-700 sm:text-lg">
-                {{ about_page.purpose_content }}
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- =========================================================
-     MISSION + VISION
-========================================================= -->
-<section class="bg-white py-12 sm:py-16 lg:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-8 md:grid-cols-2">
-            <!-- Mission -->
-            <article class="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M12 2v20"></path>
-                        <path d="M2 12h20"></path>
-                    </svg>
+        <!-- Part C: Our Accountability -->
+        <div class="mt-16 rounded-3xl border border-[#e97c61]/30 bg-gradient-to-br from-[#084843] to-[#052d2a] p-7 shadow-xl sm:p-10 lg:p-12">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 rounded-full bg-[#e97c61]/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-[#fbd5cb]">
+                    Standards &amp; Trust
                 </div>
 
-                <h3 class="mt-5 text-xl font-bold text-slate-900 sm:text-2xl">
-                    {{ about_page.mission_title }}
+                <h3 class="mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+                    Our Accountability
                 </h3>
 
-                <p class="mt-4 text-base leading-relaxed text-slate-700">
-                    {{ about_page.mission_content }}
-                </p>
-            </article>
-
-            <!-- Vision -->
-            <article class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-sm sm:p-8">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500 text-white">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                    </svg>
+                <div class="mt-5 space-y-4 text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+                    <p>
+                        Accountability is central to how MMC operates and earns the trust of the communities we serve, our partners and our donors.
+                    </p>
+                    <p>
+                        We are committed to responsible resource management, ethical conduct, safeguarding, transparency and continuous learning. We provide safe and accessible channels for communities to share feedback, raise concerns and seek support.
+                    </p>
+                    <p>
+                        Our approach is guided by humanitarian principles, organisational policies and standards, and respect for human dignity and rights.
+                    </p>
                 </div>
 
-                <h3 class="mt-5 text-xl font-bold text-white sm:text-2xl">
-                    {{ about_page.vision_title }}
-                </h3>
+                <!-- 3 Accountability Action Buttons -->
+                <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+                    <a
+                        href="/resources/"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#e97c61] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6684d]"
+                    >
+                        <span>Explore Our Annual Reports</span>
+                    </a>
 
-                <p class="mt-4 text-base leading-relaxed text-slate-300">
-                    {{ about_page.vision_content }}
-                </p>
-            </article>
+                    <a
+                        href="/resources/"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#084843]"
+                    >
+                        <span>Explore Our Accountability Framework</span>
+                    </a>
+
+                    <a
+                        href="/contact/feedback/"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#e97c61] bg-transparent px-6 py-3.5 text-sm font-bold text-[#fbd5cb] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e97c61] hover:text-white"
+                    >
+                        <span>Hold Us to Account</span>
+                    </a>
+                </div>
+            </div>
         </div>
+
     </div>
 </section>
 
+
 <!-- =========================================================
-     COMMITMENT
+     LEADERSHIP / OUR PEOPLE (#leadership anchor)
 ========================================================= -->
-<section class="bg-orange-50 py-12 sm:py-16 lg:py-20">
+{% if team_members %}
+<section id="leadership" class="scroll-mt-20 border-b border-slate-200/80 bg-white py-16 sm:py-20 lg:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                How We Work
-            </p>
-
-            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                {{ about_page.commitment_title }}
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#e97c61] sm:text-sm">
+                Our People
+            </span>
+            <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                Our Leadership
             </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Accountable governance, professional management and locally rooted field leadership.
+            </p>
         </div>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {% for commitment in about_page.commitments %}
-                {% if commitment %}
-                    <div class="flex items-start gap-4 rounded-xl border border-orange-100 bg-white p-6 shadow-sm">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-base font-bold text-orange-600">
-                            {{ forloop.counter }}
+            {% for member in team_members %}
+                <article class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:shadow-xl">
+                    {% if member.photograph %}
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                            <img
+                                src="{{ member.photograph.url }}"
+                                alt="{{ member.accessibility_alt_text|default:member.name }}"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                loading="lazy"
+                            />
+                        </div>
+                    {% else %}
+                        <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#084843]/10 to-[#e97c61]/10">
+                            <span class="text-5xl font-black text-[#084843]/40">
+                                {{ member.name|first }}
+                            </span>
+                        </div>
+                    {% endif %}
+
+                    <div class="flex flex-1 flex-col p-6">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#e97c61]">
+                            {{ member.get_category_display }}
                         </span>
-                        <p class="text-base font-semibold leading-relaxed text-slate-800">
-                            {{ commitment }}
+                        <h3 class="mt-1.5 text-xl font-bold text-slate-900 group-hover:text-[#084843]">
+                            {{ member.name }}
+                        </h3>
+                        <p class="mt-1 text-sm font-semibold text-slate-700">
+                            {{ member.title }}
                         </p>
+                        {% if member.mandate %}
+                            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                                {{ member.mandate }}
+                            </p>
+                        {% endif %}
                     </div>
-                {% endif %}
+                </article>
             {% endfor %}
         </div>
     </div>
 </section>
 {% endif %}
 
+
 <!-- =========================================================
-     JOURNEY
+     4 | PARTNERSHIPS AND NETWORKS
 ========================================================= -->
-<section class="bg-white py-12 sm:py-16 lg:py-20">
+<section id="partnerships" class="bg-slate-50 py-16 sm:py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
         <div class="mx-auto max-w-3xl text-center">
-            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                From MMCI to MMC
-            </p>
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#084843]/20 bg-[#084843]/5 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#084843]">
+                4 · Collaboration &amp; Reach
+            </div>
 
-            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                Our Journey
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Partnerships and Networks
             </h2>
 
-            <p class="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
-                From technical consultancy to a locally led humanitarian and development NGO.
+            <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+                MMC works with donors, UN agencies, NGOs, government institutions, civil society and private-sector partners to advance locally led humanitarian and development solutions across Somalia.
             </p>
         </div>
 
-        {% if milestones %}
-            <div class="relative mx-auto mt-12 max-w-5xl">
-                <!-- Timeline center line (Desktop only) -->
-                <div class="absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-slate-200 md:block" aria-hidden="true"></div>
-
-                <div class="space-y-10 sm:space-y-12">
-                    {% for milestone in milestones %}
-                        <article class="relative flex flex-col md:grid md:grid-cols-2 md:gap-12">
-                            <!-- Year & Title -->
-                            <div class="{% if forloop.counter|divisibleby:2 %}md:col-start-2 md:text-left{% else %}md:text-right{% endif %}">
-                                <span class="text-4xl font-black tracking-tight text-orange-500 sm:text-5xl">
-                                    {{ milestone.year }}
-                                </span>
-                                <h3 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
-                                    {{ milestone.title }}
-                                </h3>
-                            </div>
-
-                            <!-- Timeline dot (Desktop) -->
-                            <div class="absolute left-1/2 top-2 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-orange-500 shadow md:flex" aria-hidden="true"></div>
-
-                            <!-- Description -->
-                            <div class="mt-4 md:mt-0 {% if forloop.counter|divisibleby:2 %}md:col-start-1 md:row-start-1{% endif %}">
-                                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-7">
-                                    {% if milestone.short_description %}
-                                        <p class="text-base font-bold text-slate-900">
-                                            {{ milestone.short_description }}
-                                        </p>
-                                    {% endif %}
-
-                                    <div class="mt-3 text-base leading-relaxed text-slate-700">
-                                        {{ milestone.description|linebreaks }}
-                                    </div>
-
-                                    {% if milestone.image %}
-                                        <img
-                                            src="{{ milestone.image.url }}"
-                                            alt="{{ milestone.image_alt_text }}"
-                                            class="mt-5 w-full rounded-xl object-cover"
-                                            loading="lazy"
-                                        >
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </article>
-                    {% endfor %}
-                </div>
-            </div>
-        {% else %}
-            <div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-slate-50 p-8 text-center border border-slate-100">
-                <p class="text-base text-slate-700">
-                    Journey information will be published here.
-                </p>
-            </div>
-        {% endif %}
-    </div>
-</section>
-
-<!-- =========================================================
-     GOVERNANCE
-========================================================= -->
-{% if governance %}
-<section class="bg-slate-950 py-12 sm:py-16 lg:py-20 text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-            <p class="text-base font-bold uppercase tracking-wider text-orange-400">
-                Accountability
-            </p>
-
-            <h2 class="mt-2 text-2xl font-bold sm:text-3xl lg:text-4xl">
-                {{ governance.title }}
-            </h2>
-
-            <p class="mt-4 text-base leading-relaxed text-slate-300">
-                {{ governance.introduction }}
-            </p>
-        </div>
-
-        <div class="mt-10 grid gap-6 md:grid-cols-2">
-            {% if governance.strategic_governing_tier %}
-                <article class="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
-                    <h3 class="text-lg font-bold text-orange-400 sm:text-xl">
-                        Strategic Governing Tier
-                    </h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-300 text-justify">
-                        {{ governance.strategic_governing_tier }}
-                    </p>
-                </article>
-            {% endif %}
-
-            {% if governance.executive_secretariat %}
-                <article class="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
-                    <h3 class="text-lg font-bold text-orange-400 sm:text-xl">
-                        Executive Secretariat
-                    </h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-300 text-justify">
-                        {{ governance.executive_secretariat }}
-                    </p>
-                </article>
-            {% endif %}
-
-            {% if governance.field_management %}
-                <article class="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
-                    <h3 class="text-lg font-bold text-orange-400 sm:text-xl">
-                        Field Management
-                    </h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-300 text-justify">
-                        {{ governance.field_management }}
-                    </p>
-                </article>
-            {% endif %}
-
-            {% if governance.reporting_structure %}
-                <article class="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7">
-                    <h3 class="text-lg font-bold text-orange-400 sm:text-xl">
-                        Reporting Structure
-                    </h3>
-                    <p class="mt-3 text-base leading-relaxed text-slate-300 text-justify">
-                        {{ governance.reporting_structure }}
-                    </p>
-                </article>
-            {% endif %}
-        </div>
-
-        {% if governance.governance_note %}
-            <div class="mt-8 rounded-xl border border-orange-400/20 bg-orange-500/10 p-6">
-                <p class="text-base leading-relaxed text-slate-200">
-                    {{ governance.governance_note }}
-                </p>
-            </div>
-        {% endif %}
-    </div>
-</section>
-{% endif %}
-
-<!-- =========================================================
-     ORGANOGRAM
-========================================================= -->
-{% if about_page and about_page.organogram_image %}
-<section class="bg-slate-50 py-12 sm:py-16 lg:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-3xl text-center">
-            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                Organisational Structure
-            </p>
-
-            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                Institutional Organogram
-            </h2>
-        </div>
-
-        <div class="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-            <img
-                src="{{ about_page.organogram_image.url }}"
-                alt="{{ about_page.organogram_alt_text }}"
-                class="mx-auto h-auto max-w-full"
-                loading="lazy"
-            >
-        </div>
-
-        {% if about_page.organogram_description %}
-            <div class="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                <h3 class="text-lg font-bold text-slate-900 sm:text-xl">
-                    Text Description
+        <!-- Institutional Partners and Donors -->
+        <div class="mt-14 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-10">
+            <div class="max-w-3xl">
+                <h3 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                    Institutional Partners and Donors
                 </h3>
-                <div class="mt-3 text-base leading-relaxed text-slate-700">
-                    {{ about_page.organogram_description|linebreaks }}
-                </div>
-            </div>
-        {% endif %}
-    </div>
-</section>
-{% endif %}
-
-<!-- =========================================================
-     OUR PEOPLE
-========================================================= -->
-<section class="bg-white py-12 sm:py-16 lg:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div>
-            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                Our People
-            </p>
-
-            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                Change Makers
-            </h2>
-
-            <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-                Accountable governance, professional management and locally rooted field leadership.
-            </p>
-        </div>
-
-        {% if team_members %}
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {% for member in team_members %}
-                    <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-                        {% if member.photograph %}
-                            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                                <img
-                                    src="{{ member.photograph.url }}"
-                                    alt="{{ member.accessibility_alt_text }}"
-                                    class="h-full w-full object-cover transition duration-300 hover:scale-105"
-                                    loading="lazy"
-                                >
-                            </div>
-                        {% else %}
-                            <div class="flex aspect-[4/3] items-center justify-center bg-slate-100">
-                                <span class="text-5xl font-black text-slate-300">
-                                    {{ member.name|first }}
-                                </span>
-                            </div>
-                        {% endif %}
-
-                        <div class="flex flex-1 flex-col p-6">
-                            <p class="text-base font-bold uppercase tracking-wider text-orange-600">
-                                {{ member.get_category_display }}
-                            </p>
-
-                            <h3 class="mt-2 text-xl font-bold text-slate-900">
-                                {{ member.name }}
-                            </h3>
-
-                            <p class="mt-1 text-base font-medium text-slate-700">
-                                {{ member.title }}
-                            </p>
-
-                            {% if member.mandate %}
-                                <p class="mt-3 text-base leading-relaxed text-slate-600">
-                                    {{ member.mandate }}
-                                </p>
-                            {% endif %}
-                        </div>
-                    </article>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="mt-10 rounded-2xl bg-slate-50 p-8 text-center border border-slate-100">
-                <p class="text-base text-slate-700">
-                    Team information will be published here.
+                <p class="mt-3 text-base leading-relaxed text-slate-600">
+                    Since 2009, MMC (formerly MMCI) has built partnerships and delivered programmes and technical assignments with national and international organisations, UN agencies, government institutions and private-sector actors.
                 </p>
             </div>
-        {% endif %}
+
+            <!-- 6-Slot Responsive Partner/Donor Logo Grid -->
+            <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {% if partners %}
+                    {% for partner in partners %}
+                        <div class="group flex h-28 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#084843]/40 hover:bg-white hover:shadow-md">
+                            <img
+                                src="{{ partner.logo.url }}"
+                                alt="{{ partner.name }}"
+                                class="max-h-14 w-auto object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                                loading="lazy"
+                            />
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% for i in "123456" %}
+                        <div class="group flex h-28 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-4 text-center transition-all duration-300 hover:border-[#084843]/40 hover:bg-white">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#084843]">
+                                Partner or donor {{ forloop.counter }}
+                            </span>
+                            <span class="mt-1 text-[11px] text-slate-400">PNG / SVG</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Coordination Clusters -->
+        <div class="mt-14">
+            <div class="max-w-3xl">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#e97c61]">
+                    Humanitarian Coordination
+                </span>
+                <h3 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                    Coordination Clusters
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-slate-600">
+                    MMC participates in humanitarian coordination mechanisms and working groups to support joint planning, information sharing and coordinated responses across:
+                </p>
+            </div>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Cluster 1: WASH -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#084843]/50 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#084843]/10 text-sm font-extrabold text-[#084843] transition-colors group-hover:bg-[#084843] group-hover:text-white">
+                        01
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Water, Sanitation and Hygiene (WASH)
+                    </p>
+                </div>
+
+                <!-- Cluster 2: FSL -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#084843]/50 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#084843]/10 text-sm font-extrabold text-[#084843] transition-colors group-hover:bg-[#084843] group-hover:text-white">
+                        02
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Food Security and Livelihoods (FSL)
+                    </p>
+                </div>
+
+                <!-- Cluster 3: Education -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#084843]/50 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#084843]/10 text-sm font-extrabold text-[#084843] transition-colors group-hover:bg-[#084843] group-hover:text-white">
+                        03
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Education
+                    </p>
+                </div>
+
+                <!-- Cluster 4: Protection -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e97c61]/60 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e97c61]/15 text-sm font-extrabold text-[#e97c61] transition-colors group-hover:bg-[#e97c61] group-hover:text-white">
+                        04
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Protection
+                    </p>
+                </div>
+
+                <!-- Cluster 5: CCCM -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e97c61]/60 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e97c61]/15 text-sm font-extrabold text-[#e97c61] transition-colors group-hover:bg-[#e97c61] group-hover:text-white">
+                        05
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Camp Coordination and Camp Management (CCCM)
+                    </p>
+                </div>
+
+                <!-- Cluster 6: NFI -->
+                <div class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e97c61]/60 hover:shadow-md">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e97c61]/15 text-sm font-extrabold text-[#e97c61] transition-colors group-hover:bg-[#e97c61] group-hover:text-white">
+                        06
+                    </span>
+                    <p class="text-base font-bold text-slate-800 group-hover:text-[#084843]">
+                        Non-Food Items (NFI)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Membership Networks -->
+        <div class="mt-14">
+            <div class="max-w-3xl">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#084843]">
+                    Collective Action
+                </span>
+                <h3 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                    Membership Networks
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-slate-600">
+                    We engage with peer networks that advance localisation, humanitarian principles and collective advocacy.
+                </p>
+            </div>
+
+            <div class="mt-8 grid gap-8 md:grid-cols-2">
+                <!-- National Networks -->
+                <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#084843]/40 hover:shadow-lg sm:p-8">
+                    <div class="inline-flex items-center gap-2 rounded-lg bg-[#084843]/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#084843]">
+                        Somalia Platforms
+                    </div>
+                    <h4 class="mt-4 text-xl font-extrabold text-slate-900 sm:text-2xl">
+                        National Networks
+                    </h4>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        MMC actively engages with national NGO platforms and civil society networks that promote coordination, representation and collective action among Somali organisations, including:
+                    </p>
+
+                    <ul class="mt-5 space-y-3">
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#084843]"></span>
+                            <span>Somalia NGO Consortium (SNC)</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#084843]"></span>
+                            <span>Somalia Non-State Actors (SONSA)</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#084843]"></span>
+                            <span>State-level NGO and localisation platforms</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- International Network Ambitions -->
+                <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#e97c61]/50 hover:shadow-lg sm:p-8">
+                    <div class="inline-flex items-center gap-2 rounded-lg bg-[#e97c61]/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#e97c61]">
+                        Global &amp; Regional Alignment
+                    </div>
+                    <h4 class="mt-4 text-xl font-extrabold text-slate-900 sm:text-2xl">
+                        International Network Ambitions
+                    </h4>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        MMC seeks to expand its engagement with networks advancing localisation, accountability and locally led humanitarian action, including:
+                    </p>
+
+                    <ul class="mt-5 space-y-3">
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#e97c61]"></span>
+                            <span>Charter for Change</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#e97c61]"></span>
+                            <span>CHS Alliance</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#e97c61]"></span>
+                            <span>NEAR Network</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#e97c61]"></span>
+                            <span>International Council of Voluntary Agencies (ICVA)</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-base font-semibold text-slate-800">
+                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#e97c61]"></span>
+                            <span>Regional East African NGO networks</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+
     </div>
 </section>
 
+
 <!-- =========================================================
-     CTA
+     5 | CLOSING CALL TO ACTION
 ========================================================= -->
-<section class="bg-orange-500 py-12 sm:py-16">
-    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
-            From vulnerability to self-reliance
+<section id="join-us" class="relative overflow-hidden bg-gradient-to-br from-[#084843] via-[#063632] to-[#052d2a] py-16 text-white sm:py-20 lg:py-24">
+    <div class="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-[#e97c61]/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full bg-[#e97c61]/15 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#e97c61]/40 bg-[#e97c61]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#fbd5cb]">
+            5 · Get Involved
+        </span>
+
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Join Us in Making Meaningful Change
         </h2>
 
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-orange-50 sm:text-lg">
-            Explore MMC’s work, priorities and partnerships across Somalia.
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg lg:text-xl">
+            Together, we can save lives, strengthen resilience and build a more inclusive and prosperous Somalia.
         </p>
 
-        <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-                href="/projects/"
-                class="inline-flex items-center justify-center rounded-xl bg-slate-950 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-slate-800"
-            >
-                Explore our work
-            </a>
+       
+<!-- 4 Action Buttons -->
+<div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-            <a
-                href="/contact/"
-                class="inline-flex items-center justify-center rounded-xl border-2 border-white px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white hover:text-orange-600"
-            >
-                Contact MMC
-            </a>
-        </div>
+    <!-- Partner With Us -->
+     <a 
+         href="{% url 'engagement:page' slug='partnerships' %}"
+        class="inline-flex items-center justify-center rounded-xl bg-[#e97c61] px-6 py-4 text-base font-bold text-white shadow-lg shadow-[#e97c61]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6684d] hover:shadow-xl"
+    >
+        Partner With Us
+    </a>
+
+    <!-- Donate -->
+      <a
+        href="{% url 'engagement:fund_us' %}"
+        class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-4 text-base font-bold text-[#084843] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fbd5cb] hover:text-[#052d2a] hover:shadow-xl"
+    >
+        Donate
+    </a>
+
+    <!-- Volunteer -->
+    <a
+        href="{% url 'engagement:volunteer_opportunities' %}"
+        class="inline-flex items-center justify-center rounded-xl border-2 border-white/30 bg-white/10 px-6 py-4 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#084843]"
+    >
+        Volunteer
+    </a>
+
+    <!-- Advocate -->
+    <a
+    href="/get-involved/"
+    class="inline-flex items-center justify-center rounded-xl border-2 border-[#e97c61] bg-transparent px-6 py-4 text-base font-bold text-[#fbd5cb] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e97c61] hover:text-white"
+    >
+        Advocate
+    </a>
+
+</div>
+
     </div>
 </section>
+
+
+<!-- =========================================================
+     ORGANOGRAM EXPAND MODAL (Lightbox)
+========================================================= -->
+<div
+    id="organogram-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="organogram-modal-title"
+    onclick="if(event.target === this) closeOrganogramModal()"
+>
+    <div class="relative max-h-[90vh] w-full max-w-6xl overflow-auto rounded-3xl bg-white p-5 shadow-2xl sm:p-8">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+            <h3 id="organogram-modal-title" class="text-lg font-extrabold text-[#084843] sm:text-xl">
+                MMC Institutional Organogram
+            </h3>
+            <button
+                type="button"
+                onclick="closeOrganogramModal()"
+                class="rounded-xl bg-slate-100 p-2 text-slate-600 transition hover:bg-[#e97c61] hover:text-white"
+                aria-label="Close organogram modal"
+            >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="mt-5">
+            {% if about_page and about_page.organogram_image %}
+                <img
+                    src="{{ about_page.organogram_image.url }}"
+                    alt="{{ about_page.organogram_alt_text|default:'MMC Institutional Organogram' }}"
+                    class="mx-auto h-auto w-full rounded-xl"
+                />
+            {% else %}
+                <div class="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+                    <p class="text-base font-bold text-slate-800">Organisational Chart (Organogram)</p>
+                    <p class="mt-2 max-w-md text-sm text-slate-500">
+                        Upload the wide-format organogram image (1600 px+ wide) in the Django admin to display it in full-screen view here.
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    function openOrganogramModal(event) {
+        if (event) {
+            const target = document.getElementById('organogram');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        const modal = document.getElementById('organogram-modal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeOrganogramModal() {
+        const modal = document.getElementById('organogram-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeOrganogramModal();
+        }
+    });
+</script>
 
 {% endblock %}

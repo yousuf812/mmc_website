@@ -89,30 +89,13 @@ def get_involved_home(request):
 
 
 
+
 def engagement_page(request, slug):
 
-    page = get_object_or_404(
-        EngagementPage,
-        slug=slug,
-        is_published=True
-    )
-
-    page_templates = {
-        "partnerships": "engagement/partnerships.html",
-        "donate-support": "engagement/donate_support.html",
-        "customers-clients": "engagement/clients.html",
-    }
-
-    template_name = page_templates.get(
-        slug,
-        "engagement/engagement_page.html"
-    )
-
-    context = {
-        "page": page,
-        "menu": GET_INVOLVED_MENU,
-        "active_engagement_slug": slug,
-    }
+    # ==========================================
+    # PARTNER WITH US PAGE
+    # Uses the existing PartnerWithUsPage model
+    # ==========================================
 
     if slug == "partnerships":
 
@@ -127,14 +110,18 @@ def engagement_page(request, slug):
             .first()
         )
 
-        context["partner_page"] = partner_page
+        context = {
+            "partner_page": partner_page,
+            "menu": GET_INVOLVED_MENU,
+            "get_involved_menu": GET_INVOLVED_MENU,
+            "active_engagement_slug": "partnerships",
 
-        # Three headline figures from the Our Impact hub.
-        context["impact_statistics"] = (
-            ImpactStatistic.objects
-            .filter(is_active=True)
-            .order_by("ordering", "id")[:3]
-        )
+            "impact_statistics": (
+                ImpactStatistic.objects
+                .filter(is_active=True)
+                .order_by("ordering", "id")[:3]
+            ),
+        }
 
         # Partnership enquiry form
         if request.method == "POST":
@@ -195,7 +182,9 @@ Submitted At: {enquiry.submitted_at}
                         "DEFAULT_FROM_EMAIL",
                         None
                     ),
-                    recipient_list=["partnership@mmcintnl.org"],
+                    recipient_list=[
+                        "partnership@mmcintnl.org"
+                    ],
                     fail_silently=True,
                 )
 
@@ -205,18 +194,55 @@ Submitted At: {enquiry.submitted_at}
                     "Your enquiry has been submitted successfully."
                 )
 
-                return redirect(request.path + "#enquiry-form")
+                return redirect(
+                    request.path + "#enquiry-form"
+                )
 
         else:
             form = PartnershipEnquiryForm()
 
         context["partnership_form"] = form
 
+        return render(
+            request,
+            "engagement/partnerships.html",
+            context
+        )
+
+    # ==========================================
+    # OTHER ENGAGEMENT PAGES
+    # Uses the existing EngagementPage model
+    # ==========================================
+
+    page = get_object_or_404(
+        EngagementPage,
+        slug=slug,
+        is_published=True
+    )
+
+    page_templates = {
+        "donate-support": "engagement/donate_support.html",
+        "customers-clients": "engagement/clients.html",
+    }
+
+    template_name = page_templates.get(
+        slug,
+        "engagement/engagement_page.html"
+    )
+
+    context = {
+        "page": page,
+        "menu": GET_INVOLVED_MENU,
+        "get_involved_menu": GET_INVOLVED_MENU,
+        "active_engagement_slug": slug,
+    }
+
     return render(
         request,
         template_name,
         context
     )
+
 
 
 
