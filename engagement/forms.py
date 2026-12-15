@@ -5,7 +5,7 @@ from django import forms
 
 from .models import JobApplication
 from .models import VolunteerApplication
-
+from .models import MMCTestimonial
 
 class JobApplicationForm(forms.ModelForm):
 
@@ -282,3 +282,143 @@ class PartnershipEnquiryForm(forms.ModelForm):
 
     def clean_message(self):
         return self.cleaned_data["message"].strip()
+
+
+
+
+
+
+
+class PublicMMCTestimonialForm(forms.ModelForm):
+
+    supplier_services = forms.MultipleChoiceField(
+        choices=MMCTestimonial.SUPPLIER_SERVICE_CHOICES,
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    partner_engagement = forms.MultipleChoiceField(
+        choices=MMCTestimonial.PARTNER_ENGAGEMENT_CHOICES,
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    donor_support = forms.MultipleChoiceField(
+        choices=MMCTestimonial.DONOR_SUPPORT_CHOICES,
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    class Meta:
+        model = MMCTestimonial
+
+        # Only public submission fields.
+        # Publishing controls are deliberately excluded.
+        fields = [
+            "audience",
+            "speaking_as",
+            "name",
+            "show_name_as",
+            "role",
+            "organisation_name",
+            "organisation_type",
+            "location",
+            "photo",
+            "employee_relationship",
+            "supplier_services",
+            "partner_engagement",
+            "donor_support",
+            "period",
+            "project",
+            "quote",
+            "consent_confirmed",
+            "organisation_authorised",
+        ]
+
+        widgets = {
+            "quote": forms.Textarea(attrs={
+                "rows": 6,
+                "maxlength": 3000,
+                "placeholder": "Share your experience with MMC...",
+            }),
+            "period": forms.TextInput(attrs={
+                "placeholder": "Example: 2021 to 2024",
+            }),
+            "consent_confirmed": forms.CheckboxInput(),
+            "organisation_authorised": forms.CheckboxInput(),
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        audience = cleaned_data.get("audience")
+        speaking_as = cleaned_data.get("speaking_as")
+
+        if audience == "employee":
+            cleaned_data["speaking_as"] = "individual"
+            speaking_as = "individual"
+
+        if audience == "employee":
+            if not cleaned_data.get("employee_relationship"):
+                self.add_error(
+                    "employee_relationship",
+                    "Please select your relationship with MMC."
+                )
+
+        elif audience == "supplier":
+            if not cleaned_data.get("supplier_services"):
+                self.add_error(
+                    "supplier_services",
+                    "Please select at least one service."
+                )
+
+        elif audience == "partner":
+            if not cleaned_data.get("partner_engagement"):
+                self.add_error(
+                    "partner_engagement",
+                    "Please select at least one engagement type."
+                )
+
+        elif audience == "donor":
+            if not cleaned_data.get("donor_support"):
+                self.add_error(
+                    "donor_support",
+                    "Please select at least one support type."
+                )
+
+        if speaking_as == "organisation":
+
+            if not cleaned_data.get("organisation_name"):
+                self.add_error(
+                    "organisation_name",
+                    "Organisation name is required."
+                )
+
+            if not cleaned_data.get("organisation_type"):
+                self.add_error(
+                    "organisation_type",
+                    "Organisation type is required."
+                )
+
+            if not cleaned_data.get("organisation_authorised"):
+                self.add_error(
+                    "organisation_authorised",
+                    "Organisation authorisation is required."
+                )
+
+        if not cleaned_data.get("consent_confirmed"):
+            self.add_error(
+                "consent_confirmed",
+                "You must confirm consent before submitting."
+            )
+
+        quote = cleaned_data.get("quote", "")
+
+        if quote and len(quote.split()) > 300:
+            self.add_error(
+                "quote",
+                "Your testimonial cannot exceed 300 words."
+            )
+
+        return cleaned_data
+

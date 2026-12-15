@@ -1,6 +1,6 @@
 from datetime import timedelta
 from mimetypes import guess_type
-
+from engagement.models import MMCTestimonial
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMultiAlternatives
@@ -108,6 +108,16 @@ def tender_list(request):
         "-created_at"
     )
 
+    testimonials = MMCTestimonial.objects.filter(
+    is_active=True,
+    is_published=True,
+    consent_confirmed=True,
+    show_on__contains=["supply_for_us"],
+    ).order_by(
+        "ordering",
+        "-created_at",
+    )
+
     # -----------------------------------------
     # Page Context
     # -----------------------------------------
@@ -132,6 +142,7 @@ def tender_list(request):
 
         # Tender Testimonials
         "tender_testimonials": tender_testimonials,
+        "testimonials": testimonials,
     }
 
     return render(

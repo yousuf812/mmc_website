@@ -465,24 +465,228 @@ class VolunteerApplication(models.Model):
 
 
 
+
+
 class MMCTestimonial(models.Model):
-    name = models.CharField(max_length=150)
-    role = models.CharField(max_length=150)
-    location = models.CharField(max_length=150)
+
+    # --------------------------------------------------
+    # STEP 1: AUDIENCE
+    # --------------------------------------------------
+
+    AUDIENCE_CHOICES = [
+        ("employee", "Employee"),
+        ("supplier", "Supplier or service provider"),
+        ("partner", "Partner or client"),
+        ("donor", "Donor or funder"),
+    ]
+
+    SPEAKING_AS_CHOICES = [
+        ("individual", "An individual"),
+        ("organisation", "An organisation / entity"),
+    ]
+
+    audience = models.CharField(
+        max_length=30,
+        choices=AUDIENCE_CHOICES,
+        default="employee",
+    )
+
+    speaking_as = models.CharField(
+        max_length=20,
+        choices=SPEAKING_AS_CHOICES,
+        default="individual",
+    )
+
+    # --------------------------------------------------
+    # STEP 2: ABOUT YOU
+    # --------------------------------------------------
+
+    SHOW_NAME_CHOICES = [
+        ("full_name", "Full name"),
+        ("first_name", "First name only"),
+        ("initials", "Initials"),
+        ("anonymous", "Anonymous"),
+    ]
+
+    name = models.CharField(
+        max_length=150,
+        verbose_name="Full name",
+    )
+
+    show_name_as = models.CharField(
+        max_length=20,
+        choices=SHOW_NAME_CHOICES,
+        default="full_name",
+    )
+
+    role = models.CharField(
+        max_length=150,
+        blank=True,
+    )
+
+    organisation_name = models.CharField(
+        max_length=200,
+        blank=True,
+    )
+
+    organisation_type = models.CharField(
+        max_length=150,
+        blank=True,
+        help_text="Organisation or entity type.",
+    )
+
+    location = models.CharField(
+        max_length=150,
+        blank=True,
+    )
 
     photo = models.ImageField(
         upload_to="testimonials/",
-        help_text="Upload testimonial person's photograph."
+        blank=True,
+        null=True,
+        help_text="Optional photo or organisation logo. Upload only with permission.",
     )
 
-    quote = models.TextField()
+    # --------------------------------------------------
+    # STEP 3: AUDIENCE-SPECIFIC EXPERIENCE
+    # --------------------------------------------------
 
-    ordering = models.PositiveIntegerField(default=0)
+    EMPLOYEE_RELATIONSHIP_CHOICES = [
+        ("current", "Current employee"),
+        ("former", "Former employee"),
+    ]
 
-    is_active = models.BooleanField(default=True)
+    SUPPLIER_SERVICE_CHOICES = [
+        ("goods", "Goods"),
+        ("works", "Works"),
+        ("services", "Services"),
+        ("consultancy", "Consultancy"),
+    ]
 
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    PARTNER_ENGAGEMENT_CHOICES = [
+        ("implementing_partner", "Implementing partner"),
+        ("advisory", "Advisory and technical assistance"),
+        ("advocacy", "Advocacy partner"),
+        ("consortium", "Consortium partnership"),
+    ]
+
+    DONOR_SUPPORT_CHOICES = [
+        ("grant", "Grant"),
+        ("contract", "Contract"),
+        ("in_kind", "In-kind"),
+        ("individual_giving", "Individual giving"),
+    ]
+
+    employee_relationship = models.CharField(
+        max_length=20,
+        choices=EMPLOYEE_RELATIONSHIP_CHOICES,
+        blank=True,
+    )
+
+    supplier_services = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    partner_engagement = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    donor_support = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    period = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+        help_text="Example: 2021 to 2024.",
+    )
+
+    project = models.CharField(
+        max_length=200,
+        blank=True,
+    )
+
+    quote = models.TextField(
+        help_text="Write your testimonial in up to 300 words.",
+    )
+
+    # --------------------------------------------------
+    # STEP 4: CONSENT
+    # --------------------------------------------------
+
+    consent_confirmed = models.BooleanField(
+        default=False,
+    )
+
+    organisation_authorised = models.BooleanField(
+        default=False,
+    )
+
+    # --------------------------------------------------
+    # MMC ADMIN PUBLISHING
+    # --------------------------------------------------
+
+    excerpt = models.CharField(
+        max_length=300,
+        blank=True,
+        help_text="Short testimonial excerpt for cards. Maximum 300 characters.",
+    )
+
+    originally_published_date = models.DateField(
+        blank=True,
+        null=True,
+    )
+
+    posted_date = models.DateField(
+        blank=True,
+        null=True,
+    )
+
+    is_featured = models.BooleanField(
+        default=False,
+    )
+
+    is_published = models.BooleanField(
+        default=False,
+    )
+
+    SHOW_ON_CHOICES = [
+        ("get_involved", "Get involved"),
+        ("work_for_us", "Work for us"),
+        ("supply_for_us", "Supply for us"),
+        ("partner_with_us", "Partner with us"),
+        ("fund_us", "Fund us"),
+    ]
+
+    show_on = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    # --------------------------------------------------
+    # EXISTING FIELDS: KEEP FOR COMPATIBILITY
+    # --------------------------------------------------
+
+    ordering = models.PositiveIntegerField(
+        default=0,
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="Legacy active status",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
 
     class Meta:
         verbose_name = "MMC Testimonial"
@@ -491,7 +695,6 @@ class MMCTestimonial(models.Model):
 
     def __str__(self):
         return self.name
-
 
 
 # ============================================================

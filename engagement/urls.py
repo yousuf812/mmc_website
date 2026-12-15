@@ -70,4 +70,10 @@ path(
         views.job_vacancy_detail,
         name="job_vacancy_detail",
     ),
+
+    path(
+    "share-your-story/",
+    views.testimonial_submit,
+    name="testimonial_submit",
+),
 ]

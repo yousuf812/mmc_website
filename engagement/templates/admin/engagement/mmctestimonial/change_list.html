@@ -1,0 +1,63 @@
+
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+    <h1>Voices of MMC Dashboard</h1>
+{% endblock %}
+
+{% block result_list %}
+
+<div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px;
+    margin-bottom:25px;
+">
+
+    <div style="
+        background:#fff7ed;
+        border:1px solid #fed7aa;
+        border-radius:12px;
+        padding:20px;
+    ">
+        <div style="font-size:13px;color:#9a3412;">
+            Pending Review
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#c2410c;">
+            {{ pending_count }}
+        </div>
+    </div>
+
+    <div style="
+        background:#ecfdf5;
+        border:1px solid #a7f3d0;
+        border-radius:12px;
+        padding:20px;
+    ">
+        <div style="font-size:13px;color:#065f46;">
+            Published
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#047857;">
+            {{ published_count }}
+        </div>
+    </div>
+
+    <div style="
+        background:#eff6ff;
+        border:1px solid #bfdbfe;
+        border-radius:12px;
+        padding:20px;
+    ">
+        <div style="font-size:13px;color:#1e40af;">
+            Featured Stories
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#1d4ed8;">
+            {{ featured_count }}
+        </div>
+    </div>
+
+</div>
+
+{{ block.super }}
+
+{% endblock %}

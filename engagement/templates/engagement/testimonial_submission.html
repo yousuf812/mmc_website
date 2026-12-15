@@ -1,0 +1,264 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Share Your Story | MMC{% endblock %}
+
+{% block content %}
+
+<section class="bg-gradient-to-br from-emerald-50 via-white to-orange-50 py-14 sm:py-20">
+
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+        <!-- HEADER -->
+        <div class="mb-10 text-center">
+
+            <span class="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
+                Voices of MMC
+            </span>
+
+            <h1 class="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Share Your Story
+            </h1>
+
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
+                Your experience matters. Share your journey, partnership
+                or experience with Mission for Meaningful Change.
+                Your story can inspire others and help us improve our work.
+            </p>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm leading-6 text-emerald-800">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- FORM CARD -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
+
+            <div class="border-b border-slate-200 bg-slate-50 px-6 py-6 sm:px-9">
+
+                <h2 class="text-xl font-bold text-slate-900">
+                    Voices of MMC Submission Form
+                </h2>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Please complete the relevant information below.
+                    Fields marked as required must be completed.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  class="space-y-9 px-6 py-8 sm:px-9">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <!-- FORM FIELDS -->
+                {% for field in form.visible_fields %}
+
+                    <div
+                        class="testimonial-field"
+                        data-field="{{ field.name }}"
+                    >
+
+                        <label
+                            for="{{ field.id_for_label }}"
+                            class="mb-2 block text-sm font-semibold text-slate-800"
+                        >
+                            {{ field.label }}
+
+                            {% if field.field.required %}
+                                <span class="text-red-500">*</span>
+                            {% endif %}
+                        </label>
+
+
+                        {% if field.field.widget.input_type == "checkbox" %}
+
+                            <div class="flex items-start gap-3 rounded-xl border border-slate-200 p-4">
+
+                                {{ field }}
+
+                                <span class="text-sm leading-6 text-slate-600">
+                                    {{ field.help_text }}
+                                </span>
+
+                            </div>
+
+                        {% elif field.field.widget.input_type == "file" %}
+
+                            <div class="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5">
+
+                                {{ field }}
+
+                                <p class="mt-2 text-xs text-slate-500">
+                                    Upload an optional photo or organisation logo.
+                                </p>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="testimonial-input-wrapper">
+
+                                {{ field }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if field.help_text and field.field.widget.input_type != "checkbox" %}
+                            <p class="mt-2 text-xs leading-5 text-slate-500">
+                                {{ field.help_text }}
+                            </p>
+                        {% endif %}
+
+
+                        {% if field.errors %}
+                            <div class="mt-2 text-sm text-red-600">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- HIDDEN FIELDS -->
+                {% for hidden in form.hidden_fields %}
+                    {{ hidden }}
+                {% endfor %}
+
+
+                <!-- PRIVACY NOTE -->
+                <div class="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
+
+                    <h3 class="font-semibold text-emerald-900">
+                        Your story and privacy
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-6 text-emerald-800">
+                        Your submission will be reviewed by the MMC team.
+                        It will not be published automatically. MMC will
+                        only publish an approved testimonial in accordance
+                        with your consent and the organisation's
+                        authorisation requirements.
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <div class="flex flex-col-reverse gap-4 border-t border-slate-200 pt-7 sm:flex-row sm:items-center sm:justify-between">
+
+                    <a href="{% url 'engagement:home' %}"
+                       class="inline-flex justify-center rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="inline-flex justify-center rounded-xl bg-emerald-800 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-900 focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                        Submit Your Story
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <p class="mt-6 text-center text-xs leading-5 text-slate-500">
+            Thank you for being part of the MMC journey.
+        </p>
+
+    </div>
+
+</section>
+
+
+<style>
+
+    .testimonial-input-wrapper input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    .testimonial-input-wrapper select,
+    .testimonial-input-wrapper textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 14px;
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .testimonial-input-wrapper input:focus,
+    .testimonial-input-wrapper select:focus,
+    .testimonial-input-wrapper textarea:focus {
+        border-color: #047857;
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, .10);
+    }
+
+    .testimonial-input-wrapper textarea {
+        min-height: 160px;
+        resize: vertical;
+    }
+
+    .testimonial-field input[type="checkbox"],
+    .testimonial-field input[type="radio"] {
+        accent-color: #047857;
+    }
+
+    .testimonial-field ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+    }
+
+    .testimonial-field ul li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #475569;
+    }
+
+    .testimonial-field input[type="file"] {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .testimonial-field .errorlist {
+        margin-top: 8px;
+        color: #dc2626;
+        font-size: 13px;
+    }
+
+</style>
+
+
+
+<script src="{% static 'engagement/js/testimonial_submission.js' %}"></script>
+
+{% endblock %}

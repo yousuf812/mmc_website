@@ -7,7 +7,7 @@ from .models import (
     JobVacancy,
 )
 from .models import MMCTestimonial
-
+from .forms import PublicMMCTestimonialForm
 from django.contrib import messages
 from pages.models import ImpactStatistic
 
@@ -75,6 +75,7 @@ def get_involved_home(request):
         "vacancies": vacancies,
         "get_involved_menu": GET_INVOLVED_MENU,
         "active_engagement_slug": "",
+        "testimonials": get_published_testimonials("get_involved"),
     }
 
     return render(
@@ -203,6 +204,16 @@ Submitted At: {enquiry.submitted_at}
 
         context["partnership_form"] = form
 
+        if slug == "suppliers-contractors":
+            context["testimonials"] = get_published_testimonials(
+                "supply_for_us"
+            )
+
+        if slug == "partnerships":
+            context["testimonials"] = get_published_testimonials(
+                "partner_with_us"
+            )
+
         return render(
             request,
             "engagement/partnerships.html",
@@ -255,6 +266,7 @@ def donate_support(request):
     context = {
         "get_involved_menu": GET_INVOLVED_MENU,
         "active_engagement_slug": "fund-us",
+        "testimonials": get_published_testimonials("fund_us"),
     }
 
     return render(
@@ -345,12 +357,16 @@ def volunteer_opportunities(request):
     # -----------------------------------------
     # Voices of MMC Testimonials
     # -----------------------------------------
-    testimonials = MMCTestimonial.objects.filter(
-        is_active=True
-    ).order_by(
-        "ordering",
-        "-created_at"
-    )
+    # testimonials = MMCTestimonial.objects.filter(
+    #     is_active=True,
+    #     is_published=True,
+    #     consent_confirmed=True,
+    # ).order_by(
+    #     "ordering",
+    #     "-created_at"
+    # )
+
+    testimonials = get_published_testimonials("work_for_us")
 
     # -----------------------------------------
     # Page Context
@@ -682,4 +698,69 @@ def job_vacancy_detail(request, slug):
         "engagement/job_vacancy_detail.html",
         context
     )
+
+
+
+# ==========================================================
+# PUBLIC VOICES OF MMC TESTIMONIAL SUBMISSION
+# ==========================================================
+
+def testimonial_submit(request):
+
+    if request.method == "POST":
+        form = PublicMMCTestimonialForm(
+            request.POST,
+            request.FILES,
+        )
+
+        if form.is_valid():
+
+            testimonial = form.save(commit=False)
+
+            # Public submissions must always remain drafts.
+            testimonial.is_published = False
+            testimonial.is_featured = False
+            testimonial.show_on = []
+            testimonial.ordering = 0
+
+            # Keep the legacy active status.
+            testimonial.is_active = True
+
+            testimonial.save()
+
+            messages.success(
+                request,
+                "Thank you for sharing your experience with MMC. "
+                "Your testimonial has been submitted for review."
+            )
+
+            return redirect("engagement:testimonial_submit")
+
+    else:
+        form = PublicMMCTestimonialForm()
+
+    context = {
+        "form": form,
+        "menu": GET_INVOLVED_MENU,
+        "get_involved_menu": GET_INVOLVED_MENU,
+    }
+
+    return render(
+        request,
+        "engagement/testimonial_submission.html",
+        context,
+    )
+
+
+def get_published_testimonials(page):
+    return MMCTestimonial.objects.filter(
+        is_active=True,
+        is_published=True,
+        consent_confirmed=True,
+        show_on__contains=[page],
+    ).order_by(
+        "ordering",
+        "-created_at",
+    )
+
 
