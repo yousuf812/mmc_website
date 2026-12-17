@@ -637,9 +637,9 @@ class MMCTestimonialAdmin(admin.ModelAdmin):
         TestimonialShowOnFilter,
     )
 
-    date_hierarchy = "created_at"
+    # date_hierarchy = "created_at"
 
-    ist_per_page = 25
+    list_per_page = 25
 
     ordering = (
         "ordering",
