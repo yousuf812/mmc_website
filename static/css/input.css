@@ -906,3 +906,34 @@ button {
     }
 
 }
+
+
+
+/* somalia map */
+/* MMC Somalia Boundary Map */
+
+#somalia-map {
+    min-height: 320px;
+    background-color: #eaf0f6;
+    border: 1px solid #dbe4ed;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#somalia-map .leaflet-container {
+    background: #eaf0f6;
+}
+
+#somalia-map .mmc-map-marker {
+    background: transparent;
+    border: none;
+}
+
+#somalia-map .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+}
+
+#somalia-map .leaflet-control-layers {
+    border-radius: 8px;
+    border: 1px solid #dbe4ed;
+}

@@ -16,6 +16,11 @@
     {% endif %}
 
     <link href="{% static 'css/output.css' %}" rel="stylesheet">
+    <!-- Leaflet CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
     <style>
 /* ==========================================
    FOOTER - MINIMUM FONT SIZE 14PX
@@ -548,6 +553,16 @@ footer img {
     </div>
 </footer>
     <script src="{% static 'js/main.js' %}" defer></script>
+    
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- PapaParse CSV Parser -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<!-- MMC Somalia Map -->
+<script src="{% static 'js/somalia-map.js' %}"></script>
 
     {% block extra_js %}{% endblock %}
 
